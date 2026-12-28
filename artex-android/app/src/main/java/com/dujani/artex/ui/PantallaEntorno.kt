@@ -65,21 +65,21 @@ fun PantallaEntorno(
 
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+            .padding(horizontal = 16.dp, vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         // Cabecera grande 001: logo A + ARTEX + subtítulo, botón ⋮ a la derecha.
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Logo(Modifier.size(56.dp))
-            Spacer(Modifier.width(12.dp))
+            Logo(Modifier.size(44.dp))
+            Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
-                TextoArtex(32)
-                Text("Pentesting autónomo con evidencias", color = Suave, fontSize = 13.sp)
+                TextoArtex(26)
+                Text("Pentesting autónomo con evidencias", color = Suave, fontSize = 12.sp, lineHeight = 15.sp)
             }
             Box {
                 IconButton(
                     onClick = { menuAbierto = true },
-                    modifier = Modifier.clip(CircleShape).background(Tarjeta)
+                    modifier = Modifier.size(40.dp).clip(CircleShape).background(Tarjeta)
                         .border(1.dp, Borde, CircleShape),
                 ) { Icon(Icons.Filled.MoreVert, contentDescription = "Más opciones", tint = Texto) }
                 DropdownMenu(expanded = menuAbierto, onDismissRequest = { menuAbierto = false }) {
@@ -99,8 +99,12 @@ fun PantallaEntorno(
             }
         }
 
-        Spacer(Modifier.height(4.dp))
-        TituloPantalla("Elegir entorno", "Selecciona dónde se ejecutará el motor de ARTEX.")
+        Column {
+            TituloPantalla(
+                "Elegir entorno", "Selecciona dónde se ejecutará el motor de ARTEX.",
+                tamanoTitulo = 24, tamanoSubtitulo = 14,
+            )
+        }
 
         TarjetaEntorno(
             seleccionada = seleccion == "Remoto",
@@ -110,7 +114,7 @@ fun PantallaEntorno(
             descripcion = "Motor completo, sandbox y PostgreSQL en tu servidor Linux",
             alPulsar = { seleccion = "Remoto" },
         ) {
-            HorizontalDivider(color = Borde, modifier = Modifier.padding(vertical = 10.dp))
+            HorizontalDivider(color = Borde, modifier = Modifier.padding(vertical = 8.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 ChipCapacidad(Icons.Filled.ViewInAr, "Sandbox")
                 SeparadorChip()
@@ -129,14 +133,15 @@ fun PantallaEntorno(
             alPulsar = { seleccion = "Local" },
         )
 
-        FilaMenu(Icons.Filled.Link, "Administrar conexiones") {
+        FilaMenu(Icons.Filled.Link, "Administrar conexiones", paddingVertical = 8.dp, tamanoTexto = 15) {
             seleccion = "Remoto"
             estadoConexion = "Dirección editable abajo; la sesión se guarda cifrada en Keystore " +
                 "tras iniciar sesión. Borrarla: menú ⋮."
         }
-        FilaMenu(Icons.Filled.ShowChart, "Comprobar conexión") { comprobar() }
+        FilaMenu(Icons.Filled.ShowChart, "Comprobar conexión", paddingVertical = 8.dp, tamanoTexto = 15) { comprobar() }
         FilaMenu(
             Icons.Filled.Memory, "Estado del motor",
+            paddingVertical = 8.dp, tamanoTexto = 15,
             extra = {
                 when {
                     comprobando -> Insignia("Comprobando…", Ambar, AmbarFondo)
@@ -152,7 +157,7 @@ fun PantallaEntorno(
                 color = if (estadoConexion!!.startsWith("En línea")) Verde else Suave)
         }
 
-        Text("Dirección del servidor", fontWeight = FontWeight.SemiBold, fontSize = 16.sp, color = Texto)
+        Text("Dirección del servidor", fontWeight = FontWeight.SemiBold, fontSize = 15.sp, lineHeight = 18.sp, color = Texto)
         OutlinedTextField(
             value = direccion,
             onValueChange = { direccion = it },
@@ -172,11 +177,11 @@ fun PantallaEntorno(
                 focusedContainerColor = Tarjeta, unfocusedContainerColor = Tarjeta,
                 disabledContainerColor = GrisFondo,
             ),
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().height(52.dp),
         )
         Text(
             "Usa la URL de tu instancia ARTEX.\nDebe ser accesible desde esta red.",
-            color = Suave, fontSize = 13.sp,
+            color = Suave, fontSize = 12.5.sp, lineHeight = 16.sp,
         )
 
         Button(
@@ -184,22 +189,21 @@ fun PantallaEntorno(
             enabled = seleccion == "Local" || direccion.isNotBlank(),
             shape = RoundedCornerShape(16.dp),
             colors = ButtonDefaults.buttonColors(containerColor = Morado, contentColor = Color.White),
-            modifier = Modifier.fillMaxWidth().height(52.dp),
+            modifier = Modifier.fillMaxWidth().height(50.dp),
         ) {
-            Text("Continuar", fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+            Text("Continuar", fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
             Spacer(Modifier.width(8.dp))
             Icon(Icons.Filled.ArrowForward, contentDescription = null)
         }
 
         Row(verticalAlignment = Alignment.CenterVertically) {
-            IconoCuadro(Icons.Filled.VerifiedUser, tamano = 40.dp)
-            Spacer(Modifier.width(12.dp))
+            IconoCuadro(Icons.Filled.VerifiedUser, tamano = 36.dp)
+            Spacer(Modifier.width(10.dp))
             Text(
                 "Sin objetivos sin autorización y alcance documentado.",
-                color = Suave, fontSize = 14.sp,
+                color = Suave, fontSize = 13.sp, lineHeight = 16.sp,
             )
         }
-        Spacer(Modifier.height(8.dp))
     }
 }
 
@@ -218,30 +222,31 @@ private fun TarjetaEntorno(
         fondo = if (seleccionada) LilaFondo else Tarjeta,
         bordeColor = if (seleccionada) Morado else Borde,
         bordeAncho = if (seleccionada) 1.5.dp else 1.dp,
+        padding = 12.dp,
     ) {
         Row(verticalAlignment = Alignment.Top) {
-            IconoCuadro(icono, tamano = 56.dp)
-            Spacer(Modifier.width(14.dp))
+            IconoCuadro(icono, tamano = 44.dp)
+            Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(titulo, fontWeight = FontWeight.Bold, fontSize = 19.sp, color = Texto,
-                        modifier = Modifier.weight(1f))
-                    insignia()
-                }
-                Text(descripcion, color = Suave, fontSize = 14.sp,
-                    modifier = Modifier.padding(top = 4.dp, end = 28.dp))
+                Text(titulo, fontWeight = FontWeight.Bold, fontSize = 17.sp,
+                    lineHeight = 20.sp, color = Texto)
+                Text(descripcion, color = Suave, fontSize = 13.5.sp, lineHeight = 17.sp,
+                    modifier = Modifier.padding(top = 3.dp, end = 8.dp))
             }
-        }
-        // Radio a la derecha, alineado con la descripción como en 0001.
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-            if (seleccionada) {
-                Box(Modifier.size(26.dp).clip(CircleShape).background(Morado),
-                    contentAlignment = Alignment.Center) {
-                    Icon(Icons.Filled.Check, contentDescription = "Seleccionado",
-                        tint = Color.White, modifier = Modifier.size(16.dp))
+            // Insignia arriba y radio debajo, a la derecha como en 0001,
+            // sin fila extra que alargue la tarjeta.
+            Column(horizontalAlignment = Alignment.End) {
+                insignia()
+                Spacer(Modifier.height(8.dp))
+                if (seleccionada) {
+                    Box(Modifier.size(24.dp).clip(CircleShape).background(Morado),
+                        contentAlignment = Alignment.Center) {
+                        Icon(Icons.Filled.Check, contentDescription = "Seleccionado",
+                            tint = Color.White, modifier = Modifier.size(15.dp))
+                    }
+                } else {
+                    Box(Modifier.size(24.dp).clip(CircleShape).border(1.5.dp, Borde, CircleShape))
                 }
-            } else {
-                Box(Modifier.size(26.dp).clip(CircleShape).border(1.5.dp, Borde, CircleShape))
             }
         }
         if (extra != null) extra()
@@ -251,13 +256,13 @@ private fun TarjetaEntorno(
 @Composable
 private fun ChipCapacidad(icono: ImageVector, texto: String) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Icon(icono, contentDescription = null, tint = Morado, modifier = Modifier.size(18.dp))
+        Icon(icono, contentDescription = null, tint = Morado, modifier = Modifier.size(16.dp))
         Spacer(Modifier.width(6.dp))
-        Text(texto, fontSize = 13.sp, color = Texto)
+        Text(texto, fontSize = 12.5.sp, color = Texto)
     }
 }
 
 @Composable
 private fun SeparadorChip() {
-    Box(Modifier.padding(horizontal = 10.dp).width(1.dp).height(18.dp).background(Borde))
+    Box(Modifier.padding(horizontal = 8.dp).width(1.dp).height(16.dp).background(Borde))
 }

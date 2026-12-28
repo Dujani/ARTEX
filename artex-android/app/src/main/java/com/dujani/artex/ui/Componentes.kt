@@ -90,6 +90,7 @@ fun TarjetaArtex(
     bordeColor: Color = Borde,
     bordeAncho: Dp = 1.dp,
     padding: Dp = 16.dp,
+    paddingVertical: Dp = padding,
     contenido: @Composable ColumnScope.() -> Unit,
 ) {
     Column(
@@ -98,7 +99,7 @@ fun TarjetaArtex(
             .clip(RoundedCornerShape(16.dp))
             .background(fondo)
             .border(bordeAncho, bordeColor, RoundedCornerShape(16.dp))
-            .padding(padding),
+            .padding(horizontal = padding, vertical = paddingVertical),
         content = contenido,
     )
 }
@@ -141,16 +142,20 @@ fun FilaMenu(
     icono: ImageVector,
     titulo: String,
     extra: (@Composable () -> Unit)? = null,
+    paddingVertical: Dp = 12.dp,
+    tamanoIcono: Dp = 40.dp,
+    tamanoTexto: Int = 16,
     alPulsar: () -> Unit,
 ) {
     TarjetaArtex(
         Modifier.fillMaxWidth().clickable { alPulsar() },
         padding = 12.dp,
+        paddingVertical = paddingVertical,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            IconoCuadro(icono, tamano = 40.dp)
+            IconoCuadro(icono, tamano = tamanoIcono)
             Spacer(Modifier.width(12.dp))
-            Text(titulo, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, color = Texto,
+            Text(titulo, fontWeight = FontWeight.SemiBold, fontSize = tamanoTexto.sp, color = Texto,
                 modifier = Modifier.weight(1f))
             if (extra != null) { extra(); Spacer(Modifier.width(4.dp)) }
             Icon(Icons.Filled.ChevronRight, contentDescription = null, tint = Suave)
@@ -159,13 +164,21 @@ fun FilaMenu(
 }
 
 @Composable
-fun TituloPantalla(titulo: String, subtitulo: String, insignia: (@Composable () -> Unit)? = null) {
+fun TituloPantalla(
+    titulo: String,
+    subtitulo: String,
+    insignia: (@Composable () -> Unit)? = null,
+    tamanoTitulo: Int = 28,
+    tamanoSubtitulo: Int = 15,
+) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(titulo, fontSize = 28.sp, fontWeight = FontWeight.Bold, color = Texto,
+        Text(titulo, fontSize = tamanoTitulo.sp, lineHeight = (tamanoTitulo + 4).sp,
+            fontWeight = FontWeight.Bold, color = Texto,
             modifier = Modifier.weight(1f))
         if (insignia != null) insignia()
     }
-    Text(subtitulo, color = Suave, fontSize = 15.sp, modifier = Modifier.padding(top = 2.dp))
+    Text(subtitulo, color = Suave, fontSize = tamanoSubtitulo.sp,
+        lineHeight = (tamanoSubtitulo + 4).sp, modifier = Modifier.padding(top = 2.dp))
 }
 
 /** Función sin capacidad real: presente y pulsable en su sitio, en rojo, con motivo. */
