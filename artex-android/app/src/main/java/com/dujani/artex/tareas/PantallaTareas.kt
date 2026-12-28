@@ -52,17 +52,20 @@ fun PantallaTareas(remoto: Boolean, direccion: String) {
     }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-        Cabecera("SEGURIDAD OFENSIVA") {
+        Cabecera("SECURITY OPERATIONS") {
             BotonCirculo(Icons.Filled.Notifications, "Notificaciones") { aviso = "Notificaciones: ver en Más" }
             Spacer(Modifier.width(10.dp))
-            Box(Modifier.size(42.dp).background(Colores.Morado, RoundedCornerShape(50)), Alignment.Center) {
-                Text("OP", color = Color.White, fontWeight = FontWeight.Bold)
+            Box {
+                Box(Modifier.size(42.dp).background(Colores.Morado, RoundedCornerShape(50)), Alignment.Center) {
+                    Text("OP", color = Color.White, fontWeight = FontWeight.Bold)
+                }
+                Box(Modifier.align(Alignment.BottomEnd).size(11.dp).background(Colores.Verde, RoundedCornerShape(50)))
             }
         }
         Column(Modifier.padding(horizontal = 18.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Tareas", fontSize = 34.sp, fontWeight = FontWeight.Black, color = Colores.Texto, modifier = Modifier.weight(1f))
-                Insignia("${titulos.size} visibles", Colores.Morado, Colores.LilaActivo)
+                Insignia(if (respuesta == null) "— activas" else "${titulos.size} activas", Colores.Morado, Colores.LilaActivo)
             }
             Text("Gestiona y sigue tus evaluaciones de seguridad", color = Colores.TextoSecundario, fontSize = 15.sp)
             Spacer(Modifier.height(16.dp))
@@ -91,8 +94,8 @@ fun PantallaTareas(remoto: Boolean, direccion: String) {
             }
             Spacer(Modifier.height(12.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Filtro(Modifier.weight(1f), "Todos los estados") { aviso = "Filtro de estado: todos" }
-                Filtro(Modifier.weight(1f), "Todas las categorías") { aviso = "Filtro de categoría: todas" }
+                Filtro(Modifier.weight(1f), Icons.Filled.RadioButtonUnchecked, "Todos los estados") { aviso = "Filtro de estado: todos" }
+                Filtro(Modifier.weight(1f), Icons.Filled.Label, "Todas las categorías") { aviso = "Filtro de categoría: todas" }
             }
             Spacer(Modifier.height(14.dp))
             Box(
@@ -192,15 +195,20 @@ private fun Segmento(modifier: Modifier, texto: String, activo: Boolean, alTocar
             .clickable { alTocar() }.padding(vertical = 13.dp),
         contentAlignment = Alignment.Center
     ) {
-        Text(texto, fontWeight = if (activo) FontWeight.Bold else FontWeight.Normal,
-            color = if (activo) Colores.Texto else Colores.TextoSecundario, fontSize = 15.sp)
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(texto, fontWeight = if (activo) FontWeight.Bold else FontWeight.Normal,
+                color = if (activo) Colores.Texto else Colores.TextoSecundario, fontSize = 15.sp)
+            if (activo) Box(Modifier.padding(top = 3.dp).width(34.dp).height(3.dp).background(Colores.Morado, RoundedCornerShape(50)))
+        }
     }
 }
 
 @Composable
-private fun Filtro(modifier: Modifier, texto: String, alTocar: () -> Unit) {
+private fun Filtro(modifier: Modifier, icono: androidx.compose.ui.graphics.vector.ImageVector, texto: String, alTocar: () -> Unit) {
     Tarjeta(modifier, alTocar = alTocar) {
         Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(icono, null, tint = Colores.TextoSecundario, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(8.dp))
             Text(texto, fontSize = 13.sp, color = Colores.Texto, modifier = Modifier.weight(1f))
             Icon(Icons.Filled.ArrowDropDown, null, tint = Colores.TextoSecundario)
         }
