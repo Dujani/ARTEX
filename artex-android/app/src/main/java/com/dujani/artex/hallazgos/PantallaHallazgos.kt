@@ -30,7 +30,7 @@ fun PantallaHallazgos(remoto: Boolean, direccion: String) {
     }
     val nombres = remember(respuesta, busqueda) {
         val texto = respuesta ?: return@remember emptyList()
-        Regex("\""(?:title|name|host|description)\""\\s*:\\s*\""([^\"]{2,80})\""")
+        Regex(""""(?:title|name|host|description)"\s*:\s*"([^"]{2,80})"""")
             .findAll(texto).map { it.groupValues[1] }.distinct()
             .filter { busqueda.isBlank() || it.contains(busqueda, ignoreCase = true) }
             .take(30).toList()
