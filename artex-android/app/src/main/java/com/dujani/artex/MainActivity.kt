@@ -33,7 +33,7 @@ class MainActivity : ComponentActivity() {
                 var enEntorno by remember { mutableStateOf(false) } // TEMPORAL captura 005
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Activos") } // TEMPORAL captura 007
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Tráfico") } // TEMPORAL captura 008
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
