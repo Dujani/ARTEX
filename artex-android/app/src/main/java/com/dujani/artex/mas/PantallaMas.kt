@@ -88,7 +88,7 @@ fun PantallaMas(remoto: Boolean, irA: (String) -> Unit, cambiarEntorno: () -> Un
                 grupo.destinos.forEach { destino ->
                     Tarjeta(Modifier.fillMaxWidth(), alTocar = {
                         when (destino.nombre) {
-                            "Panel", "Tareas", "Hallazgos", "Activos" -> irA(destino.nombre)
+                            "Panel", "Tareas", "Hallazgos", "Activos", "Tráfico" -> irA(destino.nombre)
                             else -> destinoAbierto = destino
                         }
                     }) {

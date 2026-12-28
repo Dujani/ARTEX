@@ -68,23 +68,23 @@ fun PantallaHallazgos(remoto: Boolean, direccion: String, verDetalle: (String) -
         }
         Column(Modifier.padding(horizontal = 16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Hallazgos", fontSize = 32.sp, fontWeight = FontWeight.Black,
+                Text("Hallazgos", fontSize = 28.sp, fontWeight = FontWeight.Black,
                     color = Colores.Texto, modifier = Modifier.weight(1f))
                 Insignia(if (respuesta == null) "— activos" else "${hallazgos.size} activos",
                     Colores.Morado, Colores.LilaActivo)
             }
             Text("Evidencia vinculada a cada hallazgo", color = Colores.TextoSecundario, fontSize = 14.sp)
-            Spacer(Modifier.height(14.dp))
+            Spacer(Modifier.height(10.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 OutlinedTextField(busqueda, { busqueda = it }, singleLine = true,
                     placeholder = { Text("Buscar hallazgo, activo o ID…", fontSize = 14.sp) },
                     leadingIcon = { Icon(Icons.Filled.Search, null, tint = Colores.TextoSecundario) },
-                    modifier = Modifier.weight(1f).height(54.dp), shape = RoundedCornerShape(14.dp),
+                    modifier = Modifier.weight(1f).height(48.dp), shape = RoundedCornerShape(14.dp),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = Colores.Morado, unfocusedBorderColor = Colores.Borde,
                         focusedContainerColor = Color.White, unfocusedContainerColor = Color.White))
                 Spacer(Modifier.width(10.dp))
-                Box(Modifier.size(54.dp).shadow(3.dp, RoundedCornerShape(14.dp))
+                Box(Modifier.size(48.dp).shadow(3.dp, RoundedCornerShape(14.dp))
                     .background(Color.White, RoundedCornerShape(14.dp))
                     .border(1.dp, Colores.Borde, RoundedCornerShape(14.dp))
                     .clickable { aviso = "Ajustes de búsqueda" }, Alignment.Center) {

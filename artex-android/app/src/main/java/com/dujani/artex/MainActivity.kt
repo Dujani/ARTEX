@@ -16,6 +16,7 @@ import com.dujani.artex.mas.PantallaMas
 import com.dujani.artex.panel.PantallaPanel
 import com.dujani.artex.tareas.PantallaDetalleTarea
 import com.dujani.artex.tareas.PantallaTareas
+import com.dujani.artex.trafico.PantallaTrafico
 import com.dujani.artex.tema.Colores
 import com.dujani.artex.tema.TemaArtex
 
@@ -28,10 +29,10 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(pantallaIntent == null) }
+                var enEntorno by remember { mutableStateOf(false) } // TEMPORAL captura 005
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Panel") }
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Hallazgos") } // TEMPORAL captura 005
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
@@ -54,6 +55,7 @@ class MainActivity : ComponentActivity() {
                                 "Tareas" -> PantallaTareas(remoto, direccion) { detalleTarea = it }
                                 "Hallazgos" -> PantallaHallazgos(remoto, direccion) { detalleHallazgo = it }
                                 "Activos" -> PantallaActivos(remoto, direccion)
+                                "Tráfico" -> PantallaTrafico(remoto, direccion)
                                 "Más" -> PantallaMas(remoto, irA = { pestana = it },
                                     cambiarEntorno = { enEntorno = true })
                                 else -> PantallaPanel(remoto, direccion) { pestana = it }
@@ -64,7 +66,7 @@ class MainActivity : ComponentActivity() {
                         BarraInferior(when {
                             detalleTarea != null -> "Tareas"
                             detalleHallazgo != null -> "Hallazgos"
-                            else -> pestana
+                            else -> if (pestana == "Tráfico") "Más" else pestana
                         }) { detalleTarea = null; detalleHallazgo = null; pestana = it }
                         Spacer(Modifier.windowInsetsPadding(WindowInsets.navigationBars))
                     }
