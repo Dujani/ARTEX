@@ -33,12 +33,12 @@ import kotlinx.coroutines.launch
 data class TareaReal(val id: String, val titulo: String, val objetivo: String, val estado: String)
 
 @Composable
-fun PantallaTareas(remoto: Boolean, direccion: String, verDetalle: (String) -> Unit = {}) {
+fun PantallaTareas(remoto: Boolean, direccion: String, verDetalle: (String) -> Unit = {}, nuevaTarea: () -> Unit = {}) {
     var archivadas by remember { mutableStateOf(false) }
     var busqueda by remember { mutableStateOf("") }
     var respuesta by remember { mutableStateOf<String?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
-    var nuevaTarea by remember { mutableStateOf(false) }
+    var nuevaTareaDialogo by remember { mutableStateOf(false) }
     var aviso by remember { mutableStateOf<String?>(null) }
     var confirmarBorrar by remember { mutableStateOf<TareaReal?>(null) }
     val alcance = rememberCoroutineScope()
@@ -125,7 +125,7 @@ fun PantallaTareas(remoto: Boolean, direccion: String, verDetalle: (String) -> U
             Box(
                 Modifier.fillMaxWidth().height(48.dp).shadow(6.dp, RoundedCornerShape(14.dp))
                     .background(Color(0xFF111111), RoundedCornerShape(14.dp))
-                    .clickable { nuevaTarea = true },
+                    .clickable { nuevaTarea() },
                 contentAlignment = Alignment.Center
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -196,11 +196,11 @@ fun PantallaTareas(remoto: Boolean, direccion: String, verDetalle: (String) -> U
         )
     }
 
-    if (nuevaTarea) {
+    if (nuevaTareaDialogo) {
         var nombre by remember { mutableStateOf("") }
         var objetivo by remember { mutableStateOf("") }
         AlertDialog(
-            onDismissRequest = { nuevaTarea = false },
+            onDismissRequest = { nuevaTareaDialogo = false },
             title = { Text("Nueva tarea") },
             text = {
                 Column {
@@ -221,11 +221,11 @@ fun PantallaTareas(remoto: Boolean, direccion: String, verDetalle: (String) -> U
                         val r = ClienteArtex.enviar(direccion, "/api/tasks", json)
                         aviso = if (r.isSuccess) "Tarea creada en el servidor"
                                 else "El servidor rechazó la creación: " + (r.exceptionOrNull()?.message ?: "")
-                        nuevaTarea = false; cargar()
+                        nuevaTareaDialogo = false; cargar()
                     }
                 }) { Text("Crear") }
             },
-            dismissButton = { TextButton(onClick = { nuevaTarea = false }) { Text("Cancelar") } }
+            dismissButton = { TextButton(onClick = { nuevaTareaDialogo = false }) { Text("Cancelar") } }
         )
     }
 }

@@ -16,6 +16,8 @@ import com.dujani.artex.mas.PantallaMas
 import com.dujani.artex.panel.PantallaPanel
 import com.dujani.artex.tareas.PantallaDetalleTarea
 import com.dujani.artex.tareas.PantallaTareas
+import com.dujani.artex.tareas.PantallaNuevaTarea
+import com.dujani.artex.aprobaciones.PantallaAprobaciones
 import com.dujani.artex.trafico.PantallaTrafico
 import com.dujani.artex.chat.PantallaChat
 import com.dujani.artex.tema.Colores
@@ -23,17 +25,17 @@ import com.dujani.artex.tema.TemaArtex
 
 // Aplicacion nueva desde el codigo original del fork Dujani/ARTEX y las 754 imagenes.
 // Organizacion por apartado: entorno, panel, tareas, hallazgos, activos, mas.
-// Bucle 003-006: Entorno restaurado como inicio; captura por intent pantalla=
+// Bucle 009-011: captura temporal inicial Nueva tarea; intent pantalla= manda.
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(pantallaIntent == null) }
+                var enEntorno by remember { mutableStateOf(false) } // CAPTURA TEMPORAL 009
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Panel") }
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Nueva tarea") } // CAPTURA TEMPORAL 009
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
@@ -53,7 +55,9 @@ class MainActivity : ComponentActivity() {
                                 detalleHallazgo = null
                             }
                             else -> when (pestana) {
-                                "Tareas" -> PantallaTareas(remoto, direccion) { detalleTarea = it }
+                                "Tareas" -> PantallaTareas(remoto, direccion, verDetalle = { detalleTarea = it }, nuevaTarea = { pestana = "Nueva tarea" })
+                                "Nueva tarea" -> PantallaNuevaTarea(remoto, direccion, volver = { pestana = "Tareas" }, creada = { pestana = "Tareas" })
+                                "Aprobaciones" -> PantallaAprobaciones(remoto, direccion)
                                 "Hallazgos" -> PantallaHallazgos(remoto, direccion) { detalleHallazgo = it }
                                 "Activos" -> PantallaActivos(remoto, direccion)
                                 "Tráfico" -> PantallaTrafico(remoto, direccion)
@@ -68,7 +72,7 @@ class MainActivity : ComponentActivity() {
                         BarraInferior(when {
                             detalleTarea != null -> "Tareas"
                             detalleHallazgo != null -> "Hallazgos"
-                            else -> if (pestana == "Tráfico" || pestana == "Chat") "Más" else pestana
+                            else -> when (pestana) { "Tráfico", "Chat", "Aprobaciones" -> "Más"; "Nueva tarea" -> "Tareas"; else -> pestana }
                         }) { detalleTarea = null; detalleHallazgo = null; pestana = it }
                         Spacer(Modifier.windowInsetsPadding(WindowInsets.navigationBars))
                     }

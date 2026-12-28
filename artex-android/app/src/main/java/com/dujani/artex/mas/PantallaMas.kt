@@ -89,6 +89,7 @@ fun PantallaMas(remoto: Boolean, irA: (String) -> Unit, cambiarEntorno: () -> Un
                     Tarjeta(Modifier.fillMaxWidth(), alTocar = {
                         when (destino.nombre) {
                             "Panel", "Tareas", "Hallazgos", "Activos", "Tráfico", "Chat" -> irA(destino.nombre)
+                            "Registros de aprobación", "Reglas de intercepción" -> irA("Aprobaciones")
                             else -> destinoAbierto = destino
                         }
                     }) {
