@@ -44,16 +44,30 @@ fun PantallaPanel(remoto: Boolean, direccion: String, irA: (String) -> Unit) {
     }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-        Cabecera("SEGURIDAD OFENSIVA") {
-            Insignia(if (remoto) "REMOTO" else "LOCAL",
-                if (remoto && error == null) Colores.Verde else Colores.Ambar,
-                if (remoto && error == null) Colores.VerdeFondo else Colores.AmbarFondo)
+        Cabecera("SEGURIDAD OPERATIVA") {
+            Column(
+                Modifier.background(if (remoto && error == null) Colores.VerdeFondo else Colores.AmbarFondo, RoundedCornerShape(12.dp))
+                    .padding(horizontal = 12.dp, vertical = 5.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(if (remoto) "● REMOTO" else "● LOCAL", fontSize = 12.sp, fontWeight = FontWeight.Bold,
+                    color = if (remoto && error == null) Colores.Verde else Colores.Ambar)
+                Text(if (remoto && error == null) "conectado" else "sin conexión", fontSize = 11.sp,
+                    color = if (remoto && error == null) Colores.Verde else Colores.Ambar)
+            }
             Spacer(Modifier.width(10.dp))
             BotonCirculo(Icons.Filled.Search, "Buscar") { irA("Tareas") }
         }
         Column(Modifier.padding(horizontal = 18.dp)) {
-            Text("Panel", fontSize = 34.sp, fontWeight = FontWeight.Black, color = Colores.Texto)
-            Text("Resumen de tu entorno de seguridad", color = Colores.TextoSecundario, fontSize = 15.sp)
+            Row(verticalAlignment = Alignment.Bottom) {
+                Column(Modifier.weight(1f)) {
+                    Text("Panel", fontSize = 34.sp, fontWeight = FontWeight.Black, color = Colores.Texto)
+                    Text("Resumen de tu entorno de seguridad", color = Colores.TextoSecundario, fontSize = 15.sp)
+                }
+                if (stats == null) Text("⚗ SIN DATOS REALES", fontSize = 10.sp, fontWeight = FontWeight.Bold,
+                    color = Colores.Morado,
+                    modifier = Modifier.background(Colores.LilaActivo, RoundedCornerShape(8.dp)).padding(horizontal = 8.dp, vertical = 5.dp))
+            }
             if (!remoto) {
                 Spacer(Modifier.height(8.dp))
                 Proximamente("Modo Local: métricas del motor completo requieren tu servidor ARTEX Linux.")
@@ -64,26 +78,26 @@ fun PantallaPanel(remoto: Boolean, direccion: String, irA: (String) -> Unit) {
             Spacer(Modifier.height(16.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Metrica(Modifier.weight(1f), Icons.Filled.Assignment, Colores.Morado, Colores.LilaActivo,
-                    cifra(listOf("active_tasks", "tasks_active", "tasks")), "Tareas activas") { irA("Tareas") }
+                    cifra(listOf("active_tasks", "tasks_active", "tasks")), "Tareas activas", if (stats == null) "Sin dato real" else "Dato del servidor", Colores.Verde) { irA("Tareas") }
                 Metrica(Modifier.weight(1f), Icons.Filled.Search, Colores.Azul, Colores.AzulFondo,
-                    cifra(listOf("findings", "total_findings")), "Hallazgos") { irA("Hallazgos") }
+                    cifra(listOf("findings", "total_findings")), "Hallazgos", if (stats == null) "Sin dato real" else "Dato del servidor", Colores.Azul) { irA("Hallazgos") }
             }
             Spacer(Modifier.height(12.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Metrica(Modifier.weight(1f), Icons.Filled.Warning, Colores.Rojo, Colores.RojoFondo,
-                    cifra(listOf("critical", "critical_findings")), "Críticos") { irA("Hallazgos") }
+                    cifra(listOf("critical", "critical_findings")), "Críticos", "Requieren atención", Colores.Rojo) { irA("Hallazgos") }
                 Metrica(Modifier.weight(1f), Icons.Filled.Schedule, Colores.Ambar, Colores.AmbarFondo,
-                    cifra(listOf("approvals", "pending_approvals")), "Aprobaciones") { irA("Más") }
+                    cifra(listOf("approvals", "pending_approvals")), "Aprobaciones", "Pendiente de revisión", Colores.Ambar) { irA("Más") }
             }
             Spacer(Modifier.height(16.dp))
 
-            Tarjeta(Modifier.fillMaxWidth()) {
+            Tarjeta(Modifier.fillMaxWidth(), alTocar = { irA("Tareas") }) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text("Actividad de los últimos 7 días", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Colores.Texto)
                         Text("Tareas y hallazgos por día", color = Colores.TextoSecundario, fontSize = 13.sp)
                     }
-                    Insignia("7 días", Colores.TextoSecundario, Color(0xFFF1F0F4))
+                    Row(Modifier.background(Color(0xFFF1F0F4), RoundedCornerShape(10.dp)).padding(horizontal = 10.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) { Icon(Icons.Filled.CalendarMonth, null, tint = Colores.TextoSecundario, modifier = Modifier.size(16.dp)); Spacer(Modifier.width(6.dp)); Text("7 días", fontSize = 13.sp, color = Colores.Texto); Icon(Icons.Filled.KeyboardArrowDown, null, tint = Colores.TextoSecundario, modifier = Modifier.size(16.dp)) }
                 }
                 Spacer(Modifier.height(12.dp))
                 val serie = stats?.let { s ->
@@ -91,10 +105,29 @@ fun PantallaPanel(remoto: Boolean, direccion: String, irA: (String) -> Unit) {
                         ?.split(",")?.mapNotNull { it.trim().toFloatOrNull() }
                 }
                 if (serie.isNullOrEmpty()) {
-                    Text("Sin serie real del servidor todavía. No se dibujan datos ficticios.",
-                        color = Colores.TextoSecundario, fontSize = 13.sp)
+                    Row {
+                        Column(Modifier.height(120.dp), verticalArrangement = Arrangement.SpaceBetween) {
+                            listOf("15", "10", "5", "0").forEach { Text(it, fontSize = 11.sp, color = Colores.TextoSecundario) }
+                        }
+                        Spacer(Modifier.width(8.dp))
+                        Box(Modifier.weight(1f).height(120.dp), contentAlignment = Alignment.Center) {
+                            Text("Sin serie real del servidor todavía.\nNo se dibujan datos ficticios.",
+                                color = Colores.TextoSecundario, fontSize = 13.sp)
+                        }
+                    }
+                    Row(Modifier.fillMaxWidth().padding(start = 28.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                        listOf("Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom").forEach {
+                            Text(it, fontSize = 12.sp, color = if (it == "Mié") Colores.Morado else Colores.TextoSecundario,
+                                fontWeight = if (it == "Mié") FontWeight.Bold else FontWeight.Normal)
+                        }
+                    }
                     Spacer(Modifier.height(8.dp))
-                    MotorRelieve(Modifier.fillMaxWidth().height(90.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.size(8.dp).background(Colores.Morado, androidx.compose.foundation.shape.CircleShape))
+                        Spacer(Modifier.width(6.dp))
+                        Text("Actividad registrada", fontSize = 12.sp, color = Colores.TextoSecundario, modifier = Modifier.weight(1f))
+                        Text("Total: — eventos", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Colores.Texto)
+                    }
                 } else {
                     GraficaActividad(serie)
                 }
@@ -128,6 +161,21 @@ fun PantallaPanel(remoto: Boolean, direccion: String, irA: (String) -> Unit) {
                     Icon(Icons.Filled.ChevronRight, null, tint = Colores.TextoSecundario)
                 }
             }
+            Spacer(Modifier.height(12.dp))
+            Tarjeta(Modifier.fillMaxWidth(), alTocar = { irA("Más") }) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    IconoEnCaja(Icons.Filled.HowToReg, Colores.Ambar, Colores.AmbarFondo)
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text("Aprobaciones", fontWeight = FontWeight.Bold, color = Colores.Texto)
+                        Text("Pendientes de revisión humana", color = Colores.TextoSecundario, fontSize = 13.sp)
+                    }
+                    Insignia("Pendiente", Colores.Ambar, Colores.AmbarFondo)
+                    Icon(Icons.Filled.ChevronRight, null, tint = Colores.TextoSecundario)
+                }
+            }
+            Spacer(Modifier.height(16.dp))
+            MotorRelieve(Modifier.fillMaxWidth().height(70.dp))
             Spacer(Modifier.height(24.dp))
         }
     }
@@ -136,7 +184,7 @@ fun PantallaPanel(remoto: Boolean, direccion: String, irA: (String) -> Unit) {
 @Composable
 private fun Metrica(
     modifier: Modifier, icono: ImageVector, color: Color, fondo: Color,
-    valor: String, nombre: String, alTocar: () -> Unit
+    valor: String, nombre: String, subtexto: String, colorSub: Color, alTocar: () -> Unit
 ) {
     Tarjeta(modifier, alTocar = alTocar) {
         IconoEnCaja(icono, color, fondo, 46)
@@ -144,6 +192,13 @@ private fun Metrica(
         Text(valor, fontSize = 34.sp, fontWeight = FontWeight.Black,
             color = if (nombre == "Críticos") Colores.Rojo else Colores.Texto)
         Text(nombre, fontWeight = FontWeight.SemiBold, color = Colores.Texto)
+        Spacer(Modifier.height(4.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(7.dp).background(colorSub, androidx.compose.foundation.shape.CircleShape))
+            Spacer(Modifier.width(6.dp))
+            Text(subtexto, fontSize = 12.sp, color = Colores.TextoSecundario, modifier = Modifier.weight(1f))
+            Icon(Icons.Filled.ChevronRight, null, tint = colorSub, modifier = Modifier.size(16.dp))
+        }
     }
 }
 
