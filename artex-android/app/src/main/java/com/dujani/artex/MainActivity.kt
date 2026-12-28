@@ -24,10 +24,10 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             TemaArtex {
-                var enEntorno by remember { mutableStateOf(true) }
+                var enEntorno by remember { mutableStateOf(false) } // CAPTURA TEMPORAL bucle 002-003: restaurar true tras capturar
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf("Panel") }
+                var pestana by remember { mutableStateOf(intent.getStringExtra("pantalla") ?: "Panel") }
 
                 Column(
                     Modifier.fillMaxSize().background(Colores.Fondo)
