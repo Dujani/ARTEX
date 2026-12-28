@@ -50,7 +50,7 @@ fun Cabecera(subtitulo: String, acciones: @Composable RowScope.() -> Unit = {}) 
         Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Logotipo(Modifier.size(46.dp))
+        Logotipo(Modifier.size(54.dp))
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {
             Text("ARTEX", fontSize = 26.sp, fontWeight = FontWeight.Black, color = Colores.Texto, letterSpacing = 2.sp)
@@ -86,7 +86,7 @@ fun Tarjeta(
             )
             .border(if (seleccionada) 1.6.dp else 1.dp, if (seleccionada) Colores.Morado else Colores.Borde, forma)
             .then(if (alTocar != null) Modifier.clickable { alTocar() } else Modifier)
-            .padding(16.dp),
+            .padding(13.dp),
         content = contenido
     )
 }

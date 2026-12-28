@@ -54,17 +54,17 @@ fun PantallaEntorno(
             BotonCirculo(Icons.Filled.MoreVert, "Más opciones") { dialogoConexiones = true }
         }
         Column(Modifier.padding(horizontal = 18.dp)) {
-            Text("Elegir entorno", fontSize = 34.sp, fontWeight = FontWeight.Black, color = Colores.Texto)
+            Text("Elegir entorno", fontSize = 30.sp, fontWeight = FontWeight.Black, color = Colores.Texto)
             Text("Selecciona dónde se ejecutará el\nmotor de ARTEX.", color = Colores.TextoSecundario, fontSize = 16.sp)
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(10.dp))
 
             Tarjeta(Modifier.fillMaxWidth(), seleccionada = remoto, alTocar = { remoto = true }) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    IconoEnCaja(Icons.Filled.Dns, Colores.Morado, Colores.LilaActivo, 64)
+                    IconoEnCaja(Icons.Filled.Dns, Colores.Morado, Colores.LilaActivo, 54)
                     Spacer(Modifier.width(14.dp))
                     Column(Modifier.weight(1f)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("Servidor remoto", fontSize = 19.sp, fontWeight = FontWeight.Bold, color = Colores.Texto, modifier = Modifier.weight(1f))
+                            Text("Servidor remoto", fontSize = 17.sp, fontWeight = FontWeight.Bold, color = Colores.Texto, modifier = Modifier.weight(1f))
                             Insignia("Recomendado", Colores.Verde, Colores.VerdeFondo)
                         }
                         Text("Motor completo, sandbox y PostgreSQL en tu servidor Linux",
@@ -84,15 +84,15 @@ fun PantallaEntorno(
                     ChipEntorno(Icons.Filled.Bolt, "Potencia total")
                 }
             }
-            Spacer(Modifier.height(14.dp))
+            Spacer(Modifier.height(10.dp))
 
             Tarjeta(Modifier.fillMaxWidth(), seleccionada = !remoto, alTocar = { remoto = false }) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    IconoEnCaja(Icons.Filled.PhoneAndroid, Colores.TextoSecundario, Color(0xFFF1F0F4), 64)
+                    IconoEnCaja(Icons.Filled.PhoneAndroid, Colores.TextoSecundario, Color(0xFFF1F0F4), 54)
                     Spacer(Modifier.width(14.dp))
                     Column(Modifier.weight(1f)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("Local", fontSize = 19.sp, fontWeight = FontWeight.Bold, color = Colores.Texto, modifier = Modifier.weight(1f))
+                            Text("Local", fontSize = 17.sp, fontWeight = FontWeight.Bold, color = Colores.Texto, modifier = Modifier.weight(1f))
                             Insignia("Limitado", Colores.Ambar, Colores.AmbarFondo)
                         }
                         Text("Cliente y capacidades verificadas en este teléfono",
@@ -104,14 +104,14 @@ fun PantallaEntorno(
                     } else Box(Modifier.size(28.dp).border(1.6.dp, Colores.Borde, CircleShape))
                 }
             }
-            Spacer(Modifier.height(14.dp))
+            Spacer(Modifier.height(10.dp))
 
             FilaMenu(Icons.Filled.Link, "Administrar conexiones", null) { dialogoConexiones = true }
             Spacer(Modifier.height(10.dp))
             FilaMenu(Icons.Filled.MonitorHeart, "Comprobar conexión", if (comprobando) "…" else null) { comprobar() }
             Spacer(Modifier.height(10.dp))
             FilaMenu(Icons.Filled.Memory, "Estado del motor", estadoMotor) { comprobar() }
-            Spacer(Modifier.height(18.dp))
+            Spacer(Modifier.height(12.dp))
 
             Text("Dirección del servidor", fontSize = 17.sp, fontWeight = FontWeight.Bold, color = Colores.Texto)
             Spacer(Modifier.height(8.dp))
@@ -134,7 +134,7 @@ fun PantallaEntorno(
             Spacer(Modifier.height(8.dp))
             Text("Usa la URL de tu instancia ARTEX.\nDebe ser accesible desde esta red.",
                 color = Colores.TextoSecundario, fontSize = 14.sp)
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(10.dp))
 
             Box(
                 Modifier.fillMaxWidth().height(58.dp).shadow(8.dp, RoundedCornerShape(16.dp))
@@ -148,7 +148,7 @@ fun PantallaEntorno(
                     Icon(Icons.Filled.ArrowForward, null, tint = Color.White)
                 }
             }
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(10.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconoEnCaja(Icons.Filled.Shield, Colores.Morado, Colores.LilaActivo, 46)
                 Spacer(Modifier.width(12.dp))
