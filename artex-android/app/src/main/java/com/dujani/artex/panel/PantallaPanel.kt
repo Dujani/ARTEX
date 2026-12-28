@@ -61,8 +61,8 @@ fun PantallaPanel(remoto: Boolean, direccion: String, irA: (String) -> Unit) {
         Column(Modifier.padding(horizontal = 18.dp)) {
             Row(verticalAlignment = Alignment.Bottom) {
                 Column(Modifier.weight(1f)) {
-                    Text("Panel", fontSize = 34.sp, fontWeight = FontWeight.Black, color = Colores.Texto)
-                    Text("Resumen de tu entorno de seguridad", color = Colores.TextoSecundario, fontSize = 15.sp)
+                    Text("Panel", fontSize = 30.sp, fontWeight = FontWeight.Black, color = Colores.Texto)
+                    Text("Resumen de tu entorno de seguridad", color = Colores.TextoSecundario, fontSize = 13.sp, maxLines = 1)
                 }
                 if (stats == null) Text("⚗ SIN DATOS REALES", fontSize = 10.sp, fontWeight = FontWeight.Bold,
                     color = Colores.Morado,
@@ -73,9 +73,9 @@ fun PantallaPanel(remoto: Boolean, direccion: String, irA: (String) -> Unit) {
                 Proximamente("Modo Local: métricas del motor completo requieren tu servidor ARTEX Linux.")
             } else if (error != null) {
                 Spacer(Modifier.height(8.dp))
-                Text("Sin conexión con el servidor: $error", color = Colores.Rojo, fontSize = 13.sp)
+                Text("Sin conexión con el servidor ARTEX.", color = Colores.Rojo, fontSize = 13.sp)
             }
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(10.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Metrica(Modifier.weight(1f), Icons.Filled.Assignment, Colores.Morado, Colores.LilaActivo,
                     cifra(listOf("active_tasks", "tasks_active", "tasks")), "Tareas activas", if (stats == null) "Sin dato real" else "Dato del servidor", Colores.Verde) { irA("Tareas") }
@@ -187,9 +187,9 @@ private fun Metrica(
     valor: String, nombre: String, subtexto: String, colorSub: Color, alTocar: () -> Unit
 ) {
     Tarjeta(modifier, alTocar = alTocar) {
-        IconoEnCaja(icono, color, fondo, 46)
-        Spacer(Modifier.height(10.dp))
-        Text(valor, fontSize = 34.sp, fontWeight = FontWeight.Black,
+        IconoEnCaja(icono, color, fondo, 40)
+        Spacer(Modifier.height(6.dp))
+        Text(valor, fontSize = 30.sp, fontWeight = FontWeight.Black,
             color = if (nombre == "Críticos") Colores.Rojo else Colores.Texto)
         Text(nombre, fontWeight = FontWeight.SemiBold, color = Colores.Texto)
         Spacer(Modifier.height(4.dp))
