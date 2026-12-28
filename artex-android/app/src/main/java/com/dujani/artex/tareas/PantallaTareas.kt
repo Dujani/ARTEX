@@ -86,11 +86,11 @@ fun PantallaTareas(remoto: Boolean, direccion: String, verDetalle: (String) -> U
         }
         Column(Modifier.padding(horizontal = 16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Tareas", fontSize = 32.sp, fontWeight = FontWeight.Black, color = Colores.Texto, modifier = Modifier.weight(1f))
+                Text("Tareas", fontSize = 28.sp, fontWeight = FontWeight.Black, color = Colores.Texto, modifier = Modifier.weight(1f))
                 Insignia(if (respuesta == null) "— activas" else "${tareas.size} activas", Colores.Morado, Colores.LilaActivo)
             }
             Text("Gestiona y sigue tus evaluaciones de seguridad", color = Colores.TextoSecundario, fontSize = 14.sp)
-            Spacer(Modifier.height(14.dp))
+            Spacer(Modifier.height(10.dp))
 
             Row(Modifier.fillMaxWidth().background(Color(0xFFF1F0F4), RoundedCornerShape(14.dp)).padding(4.dp)) {
                 Segmento(Modifier.weight(1f), "Actuales", !archivadas) { archivadas = false }
@@ -102,14 +102,14 @@ fun PantallaTareas(remoto: Boolean, direccion: String, verDetalle: (String) -> U
                     value = busqueda, onValueChange = { busqueda = it },
                     placeholder = { Text("Buscar descripción, objetivo o ID", fontSize = 14.sp) },
                     leadingIcon = { Icon(Icons.Filled.Search, null, tint = Colores.TextoSecundario) },
-                    singleLine = true, modifier = Modifier.weight(1f).height(54.dp),
+                    singleLine = true, modifier = Modifier.weight(1f).height(48.dp),
                     shape = RoundedCornerShape(14.dp),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = Colores.Morado, unfocusedBorderColor = Colores.Borde,
                         focusedContainerColor = Color.White, unfocusedContainerColor = Color.White)
                 )
                 Spacer(Modifier.width(10.dp))
-                Box(Modifier.size(54.dp).shadow(3.dp, RoundedCornerShape(14.dp))
+                Box(Modifier.size(48.dp).shadow(3.dp, RoundedCornerShape(14.dp))
                     .background(Color.White, RoundedCornerShape(14.dp))
                     .border(1.dp, Colores.Borde, RoundedCornerShape(14.dp))
                     .clickable { aviso = "Filtros: estado y categoría debajo" }, Alignment.Center) {
@@ -123,7 +123,7 @@ fun PantallaTareas(remoto: Boolean, direccion: String, verDetalle: (String) -> U
             }
             Spacer(Modifier.height(12.dp))
             Box(
-                Modifier.fillMaxWidth().height(54.dp).shadow(6.dp, RoundedCornerShape(14.dp))
+                Modifier.fillMaxWidth().height(48.dp).shadow(6.dp, RoundedCornerShape(14.dp))
                     .background(Color(0xFF111111), RoundedCornerShape(14.dp))
                     .clickable { nuevaTarea = true },
                 contentAlignment = Alignment.Center
@@ -134,7 +134,7 @@ fun PantallaTareas(remoto: Boolean, direccion: String, verDetalle: (String) -> U
                     Text("Nueva tarea", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                 }
             }
-            Spacer(Modifier.height(14.dp))
+            Spacer(Modifier.height(10.dp))
 
             when {
                 !remoto -> TarjetaEstado("Sin tareas en Local",
@@ -305,7 +305,7 @@ private fun Segmento(modifier: Modifier, texto: String, activo: Boolean, alTocar
     Box(
         modifier.shadow(if (activo) 3.dp else 0.dp, RoundedCornerShape(11.dp))
             .background(if (activo) Color.White else Color.Transparent, RoundedCornerShape(11.dp))
-            .clickable { alTocar() }.padding(vertical = 11.dp),
+            .clickable { alTocar() }.padding(vertical = 8.dp),
         contentAlignment = Alignment.Center
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -323,7 +323,7 @@ private fun Filtro(modifier: Modifier, icono: ImageVector, texto: String, alToca
         .padding(horizontal = 12.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
         Icon(icono, null, tint = Colores.TextoSecundario, modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(8.dp))
-        Text(texto, fontSize = 13.sp, color = Colores.Texto, modifier = Modifier.weight(1f))
+        Text(texto, fontSize = 12.sp, color = Colores.Texto, modifier = Modifier.weight(1f), maxLines = 1)
         Icon(Icons.Filled.ArrowDropDown, null, tint = Colores.TextoSecundario)
     }
 }
