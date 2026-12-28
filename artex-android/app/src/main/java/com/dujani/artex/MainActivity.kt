@@ -32,10 +32,10 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // CAPTURA TEMPORAL Hallazgos
+                var enEntorno by remember { mutableStateOf(false) } // CAPTURA TEMPORAL Tráfico
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Hallazgos") } // CAPTURA TEMPORAL Hallazgos
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Tráfico") } // CAPTURA TEMPORAL Tráfico
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
