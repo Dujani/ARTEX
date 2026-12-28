@@ -74,12 +74,12 @@ fun PantallaNuevaTarea(remoto: Boolean, direccion: String, volver: () -> Unit = 
                 }
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
-                    Text("Nueva tarea", fontSize = 26.sp, fontWeight = FontWeight.Black, color = Colores.Texto)
-                    Text("Configura y crea una tarea de seguridad", color = Colores.TextoSecundario, fontSize = 13.sp)
+                    Text("Nueva tarea", fontSize = 24.sp, fontWeight = FontWeight.Black, color = Colores.Texto)
+                    Text("Configura y crea una tarea de seguridad", color = Colores.TextoSecundario, fontSize = 12.sp, maxLines = 1)
                 }
                 Insignia(if (remoto) "Servidor real" else "Local", Colores.Morado, Colores.LilaActivo)
             }
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(8.dp))
 
             Tarjeta(Modifier.fillMaxWidth()) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -91,7 +91,7 @@ fun PantallaNuevaTarea(remoto: Boolean, direccion: String, volver: () -> Unit = 
                             color = Colores.TextoSecundario, fontSize = 12.sp)
                     }
                 }
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(7.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     Campo(Modifier.weight(1f), "Nombre de la tarea", nombre, { nombre = it }, Icons.Filled.Edit)
                     Campo(Modifier.weight(1f), "Cliente", cliente, { cliente = it }, Icons.Filled.ArrowDropDown)
@@ -106,9 +106,9 @@ fun PantallaNuevaTarea(remoto: Boolean, direccion: String, volver: () -> Unit = 
                         }
                     }
                 }
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(7.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf("Pentest web", "Red", "API", "Móvil").forEach { t ->
+                    listOf("Pentest web", "Red", "API").forEach { t ->
                         val activo = tipo == t
                         Row(Modifier.background(if (activo) Colores.LilaActivo else Color.White, RoundedCornerShape(50))
                             .border(1.dp, if (activo) Colores.Morado else Colores.Borde, RoundedCornerShape(50))
@@ -122,7 +122,7 @@ fun PantallaNuevaTarea(remoto: Boolean, direccion: String, volver: () -> Unit = 
                     }
                 }
             }
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(8.dp))
 
             Tarjeta(Modifier.fillMaxWidth()) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -134,11 +134,11 @@ fun PantallaNuevaTarea(remoto: Boolean, direccion: String, volver: () -> Unit = 
                         if (confirma) Colores.Verde else Colores.Ambar,
                         if (confirma) Colores.VerdeFondo else Colores.AmbarFondo)
                 }
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(7.dp))
                 Campo(Modifier.fillMaxWidth(), "Objetivo / Dominio o IP", objetivo, { objetivo = it }, Icons.Filled.Language)
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(7.dp))
                 Campo(Modifier.fillMaxWidth(), "Rango autorizado", rango, { rango = it }, Icons.Filled.Link)
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(7.dp))
                 Row(Modifier.fillMaxWidth().background(Color(0xFFF1F0F4), RoundedCornerShape(12.dp)).padding(4.dp)) {
                     listOf("Web", "Red", "API").forEach { s ->
                         val activo = superficie == s
@@ -158,7 +158,7 @@ fun PantallaNuevaTarea(remoto: Boolean, direccion: String, volver: () -> Unit = 
                         color = Colores.TextoSecundario, fontSize = 12.sp)
                 }
             }
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(8.dp))
 
             Tarjeta(Modifier.fillMaxWidth()) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -168,7 +168,7 @@ fun PantallaNuevaTarea(remoto: Boolean, direccion: String, volver: () -> Unit = 
                         fontSize = 16.sp, modifier = Modifier.weight(1f))
                     Text("Opcional", color = Colores.TextoSecundario, fontSize = 13.sp)
                 }
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(7.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Campo(Modifier.weight(1f), "Ej. /admin/borrado, /api/pagos, 10.0.0.5",
                         exclusionNueva, { exclusionNueva = it }, Icons.Filled.Close)
@@ -195,7 +195,7 @@ fun PantallaNuevaTarea(remoto: Boolean, direccion: String, volver: () -> Unit = 
                     }
                 }
             }
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(8.dp))
 
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Tarjeta(Modifier.weight(1f)) {
@@ -207,7 +207,7 @@ fun PantallaNuevaTarea(remoto: Boolean, direccion: String, volver: () -> Unit = 
                             Text("Presupuesto en pesos mexicanos", color = Colores.TextoSecundario, fontSize = 11.sp)
                         }
                     }
-                    Spacer(Modifier.height(10.dp))
+                    Spacer(Modifier.height(7.dp))
                     Row(Modifier.fillMaxWidth().background(Color(0xFFF6F3FC), RoundedCornerShape(10.dp))
                         .border(1.dp, Colores.Borde, RoundedCornerShape(10.dp)).padding(10.dp),
                         verticalAlignment = Alignment.CenterVertically) {
@@ -235,7 +235,7 @@ fun PantallaNuevaTarea(remoto: Boolean, direccion: String, volver: () -> Unit = 
                         }
                         Insignia("${modelos.size} pasos", Colores.Morado, Colores.LilaActivo)
                     }
-                    Spacer(Modifier.height(10.dp))
+                    Spacer(Modifier.height(7.dp))
                     if (modelos.isEmpty()) {
                         Proximamente(if (remoto) "Sin perfiles LLM del servidor todavía; la cadena se define en Modelos LLM."
                             else "La cadena de modelos vive en tu servidor ARTEX.")
@@ -263,7 +263,7 @@ fun PantallaNuevaTarea(remoto: Boolean, direccion: String, volver: () -> Unit = 
                             .padding(vertical = 8.dp), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
                 }
             }
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(8.dp))
 
             Tarjeta(Modifier.fillMaxWidth()) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -287,7 +287,7 @@ fun PantallaNuevaTarea(remoto: Boolean, direccion: String, volver: () -> Unit = 
                     }
                 }
             }
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(8.dp))
 
             Row(Modifier.fillMaxWidth().background(Colores.LilaActivo, RoundedCornerShape(16.dp))
                 .border(1.dp, Colores.Morado, RoundedCornerShape(16.dp)).padding(12.dp),
@@ -302,7 +302,7 @@ fun PantallaNuevaTarea(remoto: Boolean, direccion: String, volver: () -> Unit = 
                 }
                 Icon(Icons.Filled.Shield, null, tint = Colores.Morado, modifier = Modifier.size(30.dp))
             }
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(8.dp))
 
             val puedeCrear = remoto && confirma && nombre.isNotBlank() && objetivo.isNotBlank()
             Box(Modifier.fillMaxWidth().height(54.dp).shadow(6.dp, RoundedCornerShape(14.dp))
@@ -354,9 +354,9 @@ private fun Campo(modifier: Modifier, etiqueta: String, valor: String,
                   alCambiar: (String) -> Unit, icono: ImageVector) {
     OutlinedTextField(
         value = valor, onValueChange = alCambiar, singleLine = true,
-        label = { Text(etiqueta, fontSize = 11.sp) },
+        label = { Text(etiqueta, fontSize = 11.sp, maxLines = 1) },
         trailingIcon = { Icon(icono, null, tint = Colores.Morado, modifier = Modifier.size(18.dp)) },
-        modifier = modifier, shape = RoundedCornerShape(12.dp),
+        modifier = modifier.height(52.dp), shape = RoundedCornerShape(12.dp),
         colors = OutlinedTextFieldDefaults.colors(
             focusedBorderColor = Colores.Morado, unfocusedBorderColor = Colores.Borde,
             focusedContainerColor = Color.White, unfocusedContainerColor = Color.White)
