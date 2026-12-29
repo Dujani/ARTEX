@@ -68,10 +68,10 @@ class MainActivity : ComponentActivity() {
                 var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 053
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Ajustes y paridad") } // captura temporal bucle 055
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Local en este teléfono") } // captura temporal bucle 057
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
-                LaunchedEffect(Unit) { kotlinx.coroutines.delay(4500); if (pestana == "Ajustes y paridad") pestana = "Cambiar contraseña" } // avanceCaptura temporal 055-056
+                LaunchedEffect(Unit) { kotlinx.coroutines.delay(4500); if (pestana == "Local en este teléfono") pestana = "Caché local" } // avanceCaptura temporal 057-058
 
                 Column(
                     Modifier.fillMaxSize().background(Colores.Fondo)
