@@ -31,12 +31,16 @@ import com.dujani.artex.mcp.PantallaMcp
 import com.dujani.artex.grabacion.PantallaGrabacion
 import com.dujani.artex.navegador.PantallaNavegador
 import com.dujani.artex.espacio.PantallaEspacio
+import com.dujani.artex.sincronizacion.PantallaSincronizacion
+import com.dujani.artex.reglas.PantallaReglas
+import com.dujani.artex.intercepcionactivos.PantallaIntercepcionActivos
+import com.dujani.artex.bot.PantallaBot
 import com.dujani.artex.tema.Colores
 import com.dujani.artex.tema.TemaArtex
 
 // Aplicacion nueva desde el codigo original del fork Dujani/ARTEX y las 754 imagenes.
 // Organizacion por apartado: entorno, panel, tareas, hallazgos, activos, mas.
-// Bucle 019-023: Entorno restaurado como inicio; captura por intent pantalla= Entorno restaurado como inicio; captura por intent pantalla=
+// Bucle 023-028: Entorno restaurado como inicio; captura por intent pantalla=
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -86,6 +90,10 @@ class MainActivity : ComponentActivity() {
                                 "Grabación LLM" -> PantallaGrabacion(remoto, direccion)
                                 "Navegador" -> PantallaNavegador(remoto, direccion)
                                 "Espacio de trabajo" -> PantallaEspacio(remoto, direccion)
+                                "Sincronización de activos" -> PantallaSincronizacion(remoto, direccion)
+                                "Reglas de intercepción" -> PantallaReglas(remoto, direccion)
+                                "Intercepción de activos" -> PantallaIntercepcionActivos(remoto, direccion)
+                                "Bot de chat" -> PantallaBot(remoto, direccion)
                                 "Más" -> PantallaMas(remoto, irA = { pestana = it },
                                     cambiarEntorno = { enEntorno = true })
                                 else -> PantallaPanel(remoto, direccion) { pestana = it }
@@ -96,7 +104,7 @@ class MainActivity : ComponentActivity() {
                         BarraInferior(when {
                             detalleTarea != null -> "Tareas"
                             detalleHallazgo != null -> "Hallazgos"
-                            else -> when (pestana) { "Tráfico", "Chat", "Aprobaciones", "Modelos LLM", "Agentes", "Ejecución de herramientas", "Ajustes del sistema", "Acceso", "Habilidades", "Herramientas", "MCP", "Grabación LLM", "Navegador", "Espacio de trabajo" -> "Más"; "Nueva tarea" -> "Tareas"; else -> pestana }
+                            else -> when (pestana) { "Tráfico", "Chat", "Aprobaciones", "Modelos LLM", "Agentes", "Ejecución de herramientas", "Ajustes del sistema", "Acceso", "Habilidades", "Herramientas", "MCP", "Grabación LLM", "Navegador", "Espacio de trabajo", "Sincronización de activos", "Reglas de intercepción", "Intercepción de activos", "Bot de chat" -> "Más"; "Nueva tarea" -> "Tareas"; else -> pestana }
                         }) { detalleTarea = null; detalleHallazgo = null; pestana = it }
                         Spacer(Modifier.windowInsetsPadding(WindowInsets.navigationBars))
                     }
