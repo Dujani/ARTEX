@@ -31,7 +31,7 @@ import com.dujani.artex.tema.TemaArtex
 
 // Aplicacion nueva desde el codigo original del fork Dujani/ARTEX y las 754 imagenes.
 // Organizacion por apartado: entorno, panel, tareas, hallazgos, activos, mas.
-// Bucle 009-011: Entorno restaurado como inicio; captura por intent pantalla=
+// Bucle 013-018: Entorno restaurado como inicio; captura por intent pantalla=
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
