@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -50,10 +51,10 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(pantallaIntent == null) }
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 034
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Entorno") }
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Detalle Resumen") } // captura temporal bucle 034
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
@@ -110,17 +111,27 @@ class MainActivity : ComponentActivity() {
                                 "Detalle Hallazgos" -> PantallaDetalleTarea(remoto, direccion, "Tarea", volver = { pestana = "Tareas" }, pestanaInicial = "Hallazgos")
                                 "Detalle Reverificaciones" -> PantallaDetalleTarea(remoto, direccion, "Tarea", volver = { pestana = "Tareas" }, pestanaInicial = "Reverificaciones")
                                 "Detalle Activos" -> PantallaDetalleTarea(remoto, direccion, "Tarea", volver = { pestana = "Tareas" }, pestanaInicial = "Activos")
+                                "Detalle Credenciales" -> PantallaDetalleTarea(remoto, direccion, "Tarea", volver = { pestana = "Tareas" }, pestanaInicial = "Credenciales")
+                                "Detalle Cobertura" -> PantallaDetalleTarea(remoto, direccion, "Tarea", volver = { pestana = "Tareas" }, pestanaInicial = "Cobertura")
+                                "Detalle Aprobación" -> PantallaDetalleTarea(remoto, direccion, "Tarea", volver = { pestana = "Tareas" }, pestanaInicial = "Aprobación")
+                                "Detalle Informe" -> PantallaDetalleTarea(remoto, direccion, "Tarea", volver = { pestana = "Tareas" }, pestanaInicial = "Informe")
                                 "Más" -> PantallaMas(remoto, irA = { pestana = it },
                                     cambiarEntorno = { enEntorno = true })
                                 else -> PantallaPanel(remoto, direccion, irA = { pestana = it }, alEntrarLocal = { remoto = false })
                             }
+                        }
+                        // avanceCaptura temporal: el toque del flujo pasa a la siguiente pantalla
+                        if (pestana == "Detalle Resumen") {
+                            Box(Modifier.fillMaxWidth().height(160.dp).align(androidx.compose.ui.Alignment.BottomCenter)
+                                .padding(bottom = 250.dp)
+                                .clickable { pestana = "Detalle Grafo" })
                         }
                     }
                     if (!enEntorno) {
                         BarraInferior(when {
                             detalleTarea != null -> "Tareas"
                             detalleHallazgo != null -> "Hallazgos"
-                            else -> when (pestana) { "Tráfico", "Chat", "Aprobaciones", "Modelos LLM", "Agentes", "Ejecución de herramientas", "Ajustes del sistema", "Acceso", "Habilidades", "Herramientas", "MCP", "Grabación LLM", "Navegador", "Espacio de trabajo", "Sincronización de activos", "Reglas de intercepción", "Intercepción de activos", "Bot de chat", "Registros", "Diálogo confirmación" -> "Más"; "Nueva tarea", "Detalle Sesiones", "Detalle Resumen", "Detalle Grafo", "Detalle Difusión", "Detalle Dreamer", "Detalle Hallazgos", "Detalle Reverificaciones", "Detalle Activos" -> "Tareas"; "Hallazgos vacío" -> "Hallazgos"; "Panel sin conexión" -> "Panel"; else -> pestana }
+                            else -> when (pestana) { "Tráfico", "Chat", "Aprobaciones", "Modelos LLM", "Agentes", "Ejecución de herramientas", "Ajustes del sistema", "Acceso", "Habilidades", "Herramientas", "MCP", "Grabación LLM", "Navegador", "Espacio de trabajo", "Sincronización de activos", "Reglas de intercepción", "Intercepción de activos", "Bot de chat", "Registros", "Diálogo confirmación" -> "Más"; "Nueva tarea", "Detalle Sesiones", "Detalle Resumen", "Detalle Grafo", "Detalle Difusión", "Detalle Dreamer", "Detalle Hallazgos", "Detalle Reverificaciones", "Detalle Activos", "Detalle Credenciales", "Detalle Cobertura", "Detalle Aprobación", "Detalle Informe" -> "Tareas"; "Hallazgos vacío" -> "Hallazgos"; "Panel sin conexión" -> "Panel"; else -> pestana }
                         }) { detalleTarea = null; detalleHallazgo = null; pestana = it }
                         Spacer(Modifier.windowInsetsPadding(WindowInsets.navigationBars))
                     }
