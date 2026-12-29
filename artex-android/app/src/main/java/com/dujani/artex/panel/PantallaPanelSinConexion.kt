@@ -45,7 +45,7 @@ fun PantallaPanelSinConexion(
                     Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 16.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Box(Modifier.size(170.dp), Alignment.Center) {
+                    Box(Modifier.size(132.dp), Alignment.Center) {
                         Canvas(Modifier.fillMaxSize()) {
                             drawCircle(
                                 color = Colores.Morado.copy(alpha = 0.45f),
@@ -53,7 +53,7 @@ fun PantallaPanelSinConexion(
                             )
                             drawCircle(color = Colores.LilaActivo, radius = size.minDimension * 0.36f)
                         }
-                        Icon(Icons.Filled.Dns, null, tint = Colores.Morado, modifier = Modifier.size(92.dp))
+                        Icon(Icons.Filled.Dns, null, tint = Colores.Morado, modifier = Modifier.size(72.dp))
                         Box(
                             Modifier.size(58.dp).align(Alignment.BottomEnd)
                                 .background(Color.White, CircleShape)
@@ -100,9 +100,9 @@ fun PantallaPanelSinConexion(
                     }
                     Spacer(Modifier.height(12.dp))
                     Row(
-                        Modifier.fillMaxWidth().height(66.dp).background(Color.White, RoundedCornerShape(16.dp))
+                        Modifier.fillMaxWidth().background(Color.White, RoundedCornerShape(16.dp))
                             .border(1.4.dp, Colores.Morado, RoundedCornerShape(16.dp))
-                            .clickable { alEntrarLocal() }.padding(horizontal = 16.dp),
+                            .clickable { alEntrarLocal() }.padding(horizontal = 16.dp, vertical = 12.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(Icons.Filled.Home, null, tint = Colores.Morado, modifier = Modifier.size(30.dp))
