@@ -58,7 +58,7 @@ class MainActivity : ComponentActivity() {
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
                 // avanceCaptura temporal: tras la primera captura pasa a la siguiente pantalla
-                LaunchedEffect(Unit) { kotlinx.coroutines.delay(7500); if (pestana == "Detalle Resumen") pestana = "Detalle Grafo" }
+                LaunchedEffect(Unit) { kotlinx.coroutines.delay(6800); if (pestana == "Detalle Resumen") pestana = "Detalle Grafo" }
 
                 Column(
                     Modifier.fillMaxSize().background(Colores.Fondo)
