@@ -47,7 +47,7 @@ fun PantallaDetalleTarea(remoto: Boolean, direccion: String, titulo: String, vol
             .findAll(texto).map { it.groupValues[1] }.distinct().take(12).toList()
     }
     val pestanas = listOf("Resumen", "Sesiones", "Grafo", "Difusión", "Dreamer", "Hallazgos",
-        "Reverificaciones", "Activos", "Credenciales", "Cobertura", "Aprobación", "Informe")
+        "Reverificaciones", "Activos", "Tráfico", "Aprobaciones", "Registros", "Credenciales", "Informe")
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
@@ -181,10 +181,6 @@ fun PantallaDetalleTarea(remoto: Boolean, direccion: String, titulo: String, vol
                 "Hallazgos" -> PestanaHallazgosTarea(remoto, direccion) { aviso = it }
                 "Reverificaciones" -> PestanaReverificaciones(remoto, direccion) { aviso = it }
                 "Activos" -> PestanaActivosPrueba(remoto, direccion) { aviso = it }
-                "Credenciales" -> PestanaCredenciales(remoto, direccion) { aviso = it }
-                "Cobertura" -> PestanaCobertura(remoto, direccion) { aviso = it }
-                "Aprobación" -> PestanaAprobacionIntercepcion(remoto, direccion) { aviso = it }
-                "Informe" -> PestanaInforme(remoto, direccion) { aviso = it }
                 else -> Tarjeta(Modifier.fillMaxWidth()) {
                     Text(pestana, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Colores.Texto)
                     Spacer(Modifier.height(6.dp))
