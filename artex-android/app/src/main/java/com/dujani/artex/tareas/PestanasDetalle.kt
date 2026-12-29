@@ -63,7 +63,7 @@ fun PestanaSesiones(remoto: Boolean, direccion: String, aviso: (String) -> Unit)
     val (respuesta, error) = useRespuesta(remoto, direccion, "/api/conversations")
     val sesiones = titulosDe(respuesta)
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Icon(Icons.Filled.History, null, tint = Colores.Morado, modifier = Modifier.size(20.dp))
+        Icon(Icons.Filled.Refresh, null, tint = Colores.Morado, modifier = Modifier.size(20.dp))
         Spacer(Modifier.width(7.dp))
         Text("Chat histórico", fontWeight = FontWeight.Bold, fontSize = 17.sp,
             color = Colores.Texto, modifier = Modifier.weight(1f))
@@ -94,7 +94,7 @@ fun PestanaSesiones(remoto: Boolean, direccion: String, aviso: (String) -> Unit)
     Spacer(Modifier.height(6.dp))
     Tarjeta(Modifier.fillMaxWidth(), seleccionada = true) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Filled.HourglassEmpty, null, tint = Colores.Morado, modifier = Modifier.size(19.dp))
+            Icon(Icons.Filled.Schedule, null, tint = Colores.Morado, modifier = Modifier.size(19.dp))
             Spacer(Modifier.width(7.dp))
             Text("Aprobación requerida", fontWeight = FontWeight.Bold, color = Colores.Texto)
         }
@@ -155,7 +155,7 @@ fun PestanaResumen(remoto: Boolean, direccion: String, titulo: String, aviso: (S
     Spacer(Modifier.height(12.dp))
     Tarjeta(Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Filled.BarChart, null, tint = Colores.Morado, modifier = Modifier.size(20.dp))
+            Icon(Icons.Filled.ShowChart, null, tint = Colores.Morado, modifier = Modifier.size(20.dp))
             Spacer(Modifier.width(7.dp))
             Text("Progreso", fontWeight = FontWeight.Bold, fontSize = 17.sp,
                 color = Colores.Texto, modifier = Modifier.weight(1f))
@@ -198,7 +198,7 @@ fun PestanaResumen(remoto: Boolean, direccion: String, titulo: String, aviso: (S
     Spacer(Modifier.height(12.dp))
     Tarjeta(Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Filled.AccountBalanceWallet, null, tint = Colores.Morado, modifier = Modifier.size(20.dp))
+            Icon(Icons.Filled.Balance, null, tint = Colores.Morado, modifier = Modifier.size(20.dp))
             Spacer(Modifier.width(7.dp))
             Text("Presupuesto", fontWeight = FontWeight.Bold, fontSize = 17.sp,
                 color = Colores.Texto, modifier = Modifier.weight(1f))
@@ -339,10 +339,10 @@ fun PestanaDreamer(remoto: Boolean, aviso: (String) -> Unit) {
     ControlDreamer(Icons.Filled.Repeat, "Pasadas", "Número de ciclos de exploración",
         pasadas, 1f..10f, "Máx. 10") { pasadas = it }
     Spacer(Modifier.height(12.dp))
-    ControlDreamer(Icons.Filled.Toll, "Tokens", "Presupuesto de tokens por pasada",
+    ControlDreamer(Icons.Filled.Star, "Tokens", "Presupuesto de tokens por pasada",
         tokens, 100f..5000f, "Máx. 5.000") { tokens = it }
     Spacer(Modifier.height(12.dp))
-    ControlDreamer(Icons.Filled.Groups, "Candidatos", "Candidatos a evaluar por ciclo",
+    ControlDreamer(Icons.Filled.Group, "Candidatos", "Candidatos a evaluar por ciclo",
         candidatos, 1f..100f, "Máx. 100") { candidatos = it }
     Spacer(Modifier.height(12.dp))
     Tarjeta(Modifier.fillMaxWidth()) {

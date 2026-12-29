@@ -60,7 +60,7 @@ fun PantallaPanelSinConexion(
                                 .border(1.dp, Colores.Borde, CircleShape),
                             Alignment.Center
                         ) {
-                            Icon(Icons.Filled.WifiOff, null, tint = Colores.Ambar, modifier = Modifier.size(32.dp))
+                            Icon(Icons.Filled.Block, null, tint = Colores.Ambar, modifier = Modifier.size(32.dp))
                         }
                     }
                     Spacer(Modifier.height(12.dp))
@@ -76,7 +76,7 @@ fun PantallaPanelSinConexion(
                             .padding(horizontal = 14.dp, vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Icon(Icons.Filled.CloudOff, null, tint = Colores.Ambar, modifier = Modifier.size(18.dp))
+                        Icon(Icons.Filled.Block, null, tint = Colores.Ambar, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(7.dp))
                         Text("Modo sin conexión", color = Colores.Ambar,
                             fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
@@ -105,7 +105,7 @@ fun PantallaPanelSinConexion(
                             .clickable { alEntrarLocal() }.padding(horizontal = 16.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Icon(Icons.Filled.PhoneAndroid, null, tint = Colores.Morado, modifier = Modifier.size(30.dp))
+                        Icon(Icons.Filled.Home, null, tint = Colores.Morado, modifier = Modifier.size(30.dp))
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {
                             Text("Entrar en Local", fontWeight = FontWeight.Bold, fontSize = 17.sp, color = Colores.Texto)
