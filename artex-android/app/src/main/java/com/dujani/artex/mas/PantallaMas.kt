@@ -1,5 +1,6 @@
 package com.dujani.artex.mas
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -59,54 +60,92 @@ val GRUPOS: List<Grupo> = listOf(
     ))
 )
 
+// Imagen 013 Mas: buscar grupos, secciones Trabajos/Gestion/Inteligencia/
+// Sistema con filas en una tarjeta, insignias y version. Destinos reales del
+// original; cada uno abre su apartado o declara su turno sin fingirlo.
 @Composable
 fun PantallaMas(remoto: Boolean, irA: (String) -> Unit, cambiarEntorno: () -> Unit) {
     var destinoAbierto by remember { mutableStateOf<Destino?>(null) }
+    var buscar by remember { mutableStateOf("") }
+    val secciones = listOf(
+        "TRABAJOS" to listOf("Panel", "Chat"),
+        "GESTIÓN" to listOf("Tareas", "Hallazgos", "Activos", "Sincronización de activos", "Espacio de trabajo"),
+        "INTELIGENCIA" to listOf("Tráfico", "Modelos LLM", "Agentes", "Habilidades", "Herramientas", "MCP", "Ejecución de herramientas"),
+        "SISTEMA" to listOf("Reglas de intercepción", "Registros de aprobación", "Notificaciones", "Registros", "Ajustes del sistema")
+    )
+    val porNombre = GRUPOS.flatMap { it.destinos }.associateBy { it.nombre }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-        Cabecera("SEGURIDAD OFENSIVA")
-        Column(Modifier.padding(horizontal = 18.dp)) {
-            Text("Más", fontSize = 34.sp, fontWeight = FontWeight.Black, color = Colores.Texto)
-            Text("Todos los apartados de ARTEX", color = Colores.TextoSecundario, fontSize = 15.sp)
+        Cabecera("SEGURIDAD OFENSIVA") {
+            BotonCirculo(Icons.Filled.Notifications, "Notificaciones") { }
+        }
+        Column(Modifier.padding(horizontal = 16.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text("Más", fontSize = 32.sp, fontWeight = FontWeight.Black, color = Colores.Texto)
+                    Text("Accede a todas las secciones de tu espacio de trabajo.",
+                        color = Colores.TextoSecundario, fontSize = 13.sp)
+                }
+                Insignia("v0.1.0", Colores.Morado, Colores.LilaActivo)
+            }
             Spacer(Modifier.height(14.dp))
+            OutlinedTextField(buscar, { buscar = it }, singleLine = true,
+                placeholder = { Text("Buscar grupos…", fontSize = 14.sp) },
+                leadingIcon = { Icon(Icons.Filled.Search, null, tint = Colores.TextoSecundario) },
+                modifier = Modifier.fillMaxWidth().height(52.dp),
+                shape = androidx.compose.foundation.shape.RoundedCornerShape(14.dp),
+                colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = Colores.Morado,
+                    unfocusedBorderColor = Colores.Borde,
+                    focusedContainerColor = androidx.compose.ui.graphics.Color.White,
+                    unfocusedContainerColor = androidx.compose.ui.graphics.Color.White))
+            Spacer(Modifier.height(12.dp))
             Tarjeta(Modifier.fillMaxWidth(), alTocar = cambiarEntorno) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    IconoEnCaja(Icons.Filled.SwapHoriz, Colores.Morado, Colores.LilaActivo, 46)
+                    IconoEnCaja(Icons.Filled.SwapHoriz, Colores.Morado, Colores.LilaActivo, 42)
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
                         Text("Cambiar entorno", fontWeight = FontWeight.Bold, color = Colores.Texto)
                         Text(if (remoto) "Ahora: Servidor remoto" else "Ahora: Local",
-                            color = Colores.TextoSecundario, fontSize = 13.sp)
+                            color = Colores.TextoSecundario, fontSize = 12.sp)
                     }
                     Icon(Icons.Filled.ChevronRight, null, tint = Colores.TextoSecundario)
                 }
             }
-            GRUPOS.forEach { grupo ->
+            secciones.forEach { (seccion, nombres) ->
+                val visibles = nombres.mapNotNull { porNombre[it] }
+                    .filter { buscar.isBlank() || it.nombre.contains(buscar, true) }
+                if (visibles.isEmpty()) return@forEach
                 Spacer(Modifier.height(20.dp))
-                Text(grupo.nombre.uppercase(), fontSize = 12.sp, fontWeight = FontWeight.Bold,
+                Text(seccion, fontSize = 11.sp, fontWeight = FontWeight.Bold,
                     color = Colores.TextoSecundario, letterSpacing = 1.5.sp)
-                Spacer(Modifier.height(10.dp))
-                grupo.destinos.forEach { destino ->
-                    Tarjeta(Modifier.fillMaxWidth(), alTocar = {
-                        when (destino.nombre) {
-                            "Panel", "Tareas", "Hallazgos", "Activos", "Tráfico", "Chat" -> irA(destino.nombre)
-                            "Registros de aprobación", "Reglas de intercepción" -> irA("Aprobaciones")
-                            else -> destinoAbierto = destino
-                        }
-                    }) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            IconoEnCaja(destino.icono, Colores.Morado, Colores.LilaActivo, 46)
+                Spacer(Modifier.height(8.dp))
+                Tarjeta(Modifier.fillMaxWidth()) {
+                    visibles.forEachIndexed { idx, destino ->
+                        Row(Modifier.fillMaxWidth().clickable {
+                            when (destino.nombre) {
+                                "Panel", "Tareas", "Hallazgos", "Activos", "Tráfico", "Chat",
+                                "Modelos LLM", "Agentes", "Ejecución de herramientas" -> irA(destino.nombre)
+                                "Registros de aprobación", "Reglas de intercepción" -> irA("Aprobaciones")
+                                else -> destinoAbierto = destino
+                            }
+                        }.padding(vertical = 9.dp), verticalAlignment = Alignment.CenterVertically) {
+                            IconoEnCaja(destino.icono, Colores.Morado, Colores.LilaActivo, 40)
                             Spacer(Modifier.width(12.dp))
                             Column(Modifier.weight(1f)) {
-                                Text(destino.nombre, fontWeight = FontWeight.SemiBold, color = Colores.Texto)
-                                Text(destino.descripcion, color = Colores.TextoSecundario, fontSize = 12.sp)
+                                Text(destino.nombre, fontWeight = FontWeight.SemiBold,
+                                    fontSize = 15.sp, color = Colores.Texto)
+                                Text(destino.descripcion, color = Colores.TextoSecundario, fontSize = 11.sp)
                             }
                             Icon(Icons.Filled.ChevronRight, null, tint = Colores.TextoSecundario)
                         }
+                        if (idx < visibles.lastIndex)
+                            HorizontalDivider(color = Colores.Borde, thickness = 0.7.dp)
                     }
-                    Spacer(Modifier.height(10.dp))
                 }
             }
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(18.dp))
+            Text("ARTEX v0.1.0 · Seguridad Ofensiva", color = Colores.TextoSecundario,
+                fontSize = 11.sp, modifier = Modifier.align(Alignment.CenterHorizontally))
+            Spacer(Modifier.height(20.dp))
         }
     }
     destinoAbierto?.let { destino ->

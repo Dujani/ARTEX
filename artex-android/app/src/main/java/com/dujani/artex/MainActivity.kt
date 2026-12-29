@@ -20,6 +20,9 @@ import com.dujani.artex.tareas.PantallaNuevaTarea
 import com.dujani.artex.aprobaciones.PantallaAprobaciones
 import com.dujani.artex.trafico.PantallaTrafico
 import com.dujani.artex.chat.PantallaChat
+import com.dujani.artex.modelos.PantallaModelos
+import com.dujani.artex.agentes.PantallaAgentes
+import com.dujani.artex.ejecucion.PantallaEjecucion
 import com.dujani.artex.tema.Colores
 import com.dujani.artex.tema.TemaArtex
 
@@ -62,6 +65,9 @@ class MainActivity : ComponentActivity() {
                                 "Activos" -> PantallaActivos(remoto, direccion)
                                 "Tráfico" -> PantallaTrafico(remoto, direccion)
                                 "Chat" -> PantallaChat(remoto, direccion)
+                                "Modelos LLM" -> PantallaModelos(remoto, direccion)
+                                "Agentes" -> PantallaAgentes(remoto, direccion)
+                                "Ejecución de herramientas" -> PantallaEjecucion(remoto, direccion)
                                 "Más" -> PantallaMas(remoto, irA = { pestana = it },
                                     cambiarEntorno = { enEntorno = true })
                                 else -> PantallaPanel(remoto, direccion) { pestana = it }
@@ -72,7 +78,7 @@ class MainActivity : ComponentActivity() {
                         BarraInferior(when {
                             detalleTarea != null -> "Tareas"
                             detalleHallazgo != null -> "Hallazgos"
-                            else -> when (pestana) { "Tráfico", "Chat", "Aprobaciones" -> "Más"; "Nueva tarea" -> "Tareas"; else -> pestana }
+                            else -> when (pestana) { "Tráfico", "Chat", "Aprobaciones", "Modelos LLM", "Agentes", "Ejecución de herramientas" -> "Más"; "Nueva tarea" -> "Tareas"; else -> pestana }
                         }) { detalleTarea = null; detalleHallazgo = null; pestana = it }
                         Spacer(Modifier.windowInsetsPadding(WindowInsets.navigationBars))
                     }
