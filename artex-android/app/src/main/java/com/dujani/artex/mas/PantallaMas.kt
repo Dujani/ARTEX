@@ -123,7 +123,7 @@ fun PantallaMas(remoto: Boolean, irA: (String) -> Unit, cambiarEntorno: () -> Un
                         Row(Modifier.fillMaxWidth().clickable {
                             when (destino.nombre) {
                                 "Panel", "Tareas", "Hallazgos", "Activos", "Tráfico", "Chat",
-                                "Modelos LLM", "Agentes", "Ejecución de herramientas" -> irA(destino.nombre)
+                                "Modelos LLM", "Agentes", "Ejecución de herramientas", "Ajustes del sistema", "Habilidades" -> irA(destino.nombre)
                                 "Registros de aprobación", "Reglas de intercepción" -> irA("Aprobaciones")
                                 else -> destinoAbierto = destino
                             }
