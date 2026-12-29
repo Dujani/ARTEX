@@ -25,7 +25,8 @@ data class Grupo(val nombre: String, val destinos: List<Destino>)
 val GRUPOS: List<Grupo> = listOf(
     Grupo("Resumen", listOf(
         Destino("Panel", Icons.Filled.Home, "Resumen de tu entorno de seguridad"),
-        Destino("Chat", Icons.Filled.Chat, "Conversación con el agente")
+        Destino("Chat", Icons.Filled.Chat, "Conversación con el agente"),
+        Destino("Conversaciones", Icons.Filled.Forum, "Todas tus conversaciones")
     )),
     Grupo("Evaluaciones", listOf(
         Destino("Tareas", Icons.Filled.Assignment, "Evaluaciones y su detalle en 12 pestañas"),
@@ -49,7 +50,8 @@ val GRUPOS: List<Grupo> = listOf(
         Destino("Agentes", Icons.Filled.SmartToy, "Agentes del motor autónomo"),
         Destino("Habilidades", Icons.Filled.AutoAwesome, "Habilidades instaladas"),
         Destino("Herramientas", Icons.Filled.Build, "Catálogo de herramientas"),
-        Destino("MCP", Icons.Filled.Extension, "Servidores MCP conectados")
+        Destino("MCP", Icons.Filled.Extension, "Servidores MCP conectados"),
+        Destino("Agentes avanzados", Icons.Filled.AccountTree, "Planificador, trabajador, juez y resumidor")
     )),
     Grupo("Guardarraíles", listOf(
         Destino("Reglas de intercepción", Icons.Filled.Shield, "Aprobación previa de acciones"),
@@ -64,7 +66,11 @@ val GRUPOS: List<Grupo> = listOf(
         Destino("Bot de chat", Icons.Filled.Send, "Puente de mensajería"),
         Destino("Registros", Icons.Filled.Description, "Registros en vivo del servidor"),
         Destino("Auditoría", Icons.Filled.History, "Quién hizo qué, cuándo y origen"),
-        Destino("Ajustes del sistema", Icons.Filled.Settings, "Configuración del servidor")
+        Destino("Ajustes del sistema", Icons.Filled.Settings, "Configuración del servidor"),
+        Destino("Ajustes y paridad", Icons.Filled.Sync, "Paridad de ajustes con el servidor"),
+        Destino("Cambiar contraseña", Icons.Filled.Lock, "Actualiza tu acceso de forma segura"),
+        Destino("Local en este teléfono", Icons.Filled.PhoneAndroid, "Qué corre local y qué exige servidor"),
+        Destino("Caché local", Icons.Filled.Storage, "Almacenamiento cifrado en el dispositivo")
     ))
 )
 
@@ -79,7 +85,7 @@ fun PantallaMas(remoto: Boolean, irA: (String) -> Unit, cambiarEntorno: () -> Un
         "TRABAJOS" to listOf("Panel", "Chat"),
         "GESTIÓN" to listOf("Tareas", "Hallazgos", "Activos", "Sincronización de activos", "Espacio de trabajo", "Empresas", "Categorías de tarea", "Plantillas de tarea", "Uso de tokens"),
         "INTELIGENCIA" to listOf("Tráfico", "Navegador", "Grabación LLM", "Modelos LLM", "Agentes", "Habilidades", "Herramientas", "MCP", "Ejecución de herramientas"),
-        "SISTEMA" to listOf("Reglas de intercepción", "Intercepción de activos", "Registros de aprobación", "Notificaciones", "Bot de chat", "Registros", "Auditoría", "Puerta de objetivo", "DNSLog", "Grupo de proxies", "Ajustes del sistema")
+        "SISTEMA" to listOf("Conversaciones", "Agentes avanzados", "Ajustes y paridad", "Cambiar contraseña", "Local en este teléfono", "Caché local", "Reglas de intercepción", "Intercepción de activos", "Registros de aprobación", "Notificaciones", "Bot de chat", "Registros", "Auditoría", "Puerta de objetivo", "DNSLog", "Grupo de proxies", "Ajustes del sistema")
     )
     val porNombre = GRUPOS.flatMap { it.destinos }.associateBy { it.nombre }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
@@ -131,7 +137,7 @@ fun PantallaMas(remoto: Boolean, irA: (String) -> Unit, cambiarEntorno: () -> Un
                         Row(Modifier.fillMaxWidth().clickable {
                             when (destino.nombre) {
                                 "Panel", "Tareas", "Hallazgos", "Activos", "Tráfico", "Chat",
-                                "Modelos LLM", "Agentes", "Ejecución de herramientas", "Ajustes del sistema", "Habilidades", "Herramientas", "MCP", "Grabación LLM", "Navegador", "Espacio de trabajo", "Sincronización de activos", "Reglas de intercepción", "Intercepción de activos", "Bot de chat", "Empresas", "Categorías de tarea", "Plantillas de tarea", "Uso de tokens", "Auditoría", "Puerta de objetivo", "DNSLog", "Grupo de proxies" -> irA(destino.nombre)
+                                "Modelos LLM", "Agentes", "Ejecución de herramientas", "Ajustes del sistema", "Habilidades", "Herramientas", "MCP", "Grabación LLM", "Navegador", "Espacio de trabajo", "Sincronización de activos", "Reglas de intercepción", "Intercepción de activos", "Bot de chat", "Empresas", "Categorías de tarea", "Plantillas de tarea", "Uso de tokens", "Auditoría", "Puerta de objetivo", "DNSLog", "Grupo de proxies", "Conversaciones", "Agentes avanzados", "Ajustes y paridad", "Cambiar contraseña", "Local en este teléfono", "Caché local" -> irA(destino.nombre)
                                 "Registros de aprobación" -> irA("Aprobaciones")
                                 else -> destinoAbierto = destino
                             }

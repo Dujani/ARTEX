@@ -47,6 +47,12 @@ import com.dujani.artex.auditoria.PantallaAuditoria
 import com.dujani.artex.puerta.PantallaPuerta
 import com.dujani.artex.dnslog.PantallaDnslog
 import com.dujani.artex.proxies.PantallaProxies
+import com.dujani.artex.conversaciones.PantallaConversaciones
+import com.dujani.artex.agentesavanzados.PantallaAgentesAvanzados
+import com.dujani.artex.ajustesparidad.PantallaAjustesParidad
+import com.dujani.artex.cuenta.PantallaCambiarContrasena
+import com.dujani.artex.local.PantallaLocal
+import com.dujani.artex.cache.PantallaCacheLocal
 import com.dujani.artex.tema.Colores
 import com.dujani.artex.tema.TemaArtex
 
@@ -116,6 +122,12 @@ class MainActivity : ComponentActivity() {
                                 "Puerta de objetivo" -> PantallaPuerta(remoto, direccion)
                                 "DNSLog" -> PantallaDnslog(remoto, direccion)
                                 "Grupo de proxies" -> PantallaProxies(remoto, direccion)
+                                "Conversaciones" -> PantallaConversaciones(remoto, direccion)
+                                "Agentes avanzados" -> PantallaAgentesAvanzados(remoto, direccion)
+                                "Ajustes y paridad" -> PantallaAjustesParidad(remoto, direccion)
+                                "Cambiar contraseña" -> PantallaCambiarContrasena(remoto, direccion)
+                                "Local en este teléfono" -> PantallaLocal(remoto, direccion)
+                                "Caché local" -> PantallaCacheLocal(remoto, direccion)
                                 "Hallazgos vacío" -> PantallaHallazgosVacio("0", "0", "0", null) { pestana = "Hallazgos" }
                                 "Panel sin conexión" -> PantallaPanel(remoto, direccion, irA = { pestana = it },
                                     alEntrarLocal = { remoto = false; pestana = "Panel" }, forzarSinConexion = true)
@@ -141,7 +153,7 @@ class MainActivity : ComponentActivity() {
                         BarraInferior(when {
                             detalleTarea != null -> "Tareas"
                             detalleHallazgo != null -> "Hallazgos"
-                            else -> when (pestana) { "Tráfico", "Chat", "Aprobaciones", "Modelos LLM", "Agentes", "Ejecución de herramientas", "Ajustes del sistema", "Acceso", "Habilidades", "Herramientas", "MCP", "Grabación LLM", "Navegador", "Espacio de trabajo", "Sincronización de activos", "Reglas de intercepción", "Intercepción de activos", "Bot de chat", "Registros", "Diálogo confirmación", "Empresas", "Categorías de tarea", "Plantillas de tarea", "Uso de tokens", "Auditoría", "Puerta de objetivo", "DNSLog", "Grupo de proxies" -> "Más"; "Nueva tarea", "Detalle Sesiones", "Detalle Resumen", "Detalle Grafo", "Detalle Difusión", "Detalle Dreamer", "Detalle Hallazgos", "Detalle Reverificaciones", "Detalle Activos", "Detalle Credenciales", "Detalle Cobertura", "Detalle Aprobación", "Detalle Informe" -> "Tareas"; "Hallazgos vacío" -> "Hallazgos"; "Panel sin conexión" -> "Panel"; else -> pestana }
+                            else -> when (pestana) { "Tráfico", "Chat", "Aprobaciones", "Modelos LLM", "Agentes", "Ejecución de herramientas", "Ajustes del sistema", "Acceso", "Habilidades", "Herramientas", "MCP", "Grabación LLM", "Navegador", "Espacio de trabajo", "Sincronización de activos", "Reglas de intercepción", "Intercepción de activos", "Bot de chat", "Registros", "Diálogo confirmación", "Empresas", "Categorías de tarea", "Plantillas de tarea", "Uso de tokens", "Auditoría", "Puerta de objetivo", "DNSLog", "Grupo de proxies", "Conversaciones", "Agentes avanzados", "Ajustes y paridad", "Cambiar contraseña", "Local en este teléfono", "Caché local" -> "Más"; "Nueva tarea", "Detalle Sesiones", "Detalle Resumen", "Detalle Grafo", "Detalle Difusión", "Detalle Dreamer", "Detalle Hallazgos", "Detalle Reverificaciones", "Detalle Activos", "Detalle Credenciales", "Detalle Cobertura", "Detalle Aprobación", "Detalle Informe" -> "Tareas"; "Hallazgos vacío" -> "Hallazgos"; "Panel sin conexión" -> "Panel"; else -> pestana }
                         }) { detalleTarea = null; detalleHallazgo = null; pestana = it }
                         Spacer(Modifier.windowInsetsPadding(WindowInsets.navigationBars))
                     }
