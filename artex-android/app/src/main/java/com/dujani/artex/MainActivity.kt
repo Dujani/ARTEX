@@ -38,10 +38,10 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // CAPTURA TEMPORAL BUCLE
+                var enEntorno by remember { mutableStateOf(false) } // CAPTURA TEMPORAL BUCLE // CAPTURA TEMPORAL BUCLE
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf("Más") } // CAPTURA TEMPORAL BUCLBE
+                var pestana by remember { mutableStateOf("Ajustes del sistema") } // CAPTURA TEMPORAL BUCLBE // CAPTURA TEMPORAL BUCLBE
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
