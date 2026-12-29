@@ -26,12 +26,17 @@ import com.dujani.artex.ejecucion.PantallaEjecucion
 import com.dujani.artex.ajustes.PantallaAjustes
 import com.dujani.artex.acceso.PantallaAcceso
 import com.dujani.artex.habilidades.PantallaHabilidades
+import com.dujani.artex.herramientas.PantallaHerramientas
+import com.dujani.artex.mcp.PantallaMcp
+import com.dujani.artex.grabacion.PantallaGrabacion
+import com.dujani.artex.navegador.PantallaNavegador
+import com.dujani.artex.espacio.PantallaEspacio
 import com.dujani.artex.tema.Colores
 import com.dujani.artex.tema.TemaArtex
 
 // Aplicacion nueva desde el codigo original del fork Dujani/ARTEX y las 754 imagenes.
 // Organizacion por apartado: entorno, panel, tareas, hallazgos, activos, mas.
-// Bucle 013-018: Entorno restaurado como inicio; captura por intent pantalla=
+// Bucle 019-023: Entorno restaurado como inicio; captura por intent pantalla=
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -76,6 +81,11 @@ class MainActivity : ComponentActivity() {
                                 }
                                 "Acceso" -> PantallaAcceso(remoto, direccion) { r -> remoto = r; pestana = "Panel" }
                                 "Habilidades" -> PantallaHabilidades(remoto, direccion)
+                                "Herramientas" -> PantallaHerramientas(remoto, direccion)
+                                "MCP" -> PantallaMcp(remoto, direccion)
+                                "Grabación LLM" -> PantallaGrabacion(remoto, direccion)
+                                "Navegador" -> PantallaNavegador(remoto, direccion)
+                                "Espacio de trabajo" -> PantallaEspacio(remoto, direccion)
                                 "Más" -> PantallaMas(remoto, irA = { pestana = it },
                                     cambiarEntorno = { enEntorno = true })
                                 else -> PantallaPanel(remoto, direccion) { pestana = it }
@@ -86,7 +96,7 @@ class MainActivity : ComponentActivity() {
                         BarraInferior(when {
                             detalleTarea != null -> "Tareas"
                             detalleHallazgo != null -> "Hallazgos"
-                            else -> when (pestana) { "Tráfico", "Chat", "Aprobaciones", "Modelos LLM", "Agentes", "Ejecución de herramientas", "Ajustes del sistema", "Acceso", "Habilidades" -> "Más"; "Nueva tarea" -> "Tareas"; else -> pestana }
+                            else -> when (pestana) { "Tráfico", "Chat", "Aprobaciones", "Modelos LLM", "Agentes", "Ejecución de herramientas", "Ajustes del sistema", "Acceso", "Habilidades", "Herramientas", "MCP", "Grabación LLM", "Navegador", "Espacio de trabajo" -> "Más"; "Nueva tarea" -> "Tareas"; else -> pestana }
                         }) { detalleTarea = null; detalleHallazgo = null; pestana = it }
                         Spacer(Modifier.windowInsetsPadding(WindowInsets.navigationBars))
                     }
