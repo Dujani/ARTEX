@@ -53,14 +53,12 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 034
+                var enEntorno by remember { mutableStateOf(pantallaIntent == null) } // Entorno restaurado bucle 039-046
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Empresas") } // captura temporal bucle 045
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Panel") }
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
-                // avanceCaptura temporal: tras la primera captura pasa a la siguiente pantalla
-                LaunchedEffect(Unit) { kotlinx.coroutines.delay(4500); if (pestana == "Empresas") pestana = "Categorías de tarea" }
 
                 Column(
                     Modifier.fillMaxSize().background(Colores.Fondo)
