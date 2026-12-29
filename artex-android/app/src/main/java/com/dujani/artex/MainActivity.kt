@@ -36,17 +36,17 @@ import com.dujani.artex.tema.TemaArtex
 
 // Aplicacion nueva desde el codigo original del fork Dujani/ARTEX y las 754 imagenes.
 // Organizacion por apartado: entorno, panel, tareas, hallazgos, activos, mas.
-// Bucle 019-023: Entorno restaurado como inicio; captura por intent pantalla=
+// Bucle 019-023: Entorno restaurado como inicio; captura por intent pantalla= Entorno restaurado como inicio; captura por intent pantalla=
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) }
+                var enEntorno by remember { mutableStateOf(pantallaIntent == null) }
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Más") }
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Entorno") }
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
