@@ -66,9 +66,9 @@ class MainActivity : ComponentActivity() {
                             enEntorno -> PantallaEntorno(remoto, direccion) { r, d ->
                                 remoto = r; direccion = d; enEntorno = false; pestana = "Panel"
                             }
-                            detalleTarea != null -> PantallaDetalleTarea(remoto, direccion, detalleTarea!!) {
+                            detalleTarea != null -> PantallaDetalleTarea(remoto, direccion, detalleTarea!!, volver = {
                                 detalleTarea = null
-                            }
+                            })
                             detalleHallazgo != null -> PantallaDetalleHallazgo(remoto, direccion, detalleHallazgo!!) {
                                 detalleHallazgo = null
                             }
