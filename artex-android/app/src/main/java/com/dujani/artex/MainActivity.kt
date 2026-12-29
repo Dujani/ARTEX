@@ -52,7 +52,7 @@ class MainActivity : ComponentActivity() {
                 var enEntorno by remember { mutableStateOf(false) }
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Registros") }
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Diálogo confirmación") }
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
