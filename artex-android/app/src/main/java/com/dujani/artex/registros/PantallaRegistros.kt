@@ -110,7 +110,7 @@ fun PantallaRegistros(remoto: Boolean, direccion: String) {
                             .background(if (activo) Colores.Morado else Color.White)
                             .border(1.dp, if (activo) Colores.Morado else Colores.Borde, RoundedCornerShape(50))
                             .clickable { filtro = nivel }
-                            .padding(horizontal = 13.dp, vertical = 8.dp),
+                            .padding(horizontal = 10.dp, vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         if (nivel != "Todo") {
@@ -118,7 +118,7 @@ fun PantallaRegistros(remoto: Boolean, direccion: String) {
                                 when (nivel) { "Error" -> Colores.Rojo; "Aviso" -> Color(0xFFF2B705); else -> Colores.Azul }))
                             Spacer(Modifier.width(6.dp))
                         }
-                        Text(nivel, fontSize = 13.sp, fontWeight = FontWeight.Bold,
+                        Text(nivel, fontSize = 12.sp, maxLines = 1, fontWeight = FontWeight.Bold,
                             color = if (activo) Color.White else Colores.Texto)
                         if (activo) {
                             Spacer(Modifier.width(5.dp))
@@ -127,7 +127,7 @@ fun PantallaRegistros(remoto: Boolean, direccion: String) {
                     }
                 }
                 Spacer(Modifier.weight(1f))
-                Text("${visibles.size} registros", color = Colores.TextoSecundario, fontSize = 12.sp)
+                Text("${visibles.size} registros", color = Colores.TextoSecundario, fontSize = 11.sp, maxLines = 1)
             }
             Spacer(Modifier.height(14.dp))
             when {
