@@ -82,7 +82,7 @@ fun PantallaLocal(remoto: Boolean, direccion: String) {
                     Spacer(Modifier.height(6.dp))
                     listOf("Explotación avanzada", "Base de vulnerabilidades",
                         "Colaboración en equipo", "Informes completos").forEach {
-                        Row { Icon(Icons.Filled.CloudOff, null, tint = Colores.Rojo,
+                        Row { Icon(Icons.Filled.Block, null, tint = Colores.Rojo,
                                 modifier = Modifier.size(15.dp))
                             Spacer(Modifier.width(5.dp))
                             Text(it, fontSize = 12.sp, color = Colores.Texto) }

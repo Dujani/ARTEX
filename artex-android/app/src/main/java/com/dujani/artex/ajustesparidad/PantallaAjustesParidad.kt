@@ -108,7 +108,7 @@ fun PantallaAjustesParidad(remoto: Boolean, direccion: String) {
                 }
                 Spacer(Modifier.height(8.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    IconoEnCaja(Icons.Filled.Palette, Colores.Morado, Colores.LilaActivo, 42)
+                    IconoEnCaja(Icons.Filled.Settings, Colores.Morado, Colores.LilaActivo, 42)
                     Spacer(Modifier.width(10.dp))
                     Column(Modifier.weight(1f)) {
                         Text("Apariencia", fontWeight = FontWeight.SemiBold, color = Colores.Texto)

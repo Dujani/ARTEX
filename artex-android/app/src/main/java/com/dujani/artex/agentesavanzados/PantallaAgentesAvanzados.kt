@@ -40,7 +40,7 @@ fun PantallaAgentesAvanzados(remoto: Boolean, direccion: String) {
     val roles = listOf(
         Triple("Planificador", "Diseña el plan de ataque y prioriza objetivos.", Icons.Filled.AccountTree),
         Triple("Trabajador", "Ejecuta tareas asignadas de forma autónoma.", Icons.Filled.SmartToy),
-        Triple("Juez", "Valida, puntúa y descarta falsos positivos.", Icons.Filled.Gavel),
+        Triple("Juez", "Valida, puntúa y descarta falsos positivos.", Icons.Filled.FactCheck),
         Triple("Resumidor", "Genera resúmenes y acciones.", Icons.Filled.Summarize))
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         CabOP { aviso = it }

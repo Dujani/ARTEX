@@ -26,7 +26,7 @@ val GRUPOS: List<Grupo> = listOf(
     Grupo("Resumen", listOf(
         Destino("Panel", Icons.Filled.Home, "Resumen de tu entorno de seguridad"),
         Destino("Chat", Icons.Filled.Chat, "Conversación con el agente"),
-        Destino("Conversaciones", Icons.Filled.Forum, "Todas tus conversaciones")
+        Destino("Conversaciones", Icons.Filled.Chat, "Todas tus conversaciones")
     )),
     Grupo("Evaluaciones", listOf(
         Destino("Tareas", Icons.Filled.Assignment, "Evaluaciones y su detalle en 12 pestañas"),
