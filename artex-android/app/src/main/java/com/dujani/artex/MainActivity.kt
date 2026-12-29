@@ -49,7 +49,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             TemaArtex {
-                val pantallaIntent = intent.getStringExtra("pantalla")
+                val pantallaIntent = intent.getStringExtra("pantalla") ?: "Hallazgos vacío"
                 var enEntorno by remember { mutableStateOf(pantallaIntent == null) }
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
