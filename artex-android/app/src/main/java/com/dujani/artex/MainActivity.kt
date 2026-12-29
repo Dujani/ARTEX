@@ -54,11 +54,11 @@ class MainActivity : ComponentActivity() {
                 var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 034
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Detalle Resumen") } // captura temporal bucle 034
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Detalle Grafo") } // captura temporal bucle 035
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
                 // avanceCaptura temporal: tras la primera captura pasa a la siguiente pantalla
-                LaunchedEffect(Unit) { kotlinx.coroutines.delay(6800); if (pestana == "Detalle Resumen") pestana = "Detalle Grafo" }
+                LaunchedEffect(Unit) { kotlinx.coroutines.delay(6800); if (pestana == "Detalle Grafo") pestana = "Detalle Difusión" }
 
                 Column(
                     Modifier.fillMaxSize().background(Colores.Fondo)

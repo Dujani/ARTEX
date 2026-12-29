@@ -31,7 +31,7 @@ import com.dujani.artex.tema.Colores
 // Grafo real de GET /api/exploration/graph; sin servidor, estructura honesta sin nodos ficticios.
 @Composable
 fun PantallaDetalleTarea(remoto: Boolean, direccion: String, titulo: String, volver: () -> Unit, pestanaInicial: String = "Grafo") {
-    var pestana by remember { mutableStateOf(pestanaInicial) }
+    var pestana by remember(pestanaInicial) { mutableStateOf(pestanaInicial) }
     var grafo by remember { mutableStateOf<String?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
     var aviso by remember { mutableStateOf<String?>(null) }
