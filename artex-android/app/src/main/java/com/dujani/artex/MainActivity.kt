@@ -39,6 +39,8 @@ import com.dujani.artex.intercepcionactivos.PantallaIntercepcionActivos
 import com.dujani.artex.bot.PantallaBot
 import com.dujani.artex.registros.PantallaRegistros
 import com.dujani.artex.dialogos.PantallaDialogoConfirmacion
+import com.dujani.artex.empresas.PantallaEmpresas
+import com.dujani.artex.categorias.PantallaCategorias
 import com.dujani.artex.tema.Colores
 import com.dujani.artex.tema.TemaArtex
 
@@ -54,11 +56,11 @@ class MainActivity : ComponentActivity() {
                 var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 034
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Detalle Reverificaciones") } // captura temporal bucle 039
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Detalle Credenciales") } // captura temporal bucle 041
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
                 // avanceCaptura temporal: tras la primera captura pasa a la siguiente pantalla
-                LaunchedEffect(Unit) { kotlinx.coroutines.delay(4500); if (pestana == "Detalle Reverificaciones") pestana = "Detalle Activos" }
+                LaunchedEffect(Unit) { kotlinx.coroutines.delay(4500); if (pestana == "Detalle Credenciales") pestana = "Detalle Cobertura" }
 
                 Column(
                     Modifier.fillMaxSize().background(Colores.Fondo)
@@ -102,6 +104,8 @@ class MainActivity : ComponentActivity() {
                                 "Bot de chat" -> PantallaBot(remoto, direccion)
                                 "Registros" -> PantallaRegistros(remoto, direccion)
                                 "Diálogo confirmación" -> PantallaDialogoConfirmacion(remoto, direccion)
+                                "Empresas" -> PantallaEmpresas(remoto, direccion)
+                                "Categorías de tarea" -> PantallaCategorias(remoto, direccion)
                                 "Hallazgos vacío" -> PantallaHallazgosVacio("0", "0", "0", null) { pestana = "Hallazgos" }
                                 "Panel sin conexión" -> PantallaPanel(remoto, direccion, irA = { pestana = it },
                                     alEntrarLocal = { remoto = false; pestana = "Panel" }, forzarSinConexion = true)
@@ -127,7 +131,7 @@ class MainActivity : ComponentActivity() {
                         BarraInferior(when {
                             detalleTarea != null -> "Tareas"
                             detalleHallazgo != null -> "Hallazgos"
-                            else -> when (pestana) { "Tráfico", "Chat", "Aprobaciones", "Modelos LLM", "Agentes", "Ejecución de herramientas", "Ajustes del sistema", "Acceso", "Habilidades", "Herramientas", "MCP", "Grabación LLM", "Navegador", "Espacio de trabajo", "Sincronización de activos", "Reglas de intercepción", "Intercepción de activos", "Bot de chat", "Registros", "Diálogo confirmación" -> "Más"; "Nueva tarea", "Detalle Sesiones", "Detalle Resumen", "Detalle Grafo", "Detalle Difusión", "Detalle Dreamer", "Detalle Hallazgos", "Detalle Reverificaciones", "Detalle Activos", "Detalle Credenciales", "Detalle Cobertura", "Detalle Aprobación", "Detalle Informe" -> "Tareas"; "Hallazgos vacío" -> "Hallazgos"; "Panel sin conexión" -> "Panel"; else -> pestana }
+                            else -> when (pestana) { "Tráfico", "Chat", "Aprobaciones", "Modelos LLM", "Agentes", "Ejecución de herramientas", "Ajustes del sistema", "Acceso", "Habilidades", "Herramientas", "MCP", "Grabación LLM", "Navegador", "Espacio de trabajo", "Sincronización de activos", "Reglas de intercepción", "Intercepción de activos", "Bot de chat", "Registros", "Diálogo confirmación", "Empresas", "Categorías de tarea" -> "Más"; "Nueva tarea", "Detalle Sesiones", "Detalle Resumen", "Detalle Grafo", "Detalle Difusión", "Detalle Dreamer", "Detalle Hallazgos", "Detalle Reverificaciones", "Detalle Activos", "Detalle Credenciales", "Detalle Cobertura", "Detalle Aprobación", "Detalle Informe" -> "Tareas"; "Hallazgos vacío" -> "Hallazgos"; "Panel sin conexión" -> "Panel"; else -> pestana }
                         }) { detalleTarea = null; detalleHallazgo = null; pestana = it }
                         Spacer(Modifier.windowInsetsPadding(WindowInsets.navigationBars))
                     }

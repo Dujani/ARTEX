@@ -32,7 +32,9 @@ val GRUPOS: List<Grupo> = listOf(
         Destino("Hallazgos", Icons.Filled.Shield, "Hallazgos con evidencia vinculada"),
         Destino("Activos", Icons.Filled.Dns, "Inventario y cobertura de activos"),
         Destino("Sincronización de activos", Icons.Filled.Sync, "Fuentes externas de activos"),
-        Destino("Espacio de trabajo", Icons.Filled.Folder, "Archivos de cada evaluación")
+        Destino("Espacio de trabajo", Icons.Filled.Folder, "Archivos de cada evaluación"),
+        Destino("Empresas", Icons.Filled.Business, "Organizaciones objetivo"),
+        Destino("Categorías de tarea", Icons.Filled.Category, "Categorías de las evaluaciones")
     )),
     Grupo("Evidencia", listOf(
         Destino("Tráfico", Icons.Filled.ShowChart, "Peticiones y respuestas capturadas"),
@@ -69,7 +71,7 @@ fun PantallaMas(remoto: Boolean, irA: (String) -> Unit, cambiarEntorno: () -> Un
     var buscar by remember { mutableStateOf("") }
     val secciones = listOf(
         "TRABAJOS" to listOf("Panel", "Chat"),
-        "GESTIÓN" to listOf("Tareas", "Hallazgos", "Activos", "Sincronización de activos", "Espacio de trabajo"),
+        "GESTIÓN" to listOf("Tareas", "Hallazgos", "Activos", "Sincronización de activos", "Espacio de trabajo", "Empresas", "Categorías de tarea"),
         "INTELIGENCIA" to listOf("Tráfico", "Navegador", "Grabación LLM", "Modelos LLM", "Agentes", "Habilidades", "Herramientas", "MCP", "Ejecución de herramientas"),
         "SISTEMA" to listOf("Reglas de intercepción", "Intercepción de activos", "Registros de aprobación", "Notificaciones", "Bot de chat", "Registros", "Ajustes del sistema")
     )
@@ -123,7 +125,7 @@ fun PantallaMas(remoto: Boolean, irA: (String) -> Unit, cambiarEntorno: () -> Un
                         Row(Modifier.fillMaxWidth().clickable {
                             when (destino.nombre) {
                                 "Panel", "Tareas", "Hallazgos", "Activos", "Tráfico", "Chat",
-                                "Modelos LLM", "Agentes", "Ejecución de herramientas", "Ajustes del sistema", "Habilidades", "Herramientas", "MCP", "Grabación LLM", "Navegador", "Espacio de trabajo", "Sincronización de activos", "Reglas de intercepción", "Intercepción de activos", "Bot de chat" -> irA(destino.nombre)
+                                "Modelos LLM", "Agentes", "Ejecución de herramientas", "Ajustes del sistema", "Habilidades", "Herramientas", "MCP", "Grabación LLM", "Navegador", "Espacio de trabajo", "Sincronización de activos", "Reglas de intercepción", "Intercepción de activos", "Bot de chat", "Empresas", "Categorías de tarea" -> irA(destino.nombre)
                                 "Registros de aprobación" -> irA("Aprobaciones")
                                 else -> destinoAbierto = destino
                             }
