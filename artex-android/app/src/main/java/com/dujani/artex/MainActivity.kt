@@ -57,6 +57,8 @@ class MainActivity : ComponentActivity() {
                 var pestana by remember { mutableStateOf(pantallaIntent ?: "Detalle Resumen") } // captura temporal bucle 034
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
+                // avanceCaptura temporal: tras la primera captura pasa a la siguiente pantalla
+                LaunchedEffect(Unit) { kotlinx.coroutines.delay(7500); if (pestana == "Detalle Resumen") pestana = "Detalle Grafo" }
 
                 Column(
                     Modifier.fillMaxSize().background(Colores.Fondo)
@@ -119,12 +121,6 @@ class MainActivity : ComponentActivity() {
                                     cambiarEntorno = { enEntorno = true })
                                 else -> PantallaPanel(remoto, direccion, irA = { pestana = it }, alEntrarLocal = { remoto = false })
                             }
-                        }
-                        // avanceCaptura temporal: el toque del flujo pasa a la siguiente pantalla
-                        if (pestana == "Detalle Resumen") {
-                            Box(Modifier.fillMaxWidth().height(160.dp).align(androidx.compose.ui.Alignment.BottomCenter)
-                                .padding(bottom = 250.dp)
-                                .clickable { pestana = "Detalle Grafo" })
                         }
                     }
                     if (!enEntorno) {
