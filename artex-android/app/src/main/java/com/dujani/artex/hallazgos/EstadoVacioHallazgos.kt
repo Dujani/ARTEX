@@ -49,7 +49,7 @@ fun PantallaHallazgosVacio(
         Column(Modifier.padding(horizontal = 16.dp)) {
             Row(verticalAlignment = Alignment.Bottom) {
                 Column(Modifier.weight(1f)) {
-                    Text("Hallazgos", fontSize = 34.sp, fontWeight = FontWeight.Black, color = Colores.Texto)
+                    Text("Hallazgos", fontSize = 30.sp, fontWeight = FontWeight.Black, color = Colores.Texto)
                     Text("Consulta los resultados de tus evaluaciones de seguridad.",
                         color = Colores.TextoSecundario, fontSize = 15.sp)
                 }
@@ -73,11 +73,11 @@ fun PantallaHallazgosVacio(
                         )
                     }
                     Column(
-                        Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 30.dp),
+                        Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 20.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        Box(Modifier.size(150.dp).background(Colores.LilaActivo, CircleShape), Alignment.Center) {
-                            Icon(Icons.Filled.Description, null, tint = Colores.Morado, modifier = Modifier.size(76.dp))
+                        Box(Modifier.size(112.dp).background(Colores.LilaActivo, CircleShape), Alignment.Center) {
+                            Icon(Icons.Filled.Description, null, tint = Colores.Morado, modifier = Modifier.size(58.dp))
                             Icon(Icons.Filled.Search, null, tint = Colores.MoradoOscuro,
                                 modifier = Modifier.size(54.dp).align(Alignment.BottomEnd).padding(6.dp))
                         }
