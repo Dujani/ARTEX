@@ -614,7 +614,7 @@ fun PestanaCobertura(remoto: Boolean, direccion: String, aviso: (String) -> Unit
     Text("Cobertura de activos", fontWeight = FontWeight.Black, fontSize = 20.sp, color = Colores.Texto)
     Spacer(Modifier.height(12.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        listOf("Probados", "Parciales", "Sin probar").forEach { etiqueta ->
+        for (etiqueta in listOf("Probados", "Parciales", "Sin probar")) {
             Tarjeta(Modifier.weight(1f)) {
                 Text("—", fontSize = 22.sp, fontWeight = FontWeight.Black, color = Colores.Texto)
                 Text(etiqueta, color = Colores.TextoSecundario, fontSize = 12.sp)
@@ -720,7 +720,7 @@ fun PestanaInforme(remoto: Boolean, direccion: String, aviso: (String) -> Unit) 
     }
     Spacer(Modifier.height(12.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        listOf("Hallazgos", "Críticos", "Altas").forEach { etiqueta ->
+        for (etiqueta in listOf("Hallazgos", "Críticos", "Altas")) {
             Tarjeta(Modifier.weight(1f)) {
                 Text("—", fontSize = 20.sp, fontWeight = FontWeight.Black, color = Colores.Texto)
                 Text(etiqueta, color = Colores.TextoSecundario, fontSize = 12.sp)
