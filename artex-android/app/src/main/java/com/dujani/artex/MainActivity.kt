@@ -41,6 +41,12 @@ import com.dujani.artex.registros.PantallaRegistros
 import com.dujani.artex.dialogos.PantallaDialogoConfirmacion
 import com.dujani.artex.empresas.PantallaEmpresas
 import com.dujani.artex.categorias.PantallaCategorias
+import com.dujani.artex.plantillas.PantallaPlantillas
+import com.dujani.artex.tokens.PantallaTokens
+import com.dujani.artex.auditoria.PantallaAuditoria
+import com.dujani.artex.puerta.PantallaPuerta
+import com.dujani.artex.dnslog.PantallaDnslog
+import com.dujani.artex.proxies.PantallaProxies
 import com.dujani.artex.tema.Colores
 import com.dujani.artex.tema.TemaArtex
 
@@ -106,6 +112,12 @@ class MainActivity : ComponentActivity() {
                                 "Diálogo confirmación" -> PantallaDialogoConfirmacion(remoto, direccion)
                                 "Empresas" -> PantallaEmpresas(remoto, direccion)
                                 "Categorías de tarea" -> PantallaCategorias(remoto, direccion)
+                                "Plantillas de tarea" -> PantallaPlantillas(remoto, direccion)
+                                "Uso de tokens" -> PantallaTokens(remoto, direccion)
+                                "Auditoría" -> PantallaAuditoria(remoto, direccion)
+                                "Puerta de objetivo" -> PantallaPuerta(remoto, direccion)
+                                "DNSLog" -> PantallaDnslog(remoto, direccion)
+                                "Grupo de proxies" -> PantallaProxies(remoto, direccion)
                                 "Hallazgos vacío" -> PantallaHallazgosVacio("0", "0", "0", null) { pestana = "Hallazgos" }
                                 "Panel sin conexión" -> PantallaPanel(remoto, direccion, irA = { pestana = it },
                                     alEntrarLocal = { remoto = false; pestana = "Panel" }, forzarSinConexion = true)
@@ -131,7 +143,7 @@ class MainActivity : ComponentActivity() {
                         BarraInferior(when {
                             detalleTarea != null -> "Tareas"
                             detalleHallazgo != null -> "Hallazgos"
-                            else -> when (pestana) { "Tráfico", "Chat", "Aprobaciones", "Modelos LLM", "Agentes", "Ejecución de herramientas", "Ajustes del sistema", "Acceso", "Habilidades", "Herramientas", "MCP", "Grabación LLM", "Navegador", "Espacio de trabajo", "Sincronización de activos", "Reglas de intercepción", "Intercepción de activos", "Bot de chat", "Registros", "Diálogo confirmación", "Empresas", "Categorías de tarea" -> "Más"; "Nueva tarea", "Detalle Sesiones", "Detalle Resumen", "Detalle Grafo", "Detalle Difusión", "Detalle Dreamer", "Detalle Hallazgos", "Detalle Reverificaciones", "Detalle Activos", "Detalle Credenciales", "Detalle Cobertura", "Detalle Aprobación", "Detalle Informe" -> "Tareas"; "Hallazgos vacío" -> "Hallazgos"; "Panel sin conexión" -> "Panel"; else -> pestana }
+                            else -> when (pestana) { "Tráfico", "Chat", "Aprobaciones", "Modelos LLM", "Agentes", "Ejecución de herramientas", "Ajustes del sistema", "Acceso", "Habilidades", "Herramientas", "MCP", "Grabación LLM", "Navegador", "Espacio de trabajo", "Sincronización de activos", "Reglas de intercepción", "Intercepción de activos", "Bot de chat", "Registros", "Diálogo confirmación", "Empresas", "Categorías de tarea", "Plantillas de tarea", "Uso de tokens", "Auditoría", "Puerta de objetivo", "DNSLog", "Grupo de proxies" -> "Más"; "Nueva tarea", "Detalle Sesiones", "Detalle Resumen", "Detalle Grafo", "Detalle Difusión", "Detalle Dreamer", "Detalle Hallazgos", "Detalle Reverificaciones", "Detalle Activos", "Detalle Credenciales", "Detalle Cobertura", "Detalle Aprobación", "Detalle Informe" -> "Tareas"; "Hallazgos vacío" -> "Hallazgos"; "Panel sin conexión" -> "Panel"; else -> pestana }
                         }) { detalleTarea = null; detalleHallazgo = null; pestana = it }
                         Spacer(Modifier.windowInsetsPadding(WindowInsets.navigationBars))
                     }

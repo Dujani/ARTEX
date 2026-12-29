@@ -34,7 +34,9 @@ val GRUPOS: List<Grupo> = listOf(
         Destino("Sincronización de activos", Icons.Filled.Sync, "Fuentes externas de activos"),
         Destino("Espacio de trabajo", Icons.Filled.Folder, "Archivos de cada evaluación"),
         Destino("Empresas", Icons.Filled.Business, "Organizaciones objetivo"),
-        Destino("Categorías de tarea", Icons.Filled.Category, "Categorías de las evaluaciones")
+        Destino("Categorías de tarea", Icons.Filled.Category, "Categorías de las evaluaciones"),
+        Destino("Plantillas de tarea", Icons.Filled.Description, "Plantillas para crear tareas"),
+        Destino("Uso de tokens", Icons.Filled.BarChart, "Consumo de tokens del servidor")
     )),
     Grupo("Evidencia", listOf(
         Destino("Tráfico", Icons.Filled.ShowChart, "Peticiones y respuestas capturadas"),
@@ -52,12 +54,16 @@ val GRUPOS: List<Grupo> = listOf(
     Grupo("Guardarraíles", listOf(
         Destino("Reglas de intercepción", Icons.Filled.Shield, "Aprobación previa de acciones"),
         Destino("Intercepción de activos", Icons.Filled.Block, "Activos protegidos"),
-        Destino("Registros de aprobación", Icons.Filled.FactCheck, "Decisiones humanas registradas")
+        Destino("Registros de aprobación", Icons.Filled.FactCheck, "Decisiones humanas registradas"),
+        Destino("Puerta de objetivo", Icons.Filled.Shield, "Postura y exenciones del objetivo"),
+        Destino("DNSLog", Icons.Filled.Dns, "Resoluciones DNS de tus pruebas"),
+        Destino("Grupo de proxies", Icons.Filled.Language, "Proxies y rotación de salida")
     )),
     Grupo("Administración", listOf(
         Destino("Notificaciones", Icons.Filled.Notifications, "Canales de aviso"),
         Destino("Bot de chat", Icons.Filled.Send, "Puente de mensajería"),
         Destino("Registros", Icons.Filled.Description, "Registros en vivo del servidor"),
+        Destino("Auditoría", Icons.Filled.History, "Quién hizo qué, cuándo y origen"),
         Destino("Ajustes del sistema", Icons.Filled.Settings, "Configuración del servidor")
     ))
 )
@@ -71,9 +77,9 @@ fun PantallaMas(remoto: Boolean, irA: (String) -> Unit, cambiarEntorno: () -> Un
     var buscar by remember { mutableStateOf("") }
     val secciones = listOf(
         "TRABAJOS" to listOf("Panel", "Chat"),
-        "GESTIÓN" to listOf("Tareas", "Hallazgos", "Activos", "Sincronización de activos", "Espacio de trabajo", "Empresas", "Categorías de tarea"),
+        "GESTIÓN" to listOf("Tareas", "Hallazgos", "Activos", "Sincronización de activos", "Espacio de trabajo", "Empresas", "Categorías de tarea", "Plantillas de tarea", "Uso de tokens"),
         "INTELIGENCIA" to listOf("Tráfico", "Navegador", "Grabación LLM", "Modelos LLM", "Agentes", "Habilidades", "Herramientas", "MCP", "Ejecución de herramientas"),
-        "SISTEMA" to listOf("Reglas de intercepción", "Intercepción de activos", "Registros de aprobación", "Notificaciones", "Bot de chat", "Registros", "Ajustes del sistema")
+        "SISTEMA" to listOf("Reglas de intercepción", "Intercepción de activos", "Registros de aprobación", "Notificaciones", "Bot de chat", "Registros", "Auditoría", "Puerta de objetivo", "DNSLog", "Grupo de proxies", "Ajustes del sistema")
     )
     val porNombre = GRUPOS.flatMap { it.destinos }.associateBy { it.nombre }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
@@ -125,7 +131,7 @@ fun PantallaMas(remoto: Boolean, irA: (String) -> Unit, cambiarEntorno: () -> Un
                         Row(Modifier.fillMaxWidth().clickable {
                             when (destino.nombre) {
                                 "Panel", "Tareas", "Hallazgos", "Activos", "Tráfico", "Chat",
-                                "Modelos LLM", "Agentes", "Ejecución de herramientas", "Ajustes del sistema", "Habilidades", "Herramientas", "MCP", "Grabación LLM", "Navegador", "Espacio de trabajo", "Sincronización de activos", "Reglas de intercepción", "Intercepción de activos", "Bot de chat", "Empresas", "Categorías de tarea" -> irA(destino.nombre)
+                                "Modelos LLM", "Agentes", "Ejecución de herramientas", "Ajustes del sistema", "Habilidades", "Herramientas", "MCP", "Grabación LLM", "Navegador", "Espacio de trabajo", "Sincronización de activos", "Reglas de intercepción", "Intercepción de activos", "Bot de chat", "Empresas", "Categorías de tarea", "Plantillas de tarea", "Uso de tokens", "Auditoría", "Puerta de objetivo", "DNSLog", "Grupo de proxies" -> irA(destino.nombre)
                                 "Registros de aprobación" -> irA("Aprobaciones")
                                 else -> destinoAbierto = destino
                             }
