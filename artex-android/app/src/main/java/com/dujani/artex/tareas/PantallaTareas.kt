@@ -176,23 +176,20 @@ fun PantallaTareas(remoto: Boolean, direccion: String, verDetalle: (String) -> U
     }
 
     confirmarBorrar?.let { tarea ->
-        AlertDialog(
-            onDismissRequest = { confirmarBorrar = null },
-            title = { Text("Eliminar tarea") },
-            text = { Text("Se eliminará «${tarea.titulo}» en tu servidor ARTEX. Esta acción no se puede deshacer.") },
-            confirmButton = {
-                TextButton(onClick = {
-                    confirmarBorrar = null
-                    if (tarea.id.isBlank()) aviso = "Eliminar requiere el ID real de la tarea"
-                    else alcance.launch {
-                        val r = ClienteArtex.peticion(direccion, "DELETE", "/api/tasks/${tarea.id}", null)
-                        aviso = if (r.isSuccess) "Tarea eliminada en el servidor"
-                            else "El servidor rechazó eliminar: " + (r.exceptionOrNull()?.message ?: "")
-                        cargar()
-                    }
-                }) { Text("Eliminar", color = Colores.Rojo) }
-            },
-            dismissButton = { TextButton(onClick = { confirmarBorrar = null }) { Text("Cancelar") } }
+        // Imagen 030: diálogo compartido de confirmación de eliminación.
+        DialogoConfirmarEliminacion(
+            descripcion = "Se eliminará permanentemente la tarea «${tarea.titulo}» y su historial de ejecución.",
+            alCancelar = { confirmarBorrar = null },
+            alEliminar = {
+                confirmarBorrar = null
+                if (tarea.id.isBlank()) aviso = "Eliminar requiere el ID real de la tarea"
+                else alcance.launch {
+                    val r = ClienteArtex.peticion(direccion, "DELETE", "/api/tasks/${tarea.id}", null)
+                    aviso = if (r.isSuccess) "Tarea eliminada en el servidor"
+                        else "El servidor rechazó eliminar: " + (r.exceptionOrNull()?.message ?: "")
+                    cargar()
+                }
+            }
         )
     }
 
