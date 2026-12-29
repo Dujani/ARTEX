@@ -134,6 +134,6 @@ private fun ChipsX(opciones: List<String>, elegido: String, alElegir: (String) -
 }
 private fun nombresX(respuesta: String?, claves: String): List<String> {
     val texto = respuesta ?: return emptyList()
-    return Regex("\"(?:$claves)\"\s*:\s*\"([^\"]{2,90})\"").findAll(texto)
+    return Regex("\"(?:$claves)\"\\s*:\\s*\"([^\"]{2,90})\"").findAll(texto)
         .map { it.groupValues[1] }.distinct().take(50).toList()
 }
