@@ -30,8 +30,8 @@ import com.dujani.artex.tema.Colores
 // metadatos, pestanas del original y grafo de exploracion.
 // Grafo real de GET /api/exploration/graph; sin servidor, estructura honesta sin nodos ficticios.
 @Composable
-fun PantallaDetalleTarea(remoto: Boolean, direccion: String, titulo: String, volver: () -> Unit) {
-    var pestana by remember { mutableStateOf("Grafo") }
+fun PantallaDetalleTarea(remoto: Boolean, direccion: String, titulo: String, volver: () -> Unit, pestanaInicial: String = "Grafo") {
+    var pestana by remember { mutableStateOf(pestanaInicial) }
     var grafo by remember { mutableStateOf<String?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
     var aviso by remember { mutableStateOf<String?>(null) }
@@ -46,8 +46,8 @@ fun PantallaDetalleTarea(remoto: Boolean, direccion: String, titulo: String, vol
         Regex(""""(?:label|title|name)"\s*:\s*"([^"]{2,60})"""")
             .findAll(texto).map { it.groupValues[1] }.distinct().take(12).toList()
     }
-    val pestanas = listOf("Resumen", "Sesiones", "Grafo", "Activos", "Hallazgos", "Tráfico",
-        "Aprobaciones", "Registros", "Difusión", "Dreamer", "Credenciales", "Informe")
+    val pestanas = listOf("Resumen", "Sesiones", "Grafo", "Difusión", "Dreamer", "Hallazgos",
+        "Reverificaciones", "Activos", "Tráfico", "Aprobaciones", "Registros", "Credenciales", "Informe")
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
@@ -173,8 +173,15 @@ fun PantallaDetalleTarea(remoto: Boolean, direccion: String, titulo: String, vol
                         }
                     }
                 }
-            } else {
-                Tarjeta(Modifier.fillMaxWidth()) {
+            } else when (pestana) {
+                "Sesiones" -> PestanaSesiones(remoto, direccion) { aviso = it }
+                "Resumen" -> PestanaResumen(remoto, direccion, titulo) { aviso = it }
+                "Difusión" -> PestanaDifusion(remoto, direccion) { aviso = it }
+                "Dreamer" -> PestanaDreamer(remoto) { aviso = it }
+                "Hallazgos" -> PestanaHallazgosTarea(remoto, direccion) { aviso = it }
+                "Reverificaciones" -> PestanaReverificaciones(remoto, direccion) { aviso = it }
+                "Activos" -> PestanaActivosPrueba(remoto, direccion) { aviso = it }
+                else -> Tarjeta(Modifier.fillMaxWidth()) {
                     Text(pestana, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Colores.Texto)
                     Spacer(Modifier.height(6.dp))
                     Proximamente("Apartado $pestana de la tarea: datos reales de tu servidor ARTEX en su turno del bucle, sin datos ficticios.")

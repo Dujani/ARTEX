@@ -12,6 +12,7 @@ import com.dujani.artex.componentes.BarraInferior
 import com.dujani.artex.entorno.PantallaEntorno
 import com.dujani.artex.hallazgos.PantallaDetalleHallazgo
 import com.dujani.artex.hallazgos.PantallaHallazgos
+import com.dujani.artex.hallazgos.PantallaHallazgosVacio
 import com.dujani.artex.mas.PantallaMas
 import com.dujani.artex.panel.PantallaPanel
 import com.dujani.artex.tareas.PantallaDetalleTarea
@@ -42,7 +43,7 @@ import com.dujani.artex.tema.TemaArtex
 
 // Aplicacion nueva desde el codigo original del fork Dujani/ARTEX y las 754 imagenes.
 // Organizacion por apartado: entorno, panel, tareas, hallazgos, activos, mas.
-// Bucle 024-030: Entorno restaurado como inicio; captura por intent pantalla=
+// Bucle 031-040: Entorno restaurado como inicio; captura por intent pantalla=
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -98,9 +99,20 @@ class MainActivity : ComponentActivity() {
                                 "Bot de chat" -> PantallaBot(remoto, direccion)
                                 "Registros" -> PantallaRegistros(remoto, direccion)
                                 "Diálogo confirmación" -> PantallaDialogoConfirmacion(remoto, direccion)
+                                "Hallazgos vacío" -> PantallaHallazgosVacio("0", "0", "0", null) { pestana = "Hallazgos" }
+                                "Panel sin conexión" -> PantallaPanel(remoto, direccion, irA = { pestana = it },
+                                    alEntrarLocal = { remoto = false; pestana = "Panel" }, forzarSinConexion = true)
+                                "Detalle Sesiones" -> PantallaDetalleTarea(remoto, direccion, "Tarea", volver = { pestana = "Tareas" }, pestanaInicial = "Sesiones")
+                                "Detalle Resumen" -> PantallaDetalleTarea(remoto, direccion, "Tarea", volver = { pestana = "Tareas" }, pestanaInicial = "Resumen")
+                                "Detalle Grafo" -> PantallaDetalleTarea(remoto, direccion, "Tarea", volver = { pestana = "Tareas" }, pestanaInicial = "Grafo")
+                                "Detalle Difusión" -> PantallaDetalleTarea(remoto, direccion, "Tarea", volver = { pestana = "Tareas" }, pestanaInicial = "Difusión")
+                                "Detalle Dreamer" -> PantallaDetalleTarea(remoto, direccion, "Tarea", volver = { pestana = "Tareas" }, pestanaInicial = "Dreamer")
+                                "Detalle Hallazgos" -> PantallaDetalleTarea(remoto, direccion, "Tarea", volver = { pestana = "Tareas" }, pestanaInicial = "Hallazgos")
+                                "Detalle Reverificaciones" -> PantallaDetalleTarea(remoto, direccion, "Tarea", volver = { pestana = "Tareas" }, pestanaInicial = "Reverificaciones")
+                                "Detalle Activos" -> PantallaDetalleTarea(remoto, direccion, "Tarea", volver = { pestana = "Tareas" }, pestanaInicial = "Activos")
                                 "Más" -> PantallaMas(remoto, irA = { pestana = it },
                                     cambiarEntorno = { enEntorno = true })
-                                else -> PantallaPanel(remoto, direccion) { pestana = it }
+                                else -> PantallaPanel(remoto, direccion, irA = { pestana = it }, alEntrarLocal = { remoto = false })
                             }
                         }
                     }
@@ -108,7 +120,7 @@ class MainActivity : ComponentActivity() {
                         BarraInferior(when {
                             detalleTarea != null -> "Tareas"
                             detalleHallazgo != null -> "Hallazgos"
-                            else -> when (pestana) { "Tráfico", "Chat", "Aprobaciones", "Modelos LLM", "Agentes", "Ejecución de herramientas", "Ajustes del sistema", "Acceso", "Habilidades", "Herramientas", "MCP", "Grabación LLM", "Navegador", "Espacio de trabajo", "Sincronización de activos", "Reglas de intercepción", "Intercepción de activos", "Bot de chat", "Registros", "Diálogo confirmación" -> "Más"; "Nueva tarea" -> "Tareas"; else -> pestana }
+                            else -> when (pestana) { "Tráfico", "Chat", "Aprobaciones", "Modelos LLM", "Agentes", "Ejecución de herramientas", "Ajustes del sistema", "Acceso", "Habilidades", "Herramientas", "MCP", "Grabación LLM", "Navegador", "Espacio de trabajo", "Sincronización de activos", "Reglas de intercepción", "Intercepción de activos", "Bot de chat", "Registros", "Diálogo confirmación" -> "Más"; "Nueva tarea", "Detalle Sesiones", "Detalle Resumen", "Detalle Grafo", "Detalle Difusión", "Detalle Dreamer", "Detalle Hallazgos", "Detalle Reverificaciones", "Detalle Activos" -> "Tareas"; "Hallazgos vacío" -> "Hallazgos"; "Panel sin conexión" -> "Panel"; else -> pestana }
                         }) { detalleTarea = null; detalleHallazgo = null; pestana = it }
                         Spacer(Modifier.windowInsetsPadding(WindowInsets.navigationBars))
                     }

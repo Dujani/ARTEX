@@ -28,10 +28,11 @@ import com.dujani.artex.tema.Colores
 // Imagen 002 Panel. Datos reales de GET /api/stats del servidor original;
 // sin servidor, guiones y PRÓXIMAMENTE con motivo, nunca cifras inventadas.
 @Composable
-fun PantallaPanel(remoto: Boolean, direccion: String, irA: (String) -> Unit) {
+fun PantallaPanel(remoto: Boolean, direccion: String, irA: (String) -> Unit, alEntrarLocal: () -> Unit = {}, forzarSinConexion: Boolean = false) {
+    var reintento by remember { mutableIntStateOf(0) }
     var stats by remember { mutableStateOf<String?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
-    LaunchedEffect(remoto, direccion) {
+    LaunchedEffect(remoto, direccion, reintento) {
         if (remoto) {
             val r = ClienteArtex.obtener(direccion, "/api/stats")
             if (r.isSuccess) stats = r.getOrNull() else error = r.exceptionOrNull()?.message
@@ -43,6 +44,12 @@ fun PantallaPanel(remoto: Boolean, direccion: String, irA: (String) -> Unit) {
         return "—"
     }
 
+    // Imagen 032: Panel sin conexion conforme a su imagen.
+    if (forzarSinConexion || (remoto && error != null && stats == null)) {
+        PantallaPanelSinConexion(error, alReintentar = { error = null; reintento++ },
+            alEntrarLocal = alEntrarLocal, irA = irA)
+        return
+    }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         Cabecera("SEGURIDAD OPERATIVA") {
             Column(

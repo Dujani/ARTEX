@@ -37,7 +37,8 @@ fun PantallaHallazgos(remoto: Boolean, direccion: String, verDetalle: (String) -
     var respuesta by remember { mutableStateOf<String?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
     var aviso by remember { mutableStateOf<String?>(null) }
-    LaunchedEffect(remoto, direccion) {
+    var reintento by remember { mutableIntStateOf(0) }
+    LaunchedEffect(remoto, direccion, reintento) {
         if (remoto) {
             val r = ClienteArtex.obtener(direccion, "/api/exploration/findings")
             if (r.isSuccess) respuesta = r.getOrNull() else error = r.exceptionOrNull()?.message
@@ -58,6 +59,13 @@ fun PantallaHallazgos(remoto: Boolean, direccion: String, verDetalle: (String) -
             .take(30).toList()
     }
 
+    // Imagen 031: estado vacio conforme a su imagen con cero hallazgos reales.
+    if (respuesta != null && hallazgos.isEmpty() && busqueda.isBlank()) {
+        PantallaHallazgosVacio("0", "0", "0", null) {
+            respuesta = null; error = null; reintento++
+        }
+        return
+    }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         Cabecera("SEGURIDAD OFENSIVA") {
             BotonCirculo(Icons.Filled.Notifications, "Notificaciones") { aviso = "Notificaciones: ver en Más" }
