@@ -143,13 +143,13 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 121-122
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 123-124
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Error de activos") } // captura temporal bucle 121-122
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Eliminar activo") } // captura temporal bucle 123-124
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
-                LaunchedEffect(Unit) { kotlinx.coroutines.delay(4500); if (pestana == "Error de activos") pestana = "Editar canal" } // avanceCaptura temporal 121-122
+                LaunchedEffect(Unit) { kotlinx.coroutines.delay(4500); if (pestana == "Eliminar activo") pestana = "Cargando Tráfico" } // avanceCaptura temporal 123-124
 
                 Column(
                     Modifier.fillMaxSize().background(Colores.Fondo)
