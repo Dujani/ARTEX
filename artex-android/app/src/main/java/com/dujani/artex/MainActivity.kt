@@ -99,11 +99,10 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 059-060-vuelta3
+                var enEntorno by remember { mutableStateOf(pantallaIntent == null) } // Entorno restaurado bucle 047-092
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Cola local cifrada") } // captura temporal bucle 059-060-vuelta3
-                LaunchedEffect(Unit) { kotlinx.coroutines.delay(7000); if (pestana == "Cola local cifrada") pestana = "Extractor de superficie APK" } // avanceCaptura temporal 059-060-vuelta3
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Panel") }
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
