@@ -107,11 +107,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 096-097
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 098-099
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Tráfico captura desactivada") } // captura temporal bucle 096-097
-                LaunchedEffect(Unit) { kotlinx.coroutines.delay(7000); if (pestana == "Tráfico captura desactivada") pestana = "Navegador desactivado" } // avanceCaptura temporal 096-097
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Sincronización sin configurar") } // captura temporal bucle 098-099
+                LaunchedEffect(Unit) { kotlinx.coroutines.delay(5000); if (pestana == "Sincronización sin configurar") pestana = "Cobertura desactivada" } // avanceCaptura temporal 098-099
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
