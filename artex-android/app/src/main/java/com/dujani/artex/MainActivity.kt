@@ -107,11 +107,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 086-093
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 094-095
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Detalle de ejecución") } // captura temporal bucle 086-093
-                LaunchedEffect(Unit) { kotlinx.coroutines.delay(7000); if (pestana == "Detalle de ejecución") pestana = "Cargando Panel" } // avanceCaptura temporal 086-093
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Error del servidor") } // captura temporal bucle 094-095
+                LaunchedEffect(Unit) { kotlinx.coroutines.delay(7000); if (pestana == "Error del servidor") pestana = "Sesión revocada" } // avanceCaptura temporal 094-095
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
