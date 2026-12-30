@@ -111,11 +111,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 097-102
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 103-104
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Navegador desactivado") } // captura temporal bucle 097-102
-                LaunchedEffect(Unit) { kotlinx.coroutines.delay(3000); if (pestana == "Navegador desactivado") pestana = "Objetivos de tarea" } // avanceCaptura temporal 097-102
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Restricciones de tarea") } // captura temporal bucle 103-104
+                LaunchedEffect(Unit) { kotlinx.coroutines.delay(3000); if (pestana == "Restricciones de tarea") pestana = "Editar empresa detalle" } // avanceCaptura temporal 103-104
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
