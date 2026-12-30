@@ -111,11 +111,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 100-093
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 095-097
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Vacío general") } // captura temporal bucle 100-093
-                LaunchedEffect(Unit) { kotlinx.coroutines.delay(5000); if (pestana == "Vacío general") pestana = "Cargando Panel" } // avanceCaptura temporal 100-093
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Sesión revocada") } // captura temporal bucle 095-097
+                LaunchedEffect(Unit) { kotlinx.coroutines.delay(5000); if (pestana == "Sesión revocada") pestana = "Navegador desactivado" } // avanceCaptura temporal 095-097
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
