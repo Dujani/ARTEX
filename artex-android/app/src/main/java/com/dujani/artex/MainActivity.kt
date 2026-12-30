@@ -78,6 +78,22 @@ import com.dujani.artex.anadirservidormcp.PantallaAnadirServidorMcp
 import com.dujani.artex.anadirperfilllm.PantallaAnadirPerfilLlm
 import com.dujani.artex.crearhabilidad.PantallaCrearHabilidad
 import com.dujani.artex.dondecorre.PantallaDondeCorre
+import com.dujani.artex.vaciohabilidades.PantallaVacioHabilidades
+import com.dujani.artex.editaragente.PantallaEditarAgente
+import com.dujani.artex.eliminarmcp.PantallaEliminarMcp
+import com.dujani.artex.cargandohabilidades.PantallaCargandoHabilidades
+import com.dujani.artex.vacioherramientas.PantallaVacioHerramientas
+import com.dujani.artex.editarherramientapropia.PantallaEditarHerramientaPropia
+import com.dujani.artex.eliminarperfilllm.PantallaEliminarPerfilLlm
+import com.dujani.artex.cargandoherramientas.PantallaCargandoHerramientas
+import com.dujani.artex.mcpsinservidores.PantallaMcpSinServidores
+import com.dujani.artex.editarreglaactivos.PantallaEditarReglaActivos
+import com.dujani.artex.eliminarhabilidad.PantallaEliminarHabilidad
+import com.dujani.artex.cargandomcp.PantallaCargandoMcp
+import com.dujani.artex.modelosllmsinperfiles.PantallaModelosLlmSinPerfiles
+import com.dujani.artex.editarempresa3.PantallaEditarEmpresa3
+import com.dujani.artex.eliminarherramienta.PantallaEliminarHerramienta
+import com.dujani.artex.cargandomodelosllm.PantallaCargandoModelosLlm
 import com.dujani.artex.configuraragente.PantallaConfigurarAgente
 import com.dujani.artex.detalleconversacion.PantallaDetalleConversacion
 import com.dujani.artex.detalleejecucion.PantallaDetalleEjecucion
@@ -284,6 +300,22 @@ class MainActivity : ComponentActivity() {
                                 "Eliminar plantilla" -> PantallaEliminarPlantilla(remoto, direccion)
                                 "Editar categoría" -> PantallaEditarCategoria(remoto, direccion)
                                 "Sin registros" -> PantallaSinRegistros(remoto, direccion)
+                                "Vacío habilidades" -> PantallaVacioHabilidades(remoto, direccion)
+                                "Editar agente" -> PantallaEditarAgente(remoto, direccion)
+                                "Eliminar servidor MCP" -> PantallaEliminarMcp(remoto, direccion)
+                                "Cargando Habilidades" -> PantallaCargandoHabilidades(remoto, direccion)
+                                "Vacío herramientas" -> PantallaVacioHerramientas(remoto, direccion)
+                                "Editar herramienta propia" -> PantallaEditarHerramientaPropia(remoto, direccion)
+                                "Eliminar perfil LLM" -> PantallaEliminarPerfilLlm(remoto, direccion)
+                                "Cargando Herramientas" -> PantallaCargandoHerramientas(remoto, direccion)
+                                "MCP sin servidores" -> PantallaMcpSinServidores(remoto, direccion)
+                                "Editar regla activos" -> PantallaEditarReglaActivos(remoto, direccion)
+                                "Eliminar habilidad" -> PantallaEliminarHabilidad(remoto, direccion)
+                                "Cargando MCP" -> PantallaCargandoMcp(remoto, direccion)
+                                "Modelos LLM sin perfiles" -> PantallaModelosLlmSinPerfiles(remoto, direccion)
+                                "Editar empresa 150" -> PantallaEditarEmpresa3(remoto, direccion)
+                                "Eliminar herramienta" -> PantallaEliminarHerramienta(remoto, direccion)
+                                "Cargando Modelos LLM" -> PantallaCargandoModelosLlm(remoto, direccion)
                                 "Hallazgos vacío" -> PantallaHallazgosVacio("0", "0", "0", null) { pestana = "Hallazgos" }
                                 "Panel sin conexión" -> PantallaPanel(remoto, direccion, irA = { pestana = it },
                                     alEntrarLocal = { remoto = false; pestana = "Panel" }, forzarSinConexion = true)
