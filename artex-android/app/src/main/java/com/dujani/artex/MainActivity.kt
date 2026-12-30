@@ -99,11 +99,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 087-088
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 089-090
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Detalle de activo") } // captura temporal bucle 087-088
-                LaunchedEffect(Unit) { kotlinx.coroutines.delay(7000); if (pestana == "Detalle de activo") pestana = "Detalle de tráfico" } // avanceCaptura temporal 087-088
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Tráfico respuesta") } // captura temporal bucle 089-090
+                LaunchedEffect(Unit) { kotlinx.coroutines.delay(7000); if (pestana == "Tráfico respuesta") pestana = "Confirmación reforzada" } // avanceCaptura temporal 089-090
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
