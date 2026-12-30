@@ -89,11 +89,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 071-072
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 073-074
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Anfitriones") } // captura temporal bucle 071-072
-                LaunchedEffect(Unit) { kotlinx.coroutines.delay(7000); if (pestana == "Anfitriones") pestana = "Ganchos de tráfico" } // avanceCaptura temporal 071-072
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Reglas de tráfico") } // captura temporal bucle 073-074
+                LaunchedEffect(Unit) { kotlinx.coroutines.delay(7000); if (pestana == "Reglas de tráfico") pestana = "Crear empresa" } // avanceCaptura temporal 073-074
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
