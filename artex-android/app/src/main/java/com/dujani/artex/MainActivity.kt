@@ -143,13 +143,13 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 125-126
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 127-128
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Panel vacío general") } // captura temporal bucle 125-126
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Eliminar credencial") } // captura temporal bucle 127-128
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
-                LaunchedEffect(Unit) { kotlinx.coroutines.delay(4500); if (pestana == "Panel vacío general") pestana = "Editar regla intercepción" } // avanceCaptura temporal 125-126
+                LaunchedEffect(Unit) { kotlinx.coroutines.delay(4500); if (pestana == "Eliminar credencial") pestana = "Cargando actualización" } // avanceCaptura temporal 127-128
 
                 Column(
                     Modifier.fillMaxSize().background(Colores.Fondo)
