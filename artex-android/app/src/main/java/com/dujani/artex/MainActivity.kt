@@ -71,6 +71,12 @@ import com.dujani.artex.reglastrafico.PantallaReglasTrafico
 import com.dujani.artex.crearempresa.PantallaCrearEmpresa
 import com.dujani.artex.editarempresa.PantallaEditarEmpresa
 import com.dujani.artex.crearcategoria.PantallaCrearCategoria
+import com.dujani.artex.nuevareglaintercepcion.PantallaNuevaReglaIntercepcion
+import com.dujani.artex.nuevareglaactivos.PantallaNuevaReglaActivos
+import com.dujani.artex.nuevocanal.PantallaNuevoCanal
+import com.dujani.artex.anadirservidormcp.PantallaAnadirServidorMcp
+import com.dujani.artex.anadirperfilllm.PantallaAnadirPerfilLlm
+import com.dujani.artex.crearhabilidad.PantallaCrearHabilidad
 import com.dujani.artex.tema.Colores
 import com.dujani.artex.tema.TemaArtex
 
@@ -83,11 +89,10 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 047
+                var enEntorno by remember { mutableStateOf(pantallaIntent == null) } // Entorno restaurado bucle 047-082
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Plantillas de tarea") } // captura temporal bucle 047
-                LaunchedEffect(Unit) { kotlinx.coroutines.delay(8000); if (pestana == "Plantillas de tarea") pestana = "Uso de tokens" } // avanceCaptura temporal 047-048
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Panel") }
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
@@ -165,6 +170,12 @@ class MainActivity : ComponentActivity() {
                                 "Crear empresa" -> PantallaCrearEmpresa(remoto, direccion)
                                 "Editar empresa" -> PantallaEditarEmpresa(remoto, direccion)
                                 "Crear categoría" -> PantallaCrearCategoria(remoto, direccion)
+                                "Crear habilidad" -> PantallaCrearHabilidad(remoto, direccion)
+                                "Añadir perfil LLM" -> PantallaAnadirPerfilLlm(remoto, direccion)
+                                "Añadir servidor MCP" -> PantallaAnadirServidorMcp(remoto, direccion)
+                                "Nuevo canal de notificación" -> PantallaNuevoCanal(remoto, direccion)
+                                "Nueva regla de activos" -> PantallaNuevaReglaActivos(remoto, direccion)
+                                "Nueva regla de intercepción" -> PantallaNuevaReglaIntercepcion(remoto, direccion)
                                 "Hallazgos vacío" -> PantallaHallazgosVacio("0", "0", "0", null) { pestana = "Hallazgos" }
                                 "Panel sin conexión" -> PantallaPanel(remoto, direccion, irA = { pestana = it },
                                     alEntrarLocal = { remoto = false; pestana = "Panel" }, forzarSinConexion = true)
@@ -190,7 +201,7 @@ class MainActivity : ComponentActivity() {
                         BarraInferior(when {
                             detalleTarea != null -> "Tareas"
                             detalleHallazgo != null -> "Hallazgos"
-                            else -> when (pestana) { "Tráfico", "Chat", "Aprobaciones", "Modelos LLM", "Agentes", "Ejecución de herramientas", "Ajustes del sistema", "Acceso", "Habilidades", "Herramientas", "MCP", "Grabación LLM", "Navegador", "Espacio de trabajo", "Sincronización de activos", "Reglas de intercepción", "Intercepción de activos", "Bot de chat", "Registros", "Diálogo confirmación", "Empresas", "Categorías de tarea", "Plantillas de tarea", "Uso de tokens", "Auditoría", "Puerta de objetivo", "DNSLog", "Grupo de proxies", "Conversaciones", "Agentes avanzados", "Ajustes y paridad", "Cambiar contraseña", "Local en este teléfono", "Caché local", "Cola local cifrada", "Extractor de superficie APK", "Alcance local", "LLM por API", "JEPA", "Política de reintentos", "Contexto LLM", "Ruido de tráfico", "SSRF Protección", "Frontera de exploración", "Intenciones de exploración", "Tokens de exploración", "Anfitriones", "Ganchos de tráfico", "Reglas de tráfico", "Crear empresa", "Editar empresa", "Crear categoría" -> "Más"; "Nueva tarea", "Detalle Sesiones", "Detalle Resumen", "Detalle Grafo", "Detalle Difusión", "Detalle Dreamer", "Detalle Hallazgos", "Detalle Reverificaciones", "Detalle Activos", "Detalle Credenciales", "Detalle Cobertura", "Detalle Aprobación", "Detalle Informe" -> "Tareas"; "Hallazgos vacío" -> "Hallazgos"; "Panel sin conexión" -> "Panel"; else -> pestana }
+                            else -> when (pestana) { "Tráfico", "Chat", "Aprobaciones", "Modelos LLM", "Agentes", "Ejecución de herramientas", "Ajustes del sistema", "Acceso", "Habilidades", "Herramientas", "MCP", "Grabación LLM", "Navegador", "Espacio de trabajo", "Sincronización de activos", "Reglas de intercepción", "Intercepción de activos", "Bot de chat", "Registros", "Diálogo confirmación", "Empresas", "Categorías de tarea", "Plantillas de tarea", "Uso de tokens", "Auditoría", "Puerta de objetivo", "DNSLog", "Grupo de proxies", "Conversaciones", "Agentes avanzados", "Ajustes y paridad", "Cambiar contraseña", "Local en este teléfono", "Caché local", "Cola local cifrada", "Extractor de superficie APK", "Alcance local", "LLM por API", "JEPA", "Política de reintentos", "Contexto LLM", "Ruido de tráfico", "SSRF Protección", "Frontera de exploración", "Intenciones de exploración", "Tokens de exploración", "Anfitriones", "Ganchos de tráfico", "Reglas de tráfico", "Crear empresa", "Editar empresa", "Crear categoría", "Nueva regla de intercepción" -> "Más"; "Nueva tarea", "Detalle Sesiones", "Detalle Resumen", "Detalle Grafo", "Detalle Difusión", "Detalle Dreamer", "Detalle Hallazgos", "Detalle Reverificaciones", "Detalle Activos", "Detalle Credenciales", "Detalle Cobertura", "Detalle Aprobación", "Detalle Informe" -> "Tareas"; "Hallazgos vacío" -> "Hallazgos"; "Panel sin conexión" -> "Panel"; else -> pestana }
                         }) { detalleTarea = null; detalleHallazgo = null; pestana = it }
                         Spacer(Modifier.windowInsetsPadding(WindowInsets.navigationBars))
                     }
