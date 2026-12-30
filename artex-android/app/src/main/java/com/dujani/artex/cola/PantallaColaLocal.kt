@@ -124,7 +124,7 @@ private fun Chips(opciones: List<String>, elegido: String, alElegir: (String) ->
     }
 }
 @Composable
-private fun Campo(valor: String, pista: String, alCambiar: (String) -> Unit, clave: Boolean = false) {
+private fun Campo(valor: String, pista: String, clave: Boolean = false, alCambiar: (String) -> Unit) {
     OutlinedTextField(valor, alCambiar, singleLine = true,
         placeholder = { Text(pista, fontSize = 13.sp) },
         visualTransformation = if (clave) PasswordVisualTransformation() else androidx.compose.ui.text.input.VisualTransformation.None,

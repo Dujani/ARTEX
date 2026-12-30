@@ -56,7 +56,7 @@ fun PantallaLlmApi(remoto: Boolean, direccion: String) {
                         fontSize = 13.sp, modifier = Modifier.weight(1f))
                     Insignia("Cifrada", Colores.Verde, Colores.VerdeFondo)
                 }
-                Campo(clave, "Clave de tu proveedor", { clave = it }, clave = true)
+                Campo(clave, "Clave de tu proveedor", clave = true) { clave = it }
                 Text("Se guarda cifrada en tu dispositivo. Nunca se envía a ARTEX ni se muestra.",
                     color = Colores.TextoSecundario, fontSize = 11.sp)
                 Spacer(Modifier.height(10.dp))
@@ -136,7 +136,7 @@ private fun Chips(opciones: List<String>, elegido: String, alElegir: (String) ->
     }
 }
 @Composable
-private fun Campo(valor: String, pista: String, alCambiar: (String) -> Unit, clave: Boolean = false) {
+private fun Campo(valor: String, pista: String, clave: Boolean = false, alCambiar: (String) -> Unit) {
     OutlinedTextField(valor, alCambiar, singleLine = true,
         placeholder = { Text(pista, fontSize = 13.sp) },
         visualTransformation = if (clave) PasswordVisualTransformation() else androidx.compose.ui.text.input.VisualTransformation.None,
