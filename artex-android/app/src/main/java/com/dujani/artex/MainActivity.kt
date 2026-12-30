@@ -138,10 +138,10 @@ class MainActivity : ComponentActivity() {
                 var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 112-107-vuelta2
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Chat vacío") } // captura temporal bucle 117-118
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Eliminar tarea") } // captura temporal bucle 119-120
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
-                LaunchedEffect(Unit) { kotlinx.coroutines.delay(4500); if (pestana == "Chat vacío") pestana = "Editar habilidad" } // avanceCaptura temporal 117-118
+                LaunchedEffect(Unit) { kotlinx.coroutines.delay(4500); if (pestana == "Eliminar tarea") pestana = "Sin actividad" } // avanceCaptura temporal 119-120
 
                 Column(
                     Modifier.fillMaxSize().background(Colores.Fondo)
