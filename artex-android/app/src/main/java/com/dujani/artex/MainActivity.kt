@@ -77,6 +77,16 @@ import com.dujani.artex.nuevocanal.PantallaNuevoCanal
 import com.dujani.artex.anadirservidormcp.PantallaAnadirServidorMcp
 import com.dujani.artex.anadirperfilllm.PantallaAnadirPerfilLlm
 import com.dujani.artex.crearhabilidad.PantallaCrearHabilidad
+import com.dujani.artex.dondecorre.PantallaDondeCorre
+import com.dujani.artex.configuraragente.PantallaConfigurarAgente
+import com.dujani.artex.detalleconversacion.PantallaDetalleConversacion
+import com.dujani.artex.detalleejecucion.PantallaDetalleEjecucion
+import com.dujani.artex.detalleactivo.PantallaDetalleActivo
+import com.dujani.artex.detalletrafico.PantallaDetalleTrafico
+import com.dujani.artex.traficorespuesta.PantallaTraficoRespuesta
+import com.dujani.artex.confirmacionreforzada.PantallaConfirmacionReforzada
+import com.dujani.artex.eliminarhallazgo.PantallaEliminarHallazgo
+import com.dujani.artex.repetirtrafico.PantallaRepetirTrafico
 import com.dujani.artex.tema.Colores
 import com.dujani.artex.tema.TemaArtex
 
@@ -89,11 +99,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 073-074-vuelta2
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 083-084
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Reglas de tráfico") } // captura temporal bucle 073-074-vuelta2
-                LaunchedEffect(Unit) { kotlinx.coroutines.delay(7000); if (pestana == "Reglas de tráfico") pestana = "Crear empresa" } // avanceCaptura temporal 073-074-vuelta2
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "¿Dónde corre?") } // captura temporal bucle 083-084
+                LaunchedEffect(Unit) { kotlinx.coroutines.delay(7000); if (pestana == "¿Dónde corre?") pestana = "Configurar agente" } // avanceCaptura temporal 083-084
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
@@ -177,6 +187,16 @@ class MainActivity : ComponentActivity() {
                                 "Nuevo canal de notificación" -> PantallaNuevoCanal(remoto, direccion)
                                 "Nueva regla de activos" -> PantallaNuevaReglaActivos(remoto, direccion)
                                 "Nueva regla de intercepción" -> PantallaNuevaReglaIntercepcion(remoto, direccion)
+                                "¿Dónde corre?" -> PantallaDondeCorre(remoto, direccion)
+                                "Configurar agente" -> PantallaConfigurarAgente(remoto, direccion)
+                                "Detalle de conversación" -> PantallaDetalleConversacion(remoto, direccion)
+                                "Detalle de ejecución" -> PantallaDetalleEjecucion(remoto, direccion)
+                                "Detalle de activo" -> PantallaDetalleActivo(remoto, direccion)
+                                "Detalle de tráfico" -> PantallaDetalleTrafico(remoto, direccion)
+                                "Tráfico respuesta" -> PantallaTraficoRespuesta(remoto, direccion)
+                                "Confirmación reforzada" -> PantallaConfirmacionReforzada(remoto, direccion)
+                                "Eliminar hallazgo" -> PantallaEliminarHallazgo(remoto, direccion)
+                                "Repetir tráfico" -> PantallaRepetirTrafico(remoto, direccion)
                                 "Hallazgos vacío" -> PantallaHallazgosVacio("0", "0", "0", null) { pestana = "Hallazgos" }
                                 "Panel sin conexión" -> PantallaPanel(remoto, direccion, irA = { pestana = it },
                                     alEntrarLocal = { remoto = false; pestana = "Panel" }, forzarSinConexion = true)
@@ -202,7 +222,7 @@ class MainActivity : ComponentActivity() {
                         BarraInferior(when {
                             detalleTarea != null -> "Tareas"
                             detalleHallazgo != null -> "Hallazgos"
-                            else -> when (pestana) { "Tráfico", "Chat", "Aprobaciones", "Modelos LLM", "Agentes", "Ejecución de herramientas", "Ajustes del sistema", "Acceso", "Habilidades", "Herramientas", "MCP", "Grabación LLM", "Navegador", "Espacio de trabajo", "Sincronización de activos", "Reglas de intercepción", "Intercepción de activos", "Bot de chat", "Registros", "Diálogo confirmación", "Empresas", "Categorías de tarea", "Plantillas de tarea", "Uso de tokens", "Auditoría", "Puerta de objetivo", "DNSLog", "Grupo de proxies", "Conversaciones", "Agentes avanzados", "Ajustes y paridad", "Cambiar contraseña", "Local en este teléfono", "Caché local", "Cola local cifrada", "Extractor de superficie APK", "Alcance local", "LLM por API", "JEPA", "Política de reintentos", "Contexto LLM", "Ruido de tráfico", "SSRF Protección", "Frontera de exploración", "Intenciones de exploración", "Tokens de exploración", "Anfitriones", "Ganchos de tráfico", "Reglas de tráfico", "Crear empresa", "Editar empresa", "Crear categoría", "Nueva regla de intercepción" -> "Más"; "Nueva tarea", "Detalle Sesiones", "Detalle Resumen", "Detalle Grafo", "Detalle Difusión", "Detalle Dreamer", "Detalle Hallazgos", "Detalle Reverificaciones", "Detalle Activos", "Detalle Credenciales", "Detalle Cobertura", "Detalle Aprobación", "Detalle Informe" -> "Tareas"; "Hallazgos vacío" -> "Hallazgos"; "Panel sin conexión" -> "Panel"; else -> pestana }
+                            else -> when (pestana) { "Tráfico", "Chat", "Aprobaciones", "Modelos LLM", "Agentes", "Ejecución de herramientas", "Ajustes del sistema", "Acceso", "Habilidades", "Herramientas", "MCP", "Grabación LLM", "Navegador", "Espacio de trabajo", "Sincronización de activos", "Reglas de intercepción", "Intercepción de activos", "Bot de chat", "Registros", "Diálogo confirmación", "Empresas", "Categorías de tarea", "Plantillas de tarea", "Uso de tokens", "Auditoría", "Puerta de objetivo", "DNSLog", "Grupo de proxies", "Conversaciones", "Agentes avanzados", "Ajustes y paridad", "Cambiar contraseña", "Local en este teléfono", "Caché local", "Cola local cifrada", "Extractor de superficie APK", "Alcance local", "LLM por API", "JEPA", "Política de reintentos", "Contexto LLM", "Ruido de tráfico", "SSRF Protección", "Frontera de exploración", "Intenciones de exploración", "Tokens de exploración", "Anfitriones", "Ganchos de tráfico", "Reglas de tráfico", "Crear empresa", "Editar empresa", "Crear categoría", "Nueva regla de intercepción", "¿Dónde corre?", "Configurar agente", "Detalle de conversación", "Detalle de ejecución", "Detalle de activo", "Detalle de tráfico", "Tráfico respuesta", "Confirmación reforzada", "Eliminar hallazgo", "Repetir tráfico" -> "Más"; "Nueva tarea", "Detalle Sesiones", "Detalle Resumen", "Detalle Grafo", "Detalle Difusión", "Detalle Dreamer", "Detalle Hallazgos", "Detalle Reverificaciones", "Detalle Activos", "Detalle Credenciales", "Detalle Cobertura", "Detalle Aprobación", "Detalle Informe" -> "Tareas"; "Hallazgos vacío" -> "Hallazgos"; "Panel sin conexión" -> "Panel"; else -> pestana }
                         }) { detalleTarea = null; detalleHallazgo = null; pestana = it }
                         Spacer(Modifier.windowInsetsPadding(WindowInsets.navigationBars))
                     }

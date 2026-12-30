@@ -94,6 +94,16 @@ val GRUPOS: List<Grupo> = listOf(
         Destino("Añadir servidor MCP", Icons.Filled.Add, "Añadir servidor MCP del original"),
         Destino("Añadir perfil LLM", Icons.Filled.Add, "Añadir perfil LLM del original"),
         Destino("Crear habilidad", Icons.Filled.Add, "Crear habilidad del original"),
+        Destino("¿Dónde corre?", Icons.Filled.Add, "Dónde corre la herramienta propia"),
+        Destino("Configurar agente", Icons.Filled.Add, "Configurar agente del original"),
+        Destino("Detalle de conversación", Icons.Filled.Add, "Detalle de conversación real"),
+        Destino("Detalle de ejecución", Icons.Filled.Add, "Detalle de ejecución real"),
+        Destino("Detalle de activo", Icons.Filled.Add, "Detalle de activo real"),
+        Destino("Detalle de tráfico", Icons.Filled.Add, "Detalle de tráfico redactado"),
+        Destino("Tráfico respuesta", Icons.Filled.Add, "Respuesta de tráfico real"),
+        Destino("Confirmación reforzada", Icons.Filled.Add, "Confirmación reforzada de aprobación"),
+        Destino("Eliminar hallazgo", Icons.Filled.Add, "Eliminar hallazgo con confirmación"),
+        Destino("Repetir tráfico", Icons.Filled.Add, "Repetir tráfico autorizado"),
         Destino("Tokens de exploración", Icons.Filled.BarChart, "Uso y presupuesto de tokens")
     ))
 )
