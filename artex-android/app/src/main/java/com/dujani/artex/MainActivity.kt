@@ -71,13 +71,13 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 047-048 vuelta2
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 049-050
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Plantillas de tarea") } // captura temporal bucle 047-048 vuelta2
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Auditoría") } // captura temporal bucle 049-050
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
-                LaunchedEffect(Unit) { kotlinx.coroutines.delay(7000); if (pestana == "Plantillas de tarea") pestana = "Uso de tokens" } // avanceCaptura temporal 047-048 vuelta2
+                LaunchedEffect(Unit) { kotlinx.coroutines.delay(7000); if (pestana == "Auditoría") pestana = "Puerta de objetivo" } // avanceCaptura temporal 049-050
 
                 Column(
                     Modifier.fillMaxSize().background(Colores.Fondo)
