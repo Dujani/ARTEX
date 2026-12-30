@@ -89,11 +89,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 055-056-vuelta3
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 059-060-vuelta2
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Ajustes y paridad") } // captura temporal bucle 055-056-vuelta3
-                LaunchedEffect(Unit) { kotlinx.coroutines.delay(7000); if (pestana == "Ajustes y paridad") pestana = "Cambiar contraseña" } // avanceCaptura temporal 055-056-vuelta3
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Cola local cifrada") } // captura temporal bucle 059-060-vuelta2
+                LaunchedEffect(Unit) { kotlinx.coroutines.delay(7000); if (pestana == "Cola local cifrada") pestana = "Extractor de superficie APK" } // avanceCaptura temporal 059-060-vuelta2
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
