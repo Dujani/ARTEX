@@ -99,6 +99,14 @@ import com.dujani.artex.tareaslote.PantallaTareasLote
 import com.dujani.artex.objetivostarea.PantallaObjetivosTarea
 import com.dujani.artex.restriccionestarea.PantallaRestriccionesTarea
 import com.dujani.artex.editarempresa2.PantallaEditarEmpresa2
+import com.dujani.artex.anadirproxigrupo.PantallaAnadirProxiGrupo
+import com.dujani.artex.conversacionesavanzadas.PantallaConversacionesAvanzadas
+import com.dujani.artex.agentespordentro.PantallaAgentesPorDentro
+import com.dujani.artex.cargandotareas.PantallaCargandoTareas
+import com.dujani.artex.tareasvacio.PantallaTareasVacio
+import com.dujani.artex.errorhallazgos.PantallaErrorHallazgos
+import com.dujani.artex.cargandoactivos.PantallaCargandoActivos
+import com.dujani.artex.panelvacio.PantallaPanelVacio
 import com.dujani.artex.tema.Colores
 import com.dujani.artex.tema.TemaArtex
 
@@ -111,12 +119,13 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(pantallaIntent == null) } // Entorno restaurado bucle 059-104
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 105-106
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Panel") }
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Añadir proxy grupo") } // captura temporal bucle 105-106
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
+                LaunchedEffect(Unit) { kotlinx.coroutines.delay(3000); if (pestana == "Añadir proxy grupo") pestana = "Conversaciones avanzadas" } // avanceCaptura temporal 105-106
 
                 Column(
                     Modifier.fillMaxSize().background(Colores.Fondo)
@@ -220,6 +229,14 @@ class MainActivity : ComponentActivity() {
                                 "Objetivos de tarea" -> PantallaObjetivosTarea(remoto, direccion)
                                 "Restricciones de tarea" -> PantallaRestriccionesTarea(remoto, direccion)
                                 "Editar empresa detalle" -> PantallaEditarEmpresa2(remoto, direccion)
+                                "Añadir proxy grupo" -> PantallaAnadirProxiGrupo(remoto, direccion)
+                                "Conversaciones avanzadas" -> PantallaConversacionesAvanzadas(remoto, direccion)
+                                "Agentes por dentro" -> PantallaAgentesPorDentro(remoto, direccion)
+                                "Cargando Tareas" -> PantallaCargandoTareas(remoto, direccion)
+                                "Tareas vacío" -> PantallaTareasVacio(remoto, direccion)
+                                "Error de hallazgos" -> PantallaErrorHallazgos(remoto, direccion)
+                                "Cargando Activos" -> PantallaCargandoActivos(remoto, direccion)
+                                "Panel vacío" -> PantallaPanelVacio(remoto, direccion)
                                 "Hallazgos vacío" -> PantallaHallazgosVacio("0", "0", "0", null) { pestana = "Hallazgos" }
                                 "Panel sin conexión" -> PantallaPanel(remoto, direccion, irA = { pestana = it },
                                     alEntrarLocal = { remoto = false; pestana = "Panel" }, forzarSinConexion = true)
@@ -245,7 +262,7 @@ class MainActivity : ComponentActivity() {
                         BarraInferior(when {
                             detalleTarea != null -> "Tareas"
                             detalleHallazgo != null -> "Hallazgos"
-                            else -> when (pestana) { "Tráfico", "Chat", "Aprobaciones", "Modelos LLM", "Agentes", "Ejecución de herramientas", "Ajustes del sistema", "Acceso", "Habilidades", "Herramientas", "MCP", "Grabación LLM", "Navegador", "Espacio de trabajo", "Sincronización de activos", "Reglas de intercepción", "Intercepción de activos", "Bot de chat", "Registros", "Diálogo confirmación", "Empresas", "Categorías de tarea", "Plantillas de tarea", "Uso de tokens", "Auditoría", "Puerta de objetivo", "DNSLog", "Grupo de proxies", "Conversaciones", "Agentes avanzados", "Ajustes y paridad", "Cambiar contraseña", "Local en este teléfono", "Caché local", "Cola local cifrada", "Extractor de superficie APK", "Alcance local", "LLM por API", "JEPA", "Política de reintentos", "Contexto LLM", "Ruido de tráfico", "SSRF Protección", "Frontera de exploración", "Intenciones de exploración", "Tokens de exploración", "Anfitriones", "Ganchos de tráfico", "Reglas de tráfico", "Crear empresa", "Editar empresa", "Crear categoría", "Nueva regla de intercepción", "¿Dónde corre?", "Configurar agente", "Detalle de conversación", "Detalle de ejecución", "Detalle de activo", "Detalle de tráfico", "Tráfico respuesta", "Confirmación reforzada", "Eliminar hallazgo", "Repetir tráfico", "Cargando Panel", "Error del servidor", "Sesión revocada", "Tráfico captura desactivada", "Navegador desactivado", "Sincronización sin configurar", "Cobertura desactivada", "Vacío general", "Tareas en lote", "Objetivos de tarea", "Restricciones de tarea", "Editar empresa detalle" -> "Más"; "Nueva tarea", "Detalle Sesiones", "Detalle Resumen", "Detalle Grafo", "Detalle Difusión", "Detalle Dreamer", "Detalle Hallazgos", "Detalle Reverificaciones", "Detalle Activos", "Detalle Credenciales", "Detalle Cobertura", "Detalle Aprobación", "Detalle Informe" -> "Tareas"; "Hallazgos vacío" -> "Hallazgos"; "Panel sin conexión" -> "Panel"; else -> pestana }
+                            else -> when (pestana) { "Tráfico", "Chat", "Aprobaciones", "Modelos LLM", "Agentes", "Ejecución de herramientas", "Ajustes del sistema", "Acceso", "Habilidades", "Herramientas", "MCP", "Grabación LLM", "Navegador", "Espacio de trabajo", "Sincronización de activos", "Reglas de intercepción", "Intercepción de activos", "Bot de chat", "Registros", "Diálogo confirmación", "Empresas", "Categorías de tarea", "Plantillas de tarea", "Uso de tokens", "Auditoría", "Puerta de objetivo", "DNSLog", "Grupo de proxies", "Conversaciones", "Agentes avanzados", "Ajustes y paridad", "Cambiar contraseña", "Local en este teléfono", "Caché local", "Cola local cifrada", "Extractor de superficie APK", "Alcance local", "LLM por API", "JEPA", "Política de reintentos", "Contexto LLM", "Ruido de tráfico", "SSRF Protección", "Frontera de exploración", "Intenciones de exploración", "Tokens de exploración", "Anfitriones", "Ganchos de tráfico", "Reglas de tráfico", "Crear empresa", "Editar empresa", "Crear categoría", "Nueva regla de intercepción", "¿Dónde corre?", "Configurar agente", "Detalle de conversación", "Detalle de ejecución", "Detalle de activo", "Detalle de tráfico", "Tráfico respuesta", "Confirmación reforzada", "Eliminar hallazgo", "Repetir tráfico", "Cargando Panel", "Error del servidor", "Sesión revocada", "Tráfico captura desactivada", "Navegador desactivado", "Sincronización sin configurar", "Cobertura desactivada", "Vacío general", "Tareas en lote", "Objetivos de tarea", "Restricciones de tarea", "Editar empresa detalle", "Añadir proxy grupo", "Conversaciones avanzadas", "Agentes por dentro", "Cargando Tareas", "Tareas vacío", "Error de hallazgos", "Cargando Activos", "Panel vacío" -> "Más"; "Nueva tarea", "Detalle Sesiones", "Detalle Resumen", "Detalle Grafo", "Detalle Difusión", "Detalle Dreamer", "Detalle Hallazgos", "Detalle Reverificaciones", "Detalle Activos", "Detalle Credenciales", "Detalle Cobertura", "Detalle Aprobación", "Detalle Informe" -> "Tareas"; "Hallazgos vacío" -> "Hallazgos"; "Panel sin conexión" -> "Panel"; else -> pestana }
                         }) { detalleTarea = null; detalleHallazgo = null; pestana = it }
                         Spacer(Modifier.windowInsetsPadding(WindowInsets.navigationBars))
                     }
