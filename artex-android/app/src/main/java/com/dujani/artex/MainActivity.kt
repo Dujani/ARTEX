@@ -89,11 +89,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 077-078
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 079-080
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Nueva regla de intercepción") } // captura temporal bucle 077-078
-                LaunchedEffect(Unit) { kotlinx.coroutines.delay(7000); if (pestana == "Nueva regla de intercepción") pestana = "Nueva regla de activos" } // avanceCaptura temporal 077-078
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Nuevo canal de notificación") } // captura temporal bucle 079-080
+                LaunchedEffect(Unit) { kotlinx.coroutines.delay(7000); if (pestana == "Nuevo canal de notificación") pestana = "Añadir servidor MCP" } // avanceCaptura temporal 079-080
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
