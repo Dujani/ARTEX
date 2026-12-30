@@ -99,10 +99,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(pantallaIntent == null) } // Entorno restaurado bucle 047-092
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 085-086-vuelta2
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Panel") }
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Detalle de conversación") } // captura temporal bucle 085-086-vuelta2
+                LaunchedEffect(Unit) { kotlinx.coroutines.delay(7000); if (pestana == "Detalle de conversación") pestana = "Detalle de ejecución" } // avanceCaptura temporal 085-086-vuelta2
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
