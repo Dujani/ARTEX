@@ -138,10 +138,10 @@ class MainActivity : ComponentActivity() {
                 var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 112-107-vuelta2
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Error de tráfico") } // captura temporal bucle 113-114
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Error de tráfico") } // captura temporal bucle 113-114-vuelta2
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
-                LaunchedEffect(Unit) { kotlinx.coroutines.delay(4500); if (pestana == "Error de tráfico") pestana = "Editar perfil" } // avanceCaptura temporal 113-114
+                LaunchedEffect(Unit) { kotlinx.coroutines.delay(4500); if (pestana == "Error de tráfico") pestana = "Editar perfil" } // avanceCaptura temporal 113-114-vuelta2
 
                 Column(
                     Modifier.fillMaxSize().background(Colores.Fondo)
