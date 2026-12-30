@@ -111,11 +111,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 101-102
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 093-sola
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Tareas en lote") } // captura temporal bucle 101-102
-                LaunchedEffect(Unit) { kotlinx.coroutines.delay(5000); if (pestana == "Tareas en lote") pestana = "Objetivos de tarea" } // avanceCaptura temporal 101-102
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Cargando Panel") } // captura temporal bucle 093-sola
+                LaunchedEffect(Unit) { kotlinx.coroutines.delay(5000); if (pestana == "Cargando Panel") pestana = "Cargando Panel" } // avanceCaptura temporal 093-sola
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
