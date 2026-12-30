@@ -70,7 +70,13 @@ val GRUPOS: List<Grupo> = listOf(
         Destino("Ajustes y paridad", Icons.Filled.Sync, "Paridad de ajustes con el servidor"),
         Destino("Cambiar contraseña", Icons.Filled.Lock, "Actualiza tu acceso de forma segura"),
         Destino("Local en este teléfono", Icons.Filled.PhoneAndroid, "Qué corre local y qué exige servidor"),
-        Destino("Caché local", Icons.Filled.Storage, "Almacenamiento cifrado en el dispositivo")
+        Destino("Caché local", Icons.Filled.Storage, "Almacenamiento cifrado en el dispositivo"),
+        Destino("Cola local cifrada", Icons.Filled.Lock, "Acciones guardadas solo en este dispositivo"),
+        Destino("Extractor de superficie APK", Icons.Filled.Android, "Análisis estático sin ejecutar el paquete"),
+        Destino("Alcance local", Icons.Filled.MyLocation, "Un único host autorizado"),
+        Destino("LLM por API", Icons.Filled.Psychology, "Modelo directo sin servidor base"),
+        Destino("JEPA", Icons.Filled.Psychology, "Modelo de mundo del servidor"),
+        Destino("Política de reintentos", Icons.Filled.Refresh, "Reintentos del LLM ante errores")
     ))
 )
 
@@ -85,7 +91,7 @@ fun PantallaMas(remoto: Boolean, irA: (String) -> Unit, cambiarEntorno: () -> Un
         "TRABAJOS" to listOf("Panel", "Chat"),
         "GESTIÓN" to listOf("Tareas", "Hallazgos", "Activos", "Sincronización de activos", "Espacio de trabajo", "Empresas", "Categorías de tarea", "Plantillas de tarea", "Uso de tokens"),
         "INTELIGENCIA" to listOf("Tráfico", "Navegador", "Grabación LLM", "Modelos LLM", "Agentes", "Habilidades", "Herramientas", "MCP", "Ejecución de herramientas"),
-        "SISTEMA" to listOf("Conversaciones", "Agentes avanzados", "Ajustes y paridad", "Cambiar contraseña", "Local en este teléfono", "Caché local", "Reglas de intercepción", "Intercepción de activos", "Registros de aprobación", "Notificaciones", "Bot de chat", "Registros", "Auditoría", "Puerta de objetivo", "DNSLog", "Grupo de proxies", "Ajustes del sistema")
+        "SISTEMA" to listOf("Conversaciones", "Agentes avanzados", "Ajustes y paridad", "Cambiar contraseña", "Local en este teléfono", "Caché local", "Cola local cifrada", "Extractor de superficie APK", "Alcance local", "LLM por API", "JEPA", "Política de reintentos", "Reglas de intercepción", "Intercepción de activos", "Registros de aprobación", "Notificaciones", "Bot de chat", "Registros", "Auditoría", "Puerta de objetivo", "DNSLog", "Grupo de proxies", "Ajustes del sistema")
     )
     val porNombre = GRUPOS.flatMap { it.destinos }.associateBy { it.nombre }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
@@ -137,7 +143,7 @@ fun PantallaMas(remoto: Boolean, irA: (String) -> Unit, cambiarEntorno: () -> Un
                         Row(Modifier.fillMaxWidth().clickable {
                             when (destino.nombre) {
                                 "Panel", "Tareas", "Hallazgos", "Activos", "Tráfico", "Chat",
-                                "Modelos LLM", "Agentes", "Ejecución de herramientas", "Ajustes del sistema", "Habilidades", "Herramientas", "MCP", "Grabación LLM", "Navegador", "Espacio de trabajo", "Sincronización de activos", "Reglas de intercepción", "Intercepción de activos", "Bot de chat", "Empresas", "Categorías de tarea", "Plantillas de tarea", "Uso de tokens", "Auditoría", "Puerta de objetivo", "DNSLog", "Grupo de proxies", "Conversaciones", "Agentes avanzados", "Ajustes y paridad", "Cambiar contraseña", "Local en este teléfono", "Caché local" -> irA(destino.nombre)
+                                "Modelos LLM", "Agentes", "Ejecución de herramientas", "Ajustes del sistema", "Habilidades", "Herramientas", "MCP", "Grabación LLM", "Navegador", "Espacio de trabajo", "Sincronización de activos", "Reglas de intercepción", "Intercepción de activos", "Bot de chat", "Empresas", "Categorías de tarea", "Plantillas de tarea", "Uso de tokens", "Auditoría", "Puerta de objetivo", "DNSLog", "Grupo de proxies", "Conversaciones", "Agentes avanzados", "Ajustes y paridad", "Cambiar contraseña", "Local en este teléfono", "Caché local", "Cola local cifrada", "Extractor de superficie APK", "Alcance local", "LLM por API", "JEPA", "Política de reintentos" -> irA(destino.nombre)
                                 "Registros de aprobación" -> irA("Aprobaciones")
                                 else -> destinoAbierto = destino
                             }
