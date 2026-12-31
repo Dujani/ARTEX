@@ -189,7 +189,7 @@ class MainActivity : ComponentActivity() {
                 var direccion by remember { mutableStateOf("https://artex.local") }
                 var pestana by remember { mutableStateOf("Crear perfil LLM 166") }
                 
-                // CAPTURA TEMPORAL bucle Crear perfil LLM 166 a Eliminar regla activa
+                // CAPTURA TEMPORAL bucle vuelta2 Crear perfil LLM 166 a Eliminar regla activa
                 LaunchedEffect(Unit) { delay(4000); pestana = "Eliminar regla activa" }
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
