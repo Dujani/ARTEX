@@ -187,10 +187,10 @@ class MainActivity : ComponentActivity() {
                 var enEntorno by remember { mutableStateOf(false) }
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf("Editar empresa 150") }
+                var pestana by remember { mutableStateOf("Espacio sin archivos") }
                 
-                // CAPTURA TEMPORAL bucle Editar empresa 150 a Crear plantilla
-                LaunchedEffect(Unit) { delay(5000); pestana = "Crear plantilla" }
+                // CAPTURA TEMPORAL bucle Espacio sin archivos a Crear agente
+                LaunchedEffect(Unit) { delay(5000); pestana = "Crear agente" }
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
