@@ -187,10 +187,10 @@ class MainActivity : ComponentActivity() {
                 var enEntorno by remember { mutableStateOf(false) }
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf("Crear perfil LLM 166") }
+                var pestana by remember { mutableStateOf("Cargando Navegador") }
                 
-                // CAPTURA TEMPORAL bucle vuelta3 Crear perfil LLM 166 a Eliminar regla activa
-                LaunchedEffect(Unit) { delay(4000); pestana = "Eliminar regla activa" }
+                // CAPTURA TEMPORAL bucle Cargando Navegador a Grabación sin grabaciones
+                LaunchedEffect(Unit) { delay(4000); pestana = "Grabación sin grabaciones" }
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
