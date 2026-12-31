@@ -192,11 +192,13 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(true) }
+                var enEntorno by remember { mutableStateOf(false) }
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf("Panel") }
+                var pestana by remember { mutableStateOf("Panel vacío 177") }
                 
+                // CAPTURA TEMPORAL bucle Panel vacío 177 a Pausar tarea
+                LaunchedEffect(Unit) { delay(8000); pestana = "Pausar tarea" }
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
