@@ -170,8 +170,8 @@ class MainActivity : ComponentActivity() {
                 var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf("Cargando Habilidades") } // captura temporal bucle
-                LaunchedEffect(Unit) { kotlinx.coroutines.delay(7000); pestana = "Vacío herramientas" } // captura temporal bucle // captura temporal bucle
+                var pestana by remember { mutableStateOf("Editar herramienta propia") } // captura temporal bucle
+                LaunchedEffect(Unit) { kotlinx.coroutines.delay(3000); pestana = "Eliminar perfil LLM" } // captura temporal bucle // captura temporal bucle // captura temporal bucle
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
