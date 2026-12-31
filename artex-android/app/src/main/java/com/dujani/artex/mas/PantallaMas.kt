@@ -163,7 +163,7 @@ val GRUPOS: List<Grupo> = listOf(
         Destino("Modelos LLM sin perfiles", Icons.Filled.Assignment, "Modelos LLM sin perfiles"),
         Destino("Editar empresa 150", Icons.Filled.Assignment, "Editar empresa 150"),
         Destino("Eliminar herramienta", Icons.Filled.Assignment, "Eliminar herramienta"),
-        Destino("Cargando Modelos LLM", Icons.Filled.Assignment, "Cargando Modelos LLM", "Panel sin actividad", "Crear categoría 154", "Eliminar empresa", "Cargando agentes", "Panel sin credenciales", "Crear plantilla", "Eliminar categoría", "Cargando Credenciales"),
+        Destino("Cargando Modelos LLM", Icons.Filled.Assignment, "Cargando Modelos LLM"),
         Destino("Panel sin actividad", Icons.Filled.Assignment, "Panel sin actividad"),
         Destino("Crear categoría 154", Icons.Filled.Assignment, "Crear categoría 154"),
         Destino("Eliminar empresa", Icons.Filled.Assignment, "Eliminar empresa"),
