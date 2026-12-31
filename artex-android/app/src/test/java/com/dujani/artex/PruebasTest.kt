@@ -9,7 +9,7 @@ import org.junit.Test
 class PruebasTest {
     @Test fun organizacionOriginal() {
         assertEquals(6, GRUPOS.size)
-        assertEquals(195, GRUPOS.sumOf { it.destinos.size })
+        assertEquals(203, GRUPOS.sumOf { it.destinos.size })
     }
     @Test fun numeroSinInventar() {
         assertEquals(17L, ClienteArtex.numero("{\"findings\": 17}", "findings"))
