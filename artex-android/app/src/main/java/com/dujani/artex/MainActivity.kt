@@ -171,6 +171,7 @@ import com.dujani.artex.panelsindatos.PantallaPanelSinDatos
 import com.dujani.artex.crearservidormcp2.PantallaCrearServidorMcp2
 import com.dujani.artex.archivartarea.PantallaArchivarTarea
 import com.dujani.artex.cargandobotchat.PantallaCargandoBotChat
+import kotlinx.coroutines.delay
 import com.dujani.artex.tema.Colores
 import com.dujani.artex.tema.TemaArtex
 
@@ -183,11 +184,13 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(true) }
+                var enEntorno by remember { mutableStateOf(false) }
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf("Panel") }
+                var pestana by remember { mutableStateOf("Editar herramienta propia") }
                 
+                // CAPTURA TEMPORAL bucle Editar herramienta propia a Eliminar perfil LLM
+                LaunchedEffect(Unit) { delay(6500); pestana = "Eliminar perfil LLM" }
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
