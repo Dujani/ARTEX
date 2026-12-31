@@ -175,11 +175,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle
+                var enEntorno by remember { mutableStateOf(true) }
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf("Eliminar categoría") } // captura temporal bucle
-                LaunchedEffect(Unit) { kotlinx.coroutines.delay(5000); pestana = "Cargando Credenciales" } // captura temporal bucle // captura temporal bucle // captura temporal bucle
+                var pestana by remember { mutableStateOf("Panel") }
+                
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
