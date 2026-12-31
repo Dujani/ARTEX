@@ -208,11 +208,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 184-185
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 186-187
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Cargando Empresas") } // captura temporal bucle 184-185
-                LaunchedEffect(Unit) { delay(4500); if (pestana == "Cargando Empresas") pestana = "Panel aún sin actividad" } // avanceCaptura temporal 184-185
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Detener tarea") } // captura temporal bucle 186-187
+                LaunchedEffect(Unit) { delay(4500); if (pestana == "Detener tarea") pestana = "Exportar hallazgos" } // avanceCaptura temporal 186-187
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
