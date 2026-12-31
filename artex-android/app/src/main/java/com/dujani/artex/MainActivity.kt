@@ -187,10 +187,10 @@ class MainActivity : ComponentActivity() {
                 var enEntorno by remember { mutableStateOf(false) }
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf("Cargando Navegador") }
+                var pestana by remember { mutableStateOf("Crear canal notificación") }
                 
-                // CAPTURA TEMPORAL bucle Cargando Navegador a Grabación sin grabaciones
-                LaunchedEffect(Unit) { delay(4000); pestana = "Grabación sin grabaciones" }
+                // CAPTURA TEMPORAL bucle Crear canal notificación a Eliminar canal notificación
+                LaunchedEffect(Unit) { delay(4000); pestana = "Eliminar canal notificación" }
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
