@@ -200,10 +200,10 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 178-179
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 180-181
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf("Pausar tarea") } // captura temporal bucle 178-179
+                var pestana by remember { mutableStateOf("Cargando Ajustes") } // captura temporal bucle 180-181
                 // CAPTURA TEMPORAL bucle 178-179
                 LaunchedEffect(Unit) { delay(4500); if (pestana == "Pausar tarea") pestana = "Exportar informe" }
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
