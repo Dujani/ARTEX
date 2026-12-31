@@ -178,8 +178,8 @@ class MainActivity : ComponentActivity() {
                 var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf("Editar regla activos") } // captura temporal bucle
-                LaunchedEffect(Unit) { kotlinx.coroutines.delay(5000); pestana = "Cargando MCP" } // captura temporal bucle // captura temporal bucle // captura temporal bucle
+                var pestana by remember { mutableStateOf("Modelos LLM sin perfiles") } // captura temporal bucle
+                LaunchedEffect(Unit) { kotlinx.coroutines.delay(5000); pestana = "Editar empresa 150" } // captura temporal bucle // captura temporal bucle // captura temporal bucle
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
