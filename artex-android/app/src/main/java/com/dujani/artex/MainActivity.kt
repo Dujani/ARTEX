@@ -187,10 +187,10 @@ class MainActivity : ComponentActivity() {
                 var enEntorno by remember { mutableStateOf(false) }
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf("Eliminar regla intercepción") }
+                var pestana by remember { mutableStateOf("Cargando espacio") }
                 
-                // CAPTURA TEMPORAL bucle Eliminar regla intercepción a Cargando espacio
-                LaunchedEffect(Unit) { delay(5000); pestana = "Cargando espacio" }
+                // CAPTURA TEMPORAL bucle Cargando espacio a Navegador sin sesiones
+                LaunchedEffect(Unit) { delay(4000); pestana = "Navegador sin sesiones" }
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
