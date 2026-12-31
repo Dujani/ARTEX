@@ -159,11 +159,10 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 144-145
+                var enEntorno by remember { mutableStateOf(pantallaIntent == null) } // Entorno restaurado bucle 129-152
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Cargando Herramientas") } // captura temporal bucle 144-145
-                LaunchedEffect(Unit) { kotlinx.coroutines.delay(3000); if (pestana == "Cargando Herramientas") pestana = "MCP sin servidores" } // avanceCaptura temporal 144-145
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Panel") }
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
