@@ -48,7 +48,7 @@ fun PantallaCrearGrupoProxies(remoto: Boolean, direccion: String) {
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                     Box(Modifier.size(84.dp).background(Colores.LilaActivo, CircleShape),
                         contentAlignment = Alignment.Center) {
-                        Icon(Icons.Filled.GroupWork, null, tint = Colores.Morado, modifier = Modifier.size(42.dp))
+                        Icon(Icons.Filled.Language, null, tint = Colores.Morado, modifier = Modifier.size(42.dp))
                     }
                     Spacer(Modifier.height(12.dp))
                     Text("Crear grupo proxies", fontWeight = FontWeight.Black, color = Colores.Texto, fontSize = 21.sp)
@@ -56,8 +56,8 @@ fun PantallaCrearGrupoProxies(remoto: Boolean, direccion: String) {
                     Text("Nombre y rotación del grupo real de proxies; sin datos de demostración.", color = Colores.TextoSecundario, fontSize = 13.sp)
                 }
                 Spacer(Modifier.height(14.dp))
-                Fila(Icons.Filled.Badge, "Nombre", "Nombre real del grupo")
-                Fila(Icons.Filled.Autorenew, "Rotación", "Cada 5 minutos u otra real")
+                Fila(Icons.Filled.Assignment, "Nombre", "Nombre real del grupo")
+                Fila(Icons.Filled.Refresh, "Rotación", "Cada 5 minutos u otra real")
                 Fila(Icons.Filled.Language, "Proxies", "Proxies reales del grupo")
                 Fila(Icons.Filled.CheckCircle, "Guardar", "Se guarda en tu servidor")
             }

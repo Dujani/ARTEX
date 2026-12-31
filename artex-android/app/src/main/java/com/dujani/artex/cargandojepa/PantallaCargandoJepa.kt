@@ -58,7 +58,7 @@ fun PantallaCargandoJepa(remoto: Boolean, direccion: String) {
                 Spacer(Modifier.height(14.dp))
                 Fila(Icons.Filled.Draw, "Cargando esqueletos", "Interfaz real")
                 Fila(Icons.Filled.Hub, "Módulos", "Módulos reales")
-                Fila(Icons.Filled.DataObject, "Datos", "Datos reales del servidor")
+                Fila(Icons.Filled.Assignment, "Datos", "Datos reales del servidor")
                 Fila(Icons.Filled.Verified, "Verificando", "Estado real del modelo")
             }
             Spacer(Modifier.height(14.dp))

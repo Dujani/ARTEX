@@ -48,7 +48,7 @@ fun PantallaCargandoPanel216(remoto: Boolean, direccion: String) {
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                     Box(Modifier.size(84.dp).background(Colores.LilaActivo, CircleShape),
                         contentAlignment = Alignment.Center) {
-                        Icon(Icons.Filled.Dashboard, null, tint = Colores.Morado, modifier = Modifier.size(42.dp))
+                        Icon(Icons.Filled.Assignment, null, tint = Colores.Morado, modifier = Modifier.size(42.dp))
                     }
                     Spacer(Modifier.height(12.dp))
                     Text("Cargando Panel", fontWeight = FontWeight.Black, color = Colores.Texto, fontSize = 21.sp)

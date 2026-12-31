@@ -58,7 +58,7 @@ fun PantallaPanelSinTareas(remoto: Boolean, direccion: String) {
                 Spacer(Modifier.height(14.dp))
                 Fila(Icons.Filled.Assignment, "Tareas", "Tareas reales")
                 Fila(Icons.Filled.BugReport, "Hallazgos", "Hallazgos reales")
-                Fila(Icons.Filled.Bolt, "Activos", "Activos reales")
+                Fila(Icons.Filled.Assignment, "Activos", "Activos reales")
                 Fila(Icons.Filled.Notifications, "Ruido sin reglas", "Configura reglas para ver solo lo relevante")
             }
             Spacer(Modifier.height(14.dp))

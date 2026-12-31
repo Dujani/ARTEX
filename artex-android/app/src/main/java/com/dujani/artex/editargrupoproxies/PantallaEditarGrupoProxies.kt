@@ -48,7 +48,7 @@ fun PantallaEditarGrupoProxies(remoto: Boolean, direccion: String) {
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                     Box(Modifier.size(84.dp).background(Colores.LilaActivo, CircleShape),
                         contentAlignment = Alignment.Center) {
-                        Icon(Icons.Filled.GroupWork, null, tint = Colores.Morado, modifier = Modifier.size(42.dp))
+                        Icon(Icons.Filled.Language, null, tint = Colores.Morado, modifier = Modifier.size(42.dp))
                     }
                     Spacer(Modifier.height(12.dp))
                     Text("Editar grupo proxies", fontWeight = FontWeight.Black, color = Colores.Texto, fontSize = 21.sp)
@@ -56,8 +56,8 @@ fun PantallaEditarGrupoProxies(remoto: Boolean, direccion: String) {
                     Text("Nombre visible y rotación automática o manual del grupo real.", color = Colores.TextoSecundario, fontSize = 13.sp)
                 }
                 Spacer(Modifier.height(14.dp))
-                Fila(Icons.Filled.Badge, "Nombre", "Nombre real del grupo")
-                Fila(Icons.Filled.Autorenew, "Automática cada 5 min", "Cambia de IP automáticamente")
+                Fila(Icons.Filled.Assignment, "Nombre", "Nombre real del grupo")
+                Fila(Icons.Filled.Refresh, "Automática cada 5 min", "Cambia de IP automáticamente")
                 Fila(Icons.Filled.Schedule, "Automática cada 15 min", "Rotación menos frecuente")
                 Fila(Icons.Filled.Settings, "Manual", "Sin rotación automática")
             }
