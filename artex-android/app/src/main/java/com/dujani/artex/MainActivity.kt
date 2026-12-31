@@ -189,7 +189,7 @@ class MainActivity : ComponentActivity() {
                 var direccion by remember { mutableStateOf("https://artex.local") }
                 var pestana by remember { mutableStateOf("Crear servidor MCP 174") }
                 
-                // CAPTURA TEMPORAL bucle Crear servidor MCP 174 a Archivar tarea
+                // CAPTURA TEMPORAL bucle vuelta2 Crear servidor MCP 174 a Archivar tarea
                 LaunchedEffect(Unit) { delay(4000); pestana = "Archivar tarea" }
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
