@@ -228,7 +228,7 @@ class MainActivity : ComponentActivity() {
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
                 var pestana by remember { mutableStateOf(pantallaIntent ?: "Panel vacío sin tokens") } // captura temporal bucle 193-194
-                LaunchedEffect(Unit) { delay(2500); if (pestana == "Panel vacío sin tokens") pestana = "Profundizar hallazgo" } // avanceCaptura temporal 193-194
+                LaunchedEffect(Unit) { delay(2600); if (pestana == "Panel vacío sin tokens") pestana = "Profundizar hallazgo" } // avanceCaptura temporal 193-194
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
