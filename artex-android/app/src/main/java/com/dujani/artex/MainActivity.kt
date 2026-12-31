@@ -187,10 +187,10 @@ class MainActivity : ComponentActivity() {
                 var enEntorno by remember { mutableStateOf(false) }
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf("Cargando Grabación LLM") }
+                var pestana by remember { mutableStateOf("Crear servidor MCP 174") }
                 
-                // CAPTURA TEMPORAL bucle vuelta2 Cargando Grabación LLM a Panel sin datos
-                LaunchedEffect(Unit) { delay(4000); pestana = "Panel sin datos" }
+                // CAPTURA TEMPORAL bucle Crear servidor MCP 174 a Archivar tarea
+                LaunchedEffect(Unit) { delay(4000); pestana = "Archivar tarea" }
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
