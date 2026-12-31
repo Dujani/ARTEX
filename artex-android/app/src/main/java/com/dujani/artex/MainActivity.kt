@@ -187,10 +187,10 @@ class MainActivity : ComponentActivity() {
                 var enEntorno by remember { mutableStateOf(false) }
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf("Eliminar perfil LLM") }
+                var pestana by remember { mutableStateOf("Editar empresa 150") }
                 
-                // CAPTURA TEMPORAL bucle Eliminar perfil LLM a Modelos LLM sin perfiles
-                LaunchedEffect(Unit) { delay(5000); pestana = "Modelos LLM sin perfiles" }
+                // CAPTURA TEMPORAL bucle Editar empresa 150 a Crear plantilla
+                LaunchedEffect(Unit) { delay(5000); pestana = "Crear plantilla" }
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
