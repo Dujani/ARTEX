@@ -232,11 +232,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 201-202
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 203-204
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Proxies sin grupos") } // captura temporal bucle 201-202
-                LaunchedEffect(Unit) { delay(4500); if (pestana == "Proxies sin grupos") pestana = "Revocar token" } // avanceCaptura temporal 201-202
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Añadir credencial") } // captura temporal bucle 203-204
+                LaunchedEffect(Unit) { delay(4500); if (pestana == "Añadir credencial") pestana = "Cargando Proxies" } // avanceCaptura temporal 203-204
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
