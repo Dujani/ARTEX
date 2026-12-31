@@ -224,11 +224,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 195-196
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 197-198
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Añadir activo") } // captura temporal bucle 195-196
-                LaunchedEffect(Unit) { delay(2600); if (pestana == "Añadir activo") pestana = "Cargando Tokens" } // avanceCaptura temporal 195-196
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Auditoría sin registros") } // captura temporal bucle 197-198
+                LaunchedEffect(Unit) { delay(2600); if (pestana == "Auditoría sin registros") pestana = "Crear token" } // avanceCaptura temporal 197-198
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
