@@ -57,7 +57,7 @@ fun PantallaJepaSinModelo(remoto: Boolean, direccion: String) {
                 }
                 Spacer(Modifier.height(14.dp))
                 Fila(Icons.Filled.Hub, "Sin embeddings", "No hay vectores cargados")
-                Fila(Icons.Filled.TrendingUp, "Sin predicción", "Análisis no disponible")
+                Fila(Icons.Filled.BarChart, "Sin predicción", "Análisis no disponible")
                 Fila(Icons.Filled.Shield, "Sin impacto", "Operación manual")
                 Fila(Icons.Filled.Settings, "Configurar modelo", "Modelo real del servidor")
             }

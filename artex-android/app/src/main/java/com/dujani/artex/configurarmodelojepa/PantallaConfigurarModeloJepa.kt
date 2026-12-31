@@ -56,7 +56,7 @@ fun PantallaConfigurarModeloJepa(remoto: Boolean, direccion: String) {
                     Text("Proveedor, endpoint, modelo y umbral de similitud reales; sin datos de demostración.", color = Colores.TextoSecundario, fontSize = 13.sp)
                 }
                 Spacer(Modifier.height(14.dp))
-                Fila(Icons.Filled.Cloud, "Proveedor", "Proveedor real configurado")
+                Fila(Icons.Filled.CloudOff, "Proveedor", "Proveedor real configurado")
                 Fila(Icons.Filled.Link, "Endpoint", "Dirección real del modelo")
                 Fila(Icons.Filled.Memory, "Modelo", "Modelo real activo")
                 Fila(Icons.Filled.Tune, "Umbral de similitud", "Valor real configurado")

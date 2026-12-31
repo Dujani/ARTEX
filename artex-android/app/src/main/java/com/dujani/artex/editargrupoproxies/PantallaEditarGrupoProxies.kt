@@ -59,7 +59,7 @@ fun PantallaEditarGrupoProxies(remoto: Boolean, direccion: String) {
                 Fila(Icons.Filled.Badge, "Nombre", "Nombre real del grupo")
                 Fila(Icons.Filled.Autorenew, "Automática cada 5 min", "Cambia de IP automáticamente")
                 Fila(Icons.Filled.Schedule, "Automática cada 15 min", "Rotación menos frecuente")
-                Fila(Icons.Filled.TouchApp, "Manual", "Sin rotación automática")
+                Fila(Icons.Filled.Settings, "Manual", "Sin rotación automática")
             }
             Spacer(Modifier.height(14.dp))
             BotonMorado("Consultar grupos") { consultar(); aviso = "Repite la consulta real; sin datos reales no se finge ninguna acción." }

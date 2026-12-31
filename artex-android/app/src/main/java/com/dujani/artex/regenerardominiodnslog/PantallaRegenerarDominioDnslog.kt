@@ -57,7 +57,7 @@ fun PantallaRegenerarDominioDnslog(remoto: Boolean, direccion: String) {
                 }
                 Spacer(Modifier.height(14.dp))
                 Fila(Icons.Filled.Warning, "Dominio actual", "Se invalidará al regenerar")
-                Fila(Icons.Filled.Shuffle, "Nuevo dominio", "Se generará automáticamente")
+                Fila(Icons.Filled.Autorenew, "Nuevo dominio", "Se generará automáticamente")
                 Fila(Icons.Filled.History, "Registros", "Dejarán de estar disponibles")
                 Fila(Icons.Filled.Block, "Sin deshacer", "Esta acción no se puede deshacer")
             }
