@@ -224,11 +224,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 191-192
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 193-194
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Importar activos") } // captura temporal bucle 191-192
-                LaunchedEffect(Unit) { delay(2500); if (pestana == "Importar activos") pestana = "Cargando Plantillas" } // avanceCaptura temporal 191-192
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Panel vacío sin tokens") } // captura temporal bucle 193-194
+                LaunchedEffect(Unit) { delay(2500); if (pestana == "Panel vacío sin tokens") pestana = "Profundizar hallazgo" } // avanceCaptura temporal 193-194
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
