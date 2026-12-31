@@ -147,6 +147,14 @@ import com.dujani.artex.cargandoregistros.PantallaCargandoRegistros
 import com.dujani.artex.eliminarplantilla.PantallaEliminarPlantilla
 import com.dujani.artex.editarcategoria.PantallaEditarCategoria
 import com.dujani.artex.sinregistros.PantallaSinRegistros
+import com.dujani.artex.panelsinactividad.PantallaPanelSinActividad
+import com.dujani.artex.crearcategoria2.PantallaCrearCategoria2
+import com.dujani.artex.eliminarempresa.PantallaEliminarEmpresa
+import com.dujani.artex.cargandoagentes.PantallaCargandoAgentes
+import com.dujani.artex.panelsincredenciales.PantallaPanelSinCredenciales
+import com.dujani.artex.crearplantilla.PantallaCrearPlantilla
+import com.dujani.artex.eliminarcategoria.PantallaEliminarCategoria
+import com.dujani.artex.cargandocredenciales.PantallaCargandoCredenciales
 import com.dujani.artex.tema.Colores
 import com.dujani.artex.tema.TemaArtex
 
@@ -159,10 +167,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(pantallaIntent == null) } // Entorno restaurado bucle 129-152
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Panel") }
+                var pestana by remember { mutableStateOf("Cargando Registros") } // captura temporal bucle
+                LaunchedEffect(Unit) { kotlinx.coroutines.delay(7000); pestana = "Eliminar servidor MCP" } // captura temporal bucle
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
@@ -316,6 +325,14 @@ class MainActivity : ComponentActivity() {
                                 "Editar empresa 150" -> PantallaEditarEmpresa3(remoto, direccion)
                                 "Eliminar herramienta" -> PantallaEliminarHerramienta(remoto, direccion)
                                 "Cargando Modelos LLM" -> PantallaCargandoModelosLlm(remoto, direccion)
+                                "Panel sin actividad" -> PantallaPanelSinActividad(remoto, direccion)
+                                "Crear categoría 154" -> PantallaCrearCategoria2(remoto, direccion)
+                                "Eliminar empresa" -> PantallaEliminarEmpresa(remoto, direccion)
+                                "Cargando agentes" -> PantallaCargandoAgentes(remoto, direccion)
+                                "Panel sin credenciales" -> PantallaPanelSinCredenciales(remoto, direccion)
+                                "Crear plantilla" -> PantallaCrearPlantilla(remoto, direccion)
+                                "Eliminar categoría" -> PantallaEliminarCategoria(remoto, direccion)
+                                "Cargando Credenciales" -> PantallaCargandoCredenciales(remoto, direccion)
                                 "Hallazgos vacío" -> PantallaHallazgosVacio("0", "0", "0", null) { pestana = "Hallazgos" }
                                 "Panel sin conexión" -> PantallaPanel(remoto, direccion, irA = { pestana = it },
                                     alEntrarLocal = { remoto = false; pestana = "Panel" }, forzarSinConexion = true)
