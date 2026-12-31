@@ -155,6 +155,14 @@ import com.dujani.artex.panelsincredenciales.PantallaPanelSinCredenciales
 import com.dujani.artex.crearplantilla.PantallaCrearPlantilla
 import com.dujani.artex.eliminarcategoria.PantallaEliminarCategoria
 import com.dujani.artex.cargandocredenciales.PantallaCargandoCredenciales
+import com.dujani.artex.cargandonavegador.PantallaCargandoNavegador
+import com.dujani.artex.eliminarreglaactiva.PantallaEliminarReglaActiva
+import com.dujani.artex.crearperfilllm2.PantallaCrearPerfilLlm2
+import com.dujani.artex.navegadorsinsesiones.PantallaNavegadorSinSesiones
+import com.dujani.artex.cargandoespacio.PantallaCargandoEspacio
+import com.dujani.artex.eliminarreglaintercepcion.PantallaEliminarReglaIntercepcion
+import com.dujani.artex.crearagente.PantallaCrearAgente
+import com.dujani.artex.espaciosinarchivos.PantallaEspacioSinArchivos
 import com.dujani.artex.tema.Colores
 import com.dujani.artex.tema.TemaArtex
 
@@ -170,8 +178,8 @@ class MainActivity : ComponentActivity() {
                 var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf("Editar herramienta propia") } // captura temporal bucle
-                LaunchedEffect(Unit) { kotlinx.coroutines.delay(3000); pestana = "Eliminar perfil LLM" } // captura temporal bucle // captura temporal bucle // captura temporal bucle
+                var pestana by remember { mutableStateOf("Eliminar servidor MCP") } // captura temporal bucle
+                LaunchedEffect(Unit) { kotlinx.coroutines.delay(3000); pestana = "Vacío herramientas" } // captura temporal bucle // captura temporal bucle // captura temporal bucle
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
@@ -333,6 +341,14 @@ class MainActivity : ComponentActivity() {
                                 "Crear plantilla" -> PantallaCrearPlantilla(remoto, direccion)
                                 "Eliminar categoría" -> PantallaEliminarCategoria(remoto, direccion)
                                 "Cargando Credenciales" -> PantallaCargandoCredenciales(remoto, direccion)
+                                "Cargando Navegador" -> PantallaCargandoNavegador(remoto, direccion)
+                                "Eliminar regla activa" -> PantallaEliminarReglaActiva(remoto, direccion)
+                                "Crear perfil LLM 166" -> PantallaCrearPerfilLlm2(remoto, direccion)
+                                "Navegador sin sesiones" -> PantallaNavegadorSinSesiones(remoto, direccion)
+                                "Cargando espacio" -> PantallaCargandoEspacio(remoto, direccion)
+                                "Eliminar regla intercepción" -> PantallaEliminarReglaIntercepcion(remoto, direccion)
+                                "Crear agente" -> PantallaCrearAgente(remoto, direccion)
+                                "Espacio sin archivos" -> PantallaEspacioSinArchivos(remoto, direccion)
                                 "Hallazgos vacío" -> PantallaHallazgosVacio("0", "0", "0", null) { pestana = "Hallazgos" }
                                 "Panel sin conexión" -> PantallaPanel(remoto, direccion, irA = { pestana = it },
                                     alEntrarLocal = { remoto = false; pestana = "Panel" }, forzarSinConexion = true)
