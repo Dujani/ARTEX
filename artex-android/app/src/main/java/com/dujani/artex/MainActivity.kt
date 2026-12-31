@@ -189,7 +189,7 @@ class MainActivity : ComponentActivity() {
                 var direccion by remember { mutableStateOf("https://artex.local") }
                 var pestana by remember { mutableStateOf("Cargando Grabación LLM") }
                 
-                // CAPTURA TEMPORAL bucle Cargando Grabación LLM a Panel sin datos
+                // CAPTURA TEMPORAL bucle vuelta2 Cargando Grabación LLM a Panel sin datos
                 LaunchedEffect(Unit) { delay(4000); pestana = "Panel sin datos" }
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
