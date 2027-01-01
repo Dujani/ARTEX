@@ -280,10 +280,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(pantallaIntent == null) } // Entorno restaurado bucle 241-272
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 261-262rep
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Panel") } // Entorno restaurado bucle 241-272
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Extractor APK vacío") } // captura temporal bucle 261-262rep
+                LaunchedEffect(Unit) { delay(5000); if (pestana == "Extractor APK vacío") pestana = "Elegir archivo APK" } // avanceCaptura temporal 261-262rep
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
