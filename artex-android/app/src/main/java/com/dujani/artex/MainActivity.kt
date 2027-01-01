@@ -240,11 +240,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 205-206
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 207-208
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "DNSLog sin registros") } // captura temporal bucle 205-206
-                LaunchedEffect(Unit) { delay(2500); if (pestana == "DNSLog sin registros") pestana = "Editar credencial" } // avanceCaptura temporal 205-206
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Eliminar proxy") } // captura temporal bucle 207-208
+                LaunchedEffect(Unit) { delay(2500); if (pestana == "Eliminar proxy") pestana = "Cargando DNSLog" } // avanceCaptura temporal 207-208
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
