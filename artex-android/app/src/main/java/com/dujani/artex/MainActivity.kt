@@ -240,11 +240,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 207-208
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 215-216
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Eliminar proxy") } // captura temporal bucle 207-208
-                LaunchedEffect(Unit) { delay(2500); if (pestana == "Eliminar proxy") pestana = "Cargando DNSLog" } // avanceCaptura temporal 207-208
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Configurar modelo JEPA") } // captura temporal bucle 215-216
+                LaunchedEffect(Unit) { delay(2500); if (pestana == "Configurar modelo JEPA") pestana = "Cargando Panel 216" } // avanceCaptura temporal 215-216
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
