@@ -272,11 +272,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 257-258
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 259-260
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Panel vacío cola") } // captura temporal bucle 257-258
-                LaunchedEffect(Unit) { delay(7000); if (pestana == "Panel vacío cola") pestana = "Limpiar caché local" } // avanceCaptura temporal 257-258
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Descartar cola local") } // captura temporal bucle 259-260
+                LaunchedEffect(Unit) { delay(7000); if (pestana == "Descartar cola local") pestana = "Cargando cola local" } // avanceCaptura temporal 259-260
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
