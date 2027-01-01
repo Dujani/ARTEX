@@ -272,11 +272,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 253-254
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 255-256
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Panel vacío local") } // captura temporal bucle 253-254
-                LaunchedEffect(Unit) { delay(7000); if (pestana == "Panel vacío local") pestana = "Editar regla de tráfico" } // avanceCaptura temporal 253-254
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Eliminar regla tráfico") } // captura temporal bucle 255-256
+                LaunchedEffect(Unit) { delay(7000); if (pestana == "Eliminar regla tráfico") pestana = "Cargando caché local" } // avanceCaptura temporal 255-256
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
