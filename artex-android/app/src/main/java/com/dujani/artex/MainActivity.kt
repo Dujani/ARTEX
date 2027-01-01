@@ -240,11 +240,10 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 227-228
+                var enEntorno by remember { mutableStateOf(pantallaIntent == null) } // Entorno restaurado bucle 203-232
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Definir frontera de alcance") } // captura temporal bucle 227-228
-                LaunchedEffect(Unit) { delay(3500); if (pestana == "Definir frontera de alcance") pestana = "Cargando Intenciones" } // avanceCaptura temporal 227-228
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Panel") } // Entorno restaurado bucle 203-232
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
