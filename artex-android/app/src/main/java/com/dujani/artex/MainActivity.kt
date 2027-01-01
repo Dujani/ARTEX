@@ -272,11 +272,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 259-260
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 261-262
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Descartar cola local") } // captura temporal bucle 259-260
-                LaunchedEffect(Unit) { delay(7000); if (pestana == "Descartar cola local") pestana = "Cargando cola local" } // avanceCaptura temporal 259-260
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Extractor APK vacío") } // captura temporal bucle 261-262
+                LaunchedEffect(Unit) { delay(7000); if (pestana == "Extractor APK vacío") pestana = "Elegir archivo APK" } // avanceCaptura temporal 261-262
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
