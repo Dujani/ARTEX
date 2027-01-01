@@ -256,11 +256,10 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 247-248
+                var enEntorno by remember { mutableStateOf(pantallaIntent == null) } // Entorno restaurado bucle 236-248
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Eliminar anfitrión") } // captura temporal bucle 247-248
-                LaunchedEffect(Unit) { delay(4500); if (pestana == "Eliminar anfitrión") pestana = "Panel paridad cargando" } // avanceCaptura temporal 247-248
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Panel") } // Entorno restaurado bucle 236-248
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
