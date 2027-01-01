@@ -240,11 +240,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 227-228
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 207-207
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Definir frontera de alcance") } // captura temporal bucle 227-228
-                LaunchedEffect(Unit) { delay(2500); if (pestana == "Definir frontera de alcance") pestana = "Cargando Intenciones" } // avanceCaptura temporal 227-228
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Eliminar proxy") } // captura temporal bucle 207-207
+                LaunchedEffect(Unit) { delay(3500); if (pestana == "Eliminar proxy") pestana = "Eliminar proxy" } // avanceCaptura temporal 207-207
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
