@@ -240,11 +240,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 217-218
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 225-226
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Panel SSRF sin reglas") } // captura temporal bucle 217-218
-                LaunchedEffect(Unit) { delay(2500); if (pestana == "Panel SSRF sin reglas") pestana = "Eliminar grupo proxies" } // avanceCaptura temporal 217-218
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Intenciones sin intenciones") } // captura temporal bucle 225-226
+                LaunchedEffect(Unit) { delay(2500); if (pestana == "Intenciones sin intenciones") pestana = "Editar regla SSRF" } // avanceCaptura temporal 225-226
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
