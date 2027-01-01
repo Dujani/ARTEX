@@ -280,11 +280,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 267-268
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 269-270
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Resultado extractor APK") } // captura temporal bucle 267-268
-                LaunchedEffect(Unit) { delay(7000); if (pestana == "Resultado extractor APK") pestana = "Cargando entorno análisis" } // avanceCaptura temporal 267-268
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Panel LLM sin clave") } // captura temporal bucle 269-270
+                LaunchedEffect(Unit) { delay(7000); if (pestana == "Panel LLM sin clave") pestana = "Guardar clave LLM API" } // avanceCaptura temporal 269-270
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
