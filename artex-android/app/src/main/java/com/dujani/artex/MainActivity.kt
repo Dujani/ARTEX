@@ -240,11 +240,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 225-226
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 227-228
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Intenciones sin intenciones") } // captura temporal bucle 225-226
-                LaunchedEffect(Unit) { delay(4500); if (pestana == "Intenciones sin intenciones") pestana = "Editar regla SSRF" } // avanceCaptura temporal 225-226
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Definir frontera de alcance") } // captura temporal bucle 227-228
+                LaunchedEffect(Unit) { delay(4500); if (pestana == "Definir frontera de alcance") pestana = "Cargando Intenciones" } // avanceCaptura temporal 227-228
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
