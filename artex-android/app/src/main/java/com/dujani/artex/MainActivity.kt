@@ -256,11 +256,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 239-240
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 241-242
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Eliminar intención") } // captura temporal bucle 239-240
-                LaunchedEffect(Unit) { delay(4500); if (pestana == "Eliminar intención") pestana = "Cargando Ganchos" } // avanceCaptura temporal 239-240
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Sin actividad reglas") } // captura temporal bucle 241-242
+                LaunchedEffect(Unit) { delay(4500); if (pestana == "Sin actividad reglas") pestana = "Editar anfitrión" } // avanceCaptura temporal 241-242
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
