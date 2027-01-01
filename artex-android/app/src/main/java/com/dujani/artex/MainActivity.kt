@@ -280,11 +280,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 245-246
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 249-250
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Vacío paridad servidor") } // captura temporal bucle 245-246
-                LaunchedEffect(Unit) { delay(7000); if (pestana == "Vacío paridad servidor") pestana = "Editar gancho de tráfico" } // avanceCaptura temporal 245-246
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Destinos sin datos") } // captura temporal bucle 249-250
+                LaunchedEffect(Unit) { delay(7000); if (pestana == "Destinos sin datos") pestana = "Nueva regla de tráfico" } // avanceCaptura temporal 249-250
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
