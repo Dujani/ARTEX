@@ -306,6 +306,14 @@ import com.dujani.artex.errortareas.PantallaErrorTareas
 import com.dujani.artex.errorchat.PantallaErrorChat
 import com.dujani.artex.panelerroragentes.PantallaPanelErrorAgentes
 import com.dujani.artex.herramientaserror.PantallaHerramientasError
+import com.dujani.artex.errormcp.PantallaErrorMcp
+import com.dujani.artex.habilidadeserror.PantallaHabilidadesError
+import com.dujani.artex.errormodelosllm.PantallaErrorModelosLlm
+import com.dujani.artex.aprobacioneserror.PantallaAprobacionesError
+import com.dujani.artex.registroserror.PantallaRegistrosError
+import com.dujani.artex.notificacioneserror.PantallaNotificacionesError
+import com.dujani.artex.errorsincronizacionpanel.PantallaErrorSincronizacionPanel
+import com.dujani.artex.errorespaciotrabajo.PantallaErrorEspacioTrabajo
 import kotlinx.coroutines.delay
 import com.dujani.artex.tema.Colores
 import com.dujani.artex.tema.TemaArtex
@@ -319,10 +327,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(pantallaIntent == null) } // Entorno restaurado bucle 305-312
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 313-314
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Panel") } // Entorno restaurado bucle 305-312
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Error MCP") } // captura temporal bucle 313-314
+                LaunchedEffect(Unit) { delay(4500); if (pestana == "Error MCP") pestana = "Habilidades error" } // avanceCaptura temporal 313-314
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
@@ -636,6 +645,14 @@ class MainActivity : ComponentActivity() {
                                 "Error Chat" -> PantallaErrorChat(remoto, direccion)
                                 "Panel error agentes" -> PantallaPanelErrorAgentes(remoto, direccion)
                                 "Herramientas error" -> PantallaHerramientasError(remoto, direccion)
+                                "Error MCP" -> PantallaErrorMcp(remoto, direccion)
+                                "Habilidades error" -> PantallaHabilidadesError(remoto, direccion)
+                                "Error Modelos LLM" -> PantallaErrorModelosLlm(remoto, direccion)
+                                "Aprobaciones error" -> PantallaAprobacionesError(remoto, direccion)
+                                "Registros error" -> PantallaRegistrosError(remoto, direccion)
+                                "Notificaciones error" -> PantallaNotificacionesError(remoto, direccion)
+                                "Error sincronización panel" -> PantallaErrorSincronizacionPanel(remoto, direccion)
+                                "Error espacio trabajo" -> PantallaErrorEspacioTrabajo(remoto, direccion)
                                 "Hallazgos vacío" -> PantallaHallazgosVacio("0", "0", "0", null) { pestana = "Hallazgos" }
                                 "Panel sin conexión" -> PantallaPanel(remoto, direccion, irA = { pestana = it },
                                     alEntrarLocal = { remoto = false; pestana = "Panel" }, forzarSinConexion = true)
