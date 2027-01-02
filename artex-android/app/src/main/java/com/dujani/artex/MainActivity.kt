@@ -319,11 +319,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 309-310
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 311-312
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Error tareas") } // captura temporal bucle 309-310
-                LaunchedEffect(Unit) { delay(4500); if (pestana == "Error tareas") pestana = "Error Chat" } // avanceCaptura temporal 309-310
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Panel error agentes") } // captura temporal bucle 311-312
+                LaunchedEffect(Unit) { delay(4500); if (pestana == "Panel error agentes") pestana = "Herramientas error" } // avanceCaptura temporal 311-312
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
