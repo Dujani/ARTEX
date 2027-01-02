@@ -267,6 +267,14 @@ import com.dujani.artex.panelllmsinclave.PantallaPanelLlmSinClave
 import com.dujani.artex.guardarclavellmapi.PantallaGuardarClaveLlmApi
 import com.dujani.artex.eliminaralcancelocal.PantallaEliminarAlcanceLocal
 import com.dujani.artex.cargandollmapilocal.PantallaCargandoLlmApiLocal
+import com.dujani.artex.sinactividadservidor.PantallaSinActividadServidor
+import com.dujani.artex.borrarclavellmapi.PantallaBorrarClaveLlmApi
+import com.dujani.artex.grupofunciones.PantallaGrupoFunciones
+import com.dujani.artex.cargandofuncionesservidor.PantallaCargandoFuncionesServidor
+import com.dujani.artex.operacionservidor.PantallaOperacionServidor
+import com.dujani.artex.confirmaroperacion.PantallaConfirmarOperacion
+import com.dujani.artex.resultadooperacion.PantallaResultadoOperacion
+import com.dujani.artex.erroroperacionservidor.PantallaErrorOperacionServidor
 import kotlinx.coroutines.delay
 import com.dujani.artex.tema.Colores
 import com.dujani.artex.tema.TemaArtex
@@ -280,10 +288,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(pantallaIntent == null) } // Entorno restaurado bucle 241-272rep
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 273-274
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Panel") } // Entorno restaurado bucle 241-272rep
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Sin actividad servidor") } // captura temporal bucle 273-274
+                LaunchedEffect(Unit) { delay(7000); if (pestana == "Sin actividad servidor") pestana = "Borrar clave LLM API" } // avanceCaptura temporal 273-274
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
@@ -557,6 +566,14 @@ class MainActivity : ComponentActivity() {
                                 "Guardar clave LLM API" -> PantallaGuardarClaveLlmApi(remoto, direccion)
                                 "Eliminar alcance local" -> PantallaEliminarAlcanceLocal(remoto, direccion)
                                 "Cargando LLM API local" -> PantallaCargandoLlmApiLocal(remoto, direccion)
+                                "Sin actividad servidor" -> PantallaSinActividadServidor(remoto, direccion)
+                                "Borrar clave LLM API" -> PantallaBorrarClaveLlmApi(remoto, direccion)
+                                "Grupo funciones" -> PantallaGrupoFunciones(remoto, direccion)
+                                "Cargando funciones servidor" -> PantallaCargandoFuncionesServidor(remoto, direccion)
+                                "Operación servidor" -> PantallaOperacionServidor(remoto, direccion)
+                                "Confirmar operación" -> PantallaConfirmarOperacion(remoto, direccion)
+                                "Resultado operación" -> PantallaResultadoOperacion(remoto, direccion)
+                                "Error operación servidor" -> PantallaErrorOperacionServidor(remoto, direccion)
                                 "Hallazgos vacío" -> PantallaHallazgosVacio("0", "0", "0", null) { pestana = "Hallazgos" }
                                 "Panel sin conexión" -> PantallaPanel(remoto, direccion, irA = { pestana = it },
                                     alEntrarLocal = { remoto = false; pestana = "Panel" }, forzarSinConexion = true)
