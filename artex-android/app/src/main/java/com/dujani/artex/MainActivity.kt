@@ -288,11 +288,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 275-276
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 277-278
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Grupo funciones") } // captura temporal bucle 275-276
-                LaunchedEffect(Unit) { delay(7000); if (pestana == "Grupo funciones") pestana = "Cargando funciones servidor" } // avanceCaptura temporal 275-276
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Operación servidor") } // captura temporal bucle 277-278
+                LaunchedEffect(Unit) { delay(7000); if (pestana == "Operación servidor") pestana = "Confirmar operación" } // avanceCaptura temporal 277-278
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
