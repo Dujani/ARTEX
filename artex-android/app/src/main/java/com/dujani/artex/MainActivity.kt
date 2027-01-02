@@ -296,11 +296,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 273-274
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 276-277
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Sin actividad servidor") } // captura temporal bucle 273-274
-                LaunchedEffect(Unit) { delay(4500); if (pestana == "Sin actividad servidor") pestana = "Borrar clave LLM API" } // avanceCaptura temporal 273-274
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Cargando funciones servidor") } // captura temporal bucle 276-277
+                LaunchedEffect(Unit) { delay(4500); if (pestana == "Cargando funciones servidor") pestana = "Operación servidor" } // avanceCaptura temporal 276-277
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
