@@ -296,11 +296,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 278-280
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 281-282
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Confirmar operación") } // captura temporal bucle 278-280
-                LaunchedEffect(Unit) { delay(4500); if (pestana == "Confirmar operación") pestana = "Error operación servidor" } // avanceCaptura temporal 278-280
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Confirmar borrado servidor") } // captura temporal bucle 281-282
+                LaunchedEffect(Unit) { delay(4500); if (pestana == "Confirmar borrado servidor") pestana = "Parámetros inválidos" } // avanceCaptura temporal 281-282
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
