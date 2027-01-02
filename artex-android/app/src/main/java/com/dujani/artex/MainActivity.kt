@@ -283,6 +283,14 @@ import com.dujani.artex.conversacionesavanzadas285.PantallaConversacionesAvanzad
 import com.dujani.artex.agentesavanzados286.PantallaAgentesAvanzados286
 import com.dujani.artex.traficoavanzado.PantallaTraficoAvanzado
 import com.dujani.artex.avanzadooperaciones.PantallaAvanzadoOperaciones
+import com.dujani.artex.hallazgos289.PantallaHallazgos289
+import com.dujani.artex.intercepcionavanzada.PantallaIntercepcionAvanzada
+import com.dujani.artex.modelos291.PantallaModelos291
+import com.dujani.artex.alcanceautorizado.PantallaAlcanceAutorizado
+import com.dujani.artex.holaequipo.PantallaHolaEquipo
+import com.dujani.artex.subidasportrozos.PantallaSubidasPorTrozos
+import com.dujani.artex.activosenlote.PantallaActivosEnLote
+import com.dujani.artex.herramientaspropias.PantallaHerramientasPropias
 import kotlinx.coroutines.delay
 import com.dujani.artex.tema.Colores
 import com.dujani.artex.tema.TemaArtex
@@ -296,10 +304,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(pantallaIntent == null) } // Entorno restaurado bucle 281-288
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 289-290
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Panel") } // Entorno restaurado bucle 281-288
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Hallazgos 289") } // captura temporal bucle 289-290
+                LaunchedEffect(Unit) { delay(4500); if (pestana == "Hallazgos 289") pestana = "Intercepción avanzada" } // avanceCaptura temporal 289-290
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
@@ -589,6 +598,14 @@ class MainActivity : ComponentActivity() {
                                 "Agentes avanzados 286" -> PantallaAgentesAvanzados286(remoto, direccion)
                                 "Tráfico avanzado" -> PantallaTraficoAvanzado(remoto, direccion)
                                 "Avanzado operaciones" -> PantallaAvanzadoOperaciones(remoto, direccion)
+                                "Hallazgos 289" -> PantallaHallazgos289(remoto, direccion)
+                                "Intercepción avanzada" -> PantallaIntercepcionAvanzada(remoto, direccion)
+                                "Modelos 291" -> PantallaModelos291(remoto, direccion)
+                                "Alcance autorizado" -> PantallaAlcanceAutorizado(remoto, direccion)
+                                "Hola, equipo" -> PantallaHolaEquipo(remoto, direccion)
+                                "Subidas por trozos" -> PantallaSubidasPorTrozos(remoto, direccion)
+                                "Activos en lote" -> PantallaActivosEnLote(remoto, direccion)
+                                "Herramientas propias" -> PantallaHerramientasPropias(remoto, direccion)
                                 "Hallazgos vacío" -> PantallaHallazgosVacio("0", "0", "0", null) { pestana = "Hallazgos" }
                                 "Panel sin conexión" -> PantallaPanel(remoto, direccion, irA = { pestana = it },
                                     alEntrarLocal = { remoto = false; pestana = "Panel" }, forzarSinConexion = true)
