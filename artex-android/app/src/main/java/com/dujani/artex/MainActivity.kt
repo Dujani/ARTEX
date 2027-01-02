@@ -304,11 +304,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 291-292
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 293-294
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Modelos 291") } // captura temporal bucle 291-292
-                LaunchedEffect(Unit) { delay(4500); if (pestana == "Modelos 291") pestana = "Alcance autorizado" } // avanceCaptura temporal 291-292
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Hola, equipo") } // captura temporal bucle 293-294
+                LaunchedEffect(Unit) { delay(4500); if (pestana == "Hola, equipo") pestana = "Subidas por trozos" } // avanceCaptura temporal 293-294
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
