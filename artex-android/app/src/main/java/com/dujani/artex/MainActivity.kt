@@ -298,6 +298,14 @@ import com.dujani.artex.espaciotrabajo300.PantallaEspacioTrabajo300
 import com.dujani.artex.sesionactiva.PantallaSesionActiva
 import com.dujani.artex.limpiezaservidor.PantallaLimpiezaServidor
 import com.dujani.artex.grupoproxies.PantallaGrupoProxies
+import com.dujani.artex.mas305.PantallaMas305
+import com.dujani.artex.categorias306.PantallaCategorias306
+import com.dujani.artex.tareas307.PantallaTareas307
+import com.dujani.artex.errorpanel.PantallaErrorPanel
+import com.dujani.artex.errortareas.PantallaErrorTareas
+import com.dujani.artex.errorchat.PantallaErrorChat
+import com.dujani.artex.panelerroragentes.PantallaPanelErrorAgentes
+import com.dujani.artex.herramientaserror.PantallaHerramientasError
 import kotlinx.coroutines.delay
 import com.dujani.artex.tema.Colores
 import com.dujani.artex.tema.TemaArtex
@@ -311,10 +319,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaArtex {
                 val pantallaIntent = intent.getStringExtra("pantalla")
-                var enEntorno by remember { mutableStateOf(pantallaIntent == null) } // Entorno restaurado bucle 297-304
+                var enEntorno by remember { mutableStateOf(false) } // captura temporal bucle 305-306
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
-                var pestana by remember { mutableStateOf(pantallaIntent ?: "Panel") } // Entorno restaurado bucle 297-304
+                var pestana by remember { mutableStateOf(pantallaIntent ?: "Más 305") } // captura temporal bucle 305-306
+                LaunchedEffect(Unit) { delay(4500); if (pestana == "Más 305") pestana = "Categorías 306" } // avanceCaptura temporal 305-306
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
@@ -620,6 +629,14 @@ class MainActivity : ComponentActivity() {
                                 "Limpieza servidor" -> PantallaLimpiezaServidor(remoto, direccion)
                                 "Sincronización" -> PantallaSincronizacion(remoto, direccion)
                                 "Grupo proxies" -> PantallaGrupoProxies(remoto, direccion)
+                                "Más 305" -> PantallaMas305(remoto, direccion)
+                                "Categorías 306" -> PantallaCategorias306(remoto, direccion)
+                                "Tareas 307" -> PantallaTareas307(remoto, direccion)
+                                "Error panel" -> PantallaErrorPanel(remoto, direccion)
+                                "Error tareas" -> PantallaErrorTareas(remoto, direccion)
+                                "Error Chat" -> PantallaErrorChat(remoto, direccion)
+                                "Panel error agentes" -> PantallaPanelErrorAgentes(remoto, direccion)
+                                "Herramientas error" -> PantallaHerramientasError(remoto, direccion)
                                 "Hallazgos vacío" -> PantallaHallazgosVacio("0", "0", "0", null) { pestana = "Hallazgos" }
                                 "Panel sin conexión" -> PantallaPanel(remoto, direccion, irA = { pestana = it },
                                     alEntrarLocal = { remoto = false; pestana = "Panel" }, forzarSinConexion = true)
