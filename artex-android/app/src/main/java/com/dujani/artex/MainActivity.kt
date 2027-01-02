@@ -275,6 +275,14 @@ import com.dujani.artex.operacionservidor.PantallaOperacionServidor
 import com.dujani.artex.confirmaroperacion.PantallaConfirmarOperacion
 import com.dujani.artex.resultadooperacion.PantallaResultadoOperacion
 import com.dujani.artex.erroroperacionservidor.PantallaErrorOperacionServidor
+import com.dujani.artex.confirmarborradoservidor.PantallaConfirmarBorradoServidor
+import com.dujani.artex.parametrosinvalidos.PantallaParametrosInvalidos
+import com.dujani.artex.sinconexionoperacion.PantallaSinConexionOperacion
+import com.dujani.artex.tareasenlote284.PantallaTareasEnLote284
+import com.dujani.artex.conversacionesavanzadas285.PantallaConversacionesAvanzadas285
+import com.dujani.artex.agentesavanzados286.PantallaAgentesAvanzados286
+import com.dujani.artex.traficoavanzado.PantallaTraficoAvanzado
+import com.dujani.artex.avanzadooperaciones.PantallaAvanzadoOperaciones
 import kotlinx.coroutines.delay
 import com.dujani.artex.tema.Colores
 import com.dujani.artex.tema.TemaArtex
@@ -292,7 +300,7 @@ class MainActivity : ComponentActivity() {
                 var remoto by remember { mutableStateOf(true) }
                 var direccion by remember { mutableStateOf("https://artex.local") }
                 var pestana by remember { mutableStateOf(pantallaIntent ?: "Sin actividad servidor") } // captura temporal bucle 273-274
-                LaunchedEffect(Unit) { delay(5000); if (pestana == "Sin actividad servidor") pestana = "Borrar clave LLM API" } // avanceCaptura temporal 273-274
+                LaunchedEffect(Unit) { delay(4500); if (pestana == "Sin actividad servidor") pestana = "Borrar clave LLM API" } // avanceCaptura temporal 273-274
                 var detalleTarea by remember { mutableStateOf<String?>(null) }
                 var detalleHallazgo by remember { mutableStateOf<String?>(null) }
 
@@ -574,6 +582,14 @@ class MainActivity : ComponentActivity() {
                                 "Confirmar operación" -> PantallaConfirmarOperacion(remoto, direccion)
                                 "Resultado operación" -> PantallaResultadoOperacion(remoto, direccion)
                                 "Error operación servidor" -> PantallaErrorOperacionServidor(remoto, direccion)
+                                "Confirmar borrado servidor" -> PantallaConfirmarBorradoServidor(remoto, direccion)
+                                "Parámetros inválidos" -> PantallaParametrosInvalidos(remoto, direccion)
+                                "Sin conexión operación" -> PantallaSinConexionOperacion(remoto, direccion)
+                                "Tareas en lote 284" -> PantallaTareasEnLote284(remoto, direccion)
+                                "Conversaciones avanzadas 285" -> PantallaConversacionesAvanzadas285(remoto, direccion)
+                                "Agentes avanzados 286" -> PantallaAgentesAvanzados286(remoto, direccion)
+                                "Tráfico avanzado" -> PantallaTraficoAvanzado(remoto, direccion)
+                                "Avanzado operaciones" -> PantallaAvanzadoOperaciones(remoto, direccion)
                                 "Hallazgos vacío" -> PantallaHallazgosVacio("0", "0", "0", null) { pestana = "Hallazgos" }
                                 "Panel sin conexión" -> PantallaPanel(remoto, direccion, irA = { pestana = it },
                                     alEntrarLocal = { remoto = false; pestana = "Panel" }, forzarSinConexion = true)
